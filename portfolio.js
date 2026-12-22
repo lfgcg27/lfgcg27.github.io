@@ -2,6 +2,7 @@
 
 const $=id=>document.getElementById(id);
 const cv="recursos/Luis-Flores-Godoy-CV.pdf";
+const github="https://github.com/lfgcg27";
 const linkedin="https://www.linkedin.com/in/luis-flores-godoy/";
 const destacados=proyectos.filter(p=>p.destacado);
 const seleccion=destacados.length?destacados:proyectos;
@@ -120,13 +121,13 @@ function perfil(){
         <a href="#proyecto/orderlens" class="enlace">Ver OrderLens ${flecha}</a></div>
       </div>
     </section>
-    <div class="botones">${accion(["Descargar CV",cv])}${accion(["LinkedIn",linkedin])}<a href="#contacto">Contacto ${flecha}</a></div>`;
+    <div class="botones">${accion(["Descargar CV",cv])}${accion(["LinkedIn",linkedin])}${accion(["GitHub",github])}<a href="#contacto">Contacto ${flecha}</a></div>`;
 }
 function contacto(){
   return `${volver()}
     <div class="cabecera"><p class="kicker">Contacto · Badajoz, España</p>
     <h1>Hablemos</h1><p class="bajada">Me interesa trabajar en evaluación de modelos, automatización de procesos y análisis de datos. Puedes escribirme a través de LinkedIn.</p></div>
-    <div class="botones">${accion(["Contactar en LinkedIn",linkedin])}${accion(["Descargar CV",cv])}</div>
+    <div class="botones">${accion(["Contactar en LinkedIn",linkedin])}${accion(["GitHub",github])}${accion(["Descargar CV",cv])}</div>
     <a class="enlace" href="#perfil">Ver mi trayectoria ${flecha}</a>`;
 }
 function catalogo(){

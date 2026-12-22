@@ -17,7 +17,8 @@ const proyectos = [
     limite: "Aquí se muestran dos rondas con las mismas preguntas y los niveles de esfuerzo solicitados en Codex. Hace falta repetir con tareas nuevas para generalizar el resultado.",
     enlaces: [
       ["Abrir Inference Lab", "lab/index.html"],
-      ["Examinar las respuestas", "lab/explorar.html#empate"]
+      ["Examinar las respuestas", "lab/explorar.html#empate"],
+      ["Ver código y pruebas", "https://github.com/lfgcg27/inference-lab"]
     ]
   },
   {
@@ -29,6 +30,7 @@ const proyectos = [
     destacado: true,
     tecnologias: ["Python", "SQLite", "HTTP"],
     aportacion: "Definí cuándo contar una venta y cuándo enviarla a revisión. Separé los conflictos de importe de los de canal. Usé IA para implementar y probar estas reglas en Python y SQL.",
-    limite: "Ambos casos usan datos ficticios. Los 40 € de diferencia son un error del informe simulado. La demostración usa resultados guardados de dos pruebas locales con Python y SQLite."
+    limite: "Ambos casos usan datos ficticios. Los 40 € de diferencia son un error del informe simulado. La demostración usa resultados guardados de dos pruebas locales con Python y SQLite.",
+    enlaces: [["Ver código y pruebas", "https://github.com/lfgcg27/orderlens"]]
   }
 ];
