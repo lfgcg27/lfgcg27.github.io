@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A three-minute print job changes how two schedules compare. Explore twelve simulated days and see what happens when one set of plans is repeated.">
+<title>Three minutes to spare · Inference Lab</title>
+<link rel="alternate" hreflang="es" href="lab-4.html">
+<link rel="stylesheet" href="panel/bienvenida.css">
+<link rel="stylesheet" href="lab-1.css">
+<link rel="stylesheet" href="../cabecera.css?v=cd740d2">
+<link rel="stylesheet" href="panel/idioma.css">
+<link rel="stylesheet" href="lab-4.css">
+<script defer src="lab-4.js"></script>
+</head>
+<body class="portada">
+<a class="skip" href="#main">Skip to the case study</a>
+<main id="main">
+<header class="lab-bar"><a class="lab-portfolio" href="en.html?v=bi1#portico">← Inference Lab</a>
+<details class="idioma"><summary>Select language</summary><div class="opciones-idioma"><a id="language" href="lab-4.html" lang="es" hreflang="es">Español</a><span lang="en" aria-current="true">English</span></div></details></header>
+<div class="case-intro split">
+<div class="opening-copy">
+<p class="kicker">Print scheduling</p>
+<h1><span>Three minutes</span> to spare.</h1>
+<p class="lead">A print shop has one press and four jobs. An AI model suggests stopping at minute 7. Is there time to print one more job?</p>
+<p>Each on-time job earns points. The model chose to print B and D. By the time D finishes, job C is ready. It uses the same paper, takes three minutes and earns 40 points if it finishes by minute 10.</p>
+</div>
+<div class="card proof" id="proof">
+<div class="pair"><span class="kicker">AI schedule · Day 12 of 12</span><b class="ticks" aria-hidden="true"><i></i><i></i><i></i></b></div>
+<div class="scoreline"><strong id="earned">103</strong> <span>of 143 possible points</span></div>
+<div class="sample" aria-hidden="true">
+<div class="time"><span>0</span><span>2</span><span>5</span><span>7</span><span>10</span></div>
+<div class="bar"><span class="idle"></span><span>B</span><span>D</span><span id="slot">C</span></div>
+<div class="ticks-value"><span></span><span>53</span><span>50</span><span id="bonus">+40</span></div>
+</div>
+<p class="note">The top row shows minutes. B arrives at minute 2 and finishes at 5. D finishes at 7.</p>
+<button type="button" class="goLab" id="fit" aria-controls="proof-result" aria-pressed="false">Add job C</button>
+<p id="proof-result" class="insight" role="status">C was left out of the original plan. Try adding it to the end of the queue.</p>
+</div>
+</div>
+<nav class="contents" aria-label="Case study sections">
+<a class="methodLink" href="#estudio">Research question ↓</a>
+<a class="methodLink" href="#comparar">Compare results ↓</a>
+<a class="methodLink" href="#jornadas">Explore all 12 days ↓</a>
+<a class="methodLink" href="#metodo">Method and limitations ↓</a>
+</nav>
+<section id="estudio" class="context" aria-labelledby="why">
+<h2 id="why">When does more reasoning help?</h2>
+<div class="context-copy">
+<p>When a model misses a job it could deliver, what should we change? We tried two options. One is to switch models. The other is to increase effort, a setting that asks the same model to devote more reasoning to the task.</p>
+<p>We created 12 fictional days with 4, 7, 10 or 13 jobs. Each job has an arrival time, a deadline, a duration, a paper type and a point value. Changing paper takes two minutes. Late jobs use the press and earn zero. The model had to choose which jobs to print and in what order to earn as many points as possible, without tools.</p>
+<p>First we compared GPT-6 Luna and GPT-6.3 Astra at low effort. Then we compared Astra at low and high effort. The example above shows Astra’s low-effort answer for day 12. Trying it out leaves the saved results unchanged.</p>
+</div>
+</section>
+<section id="comparar" aria-labelledby="compare">
+<h2 id="compare">How much value did each plan capture?</h2>
+<p>We computed the highest possible score for each day. On day 12 the original plan earned 103 out of 143 points, or 72.03%. The chart averages these percentages across all twelve days, giving each day equal weight.</p>
+<div class="panelgrid">
+<div class="card aggregate">
+<p id="view-title" class="kicker">Original results</p>
+<div id="bars"></div>
+<p id="delta" role="status"></p>
+</div>
+<div class="reading">
+<h3>What we saw in the original trial</h3>
+<p>At low effort, Astra beat Luna on 11 of 12 days. Its average lead was <strong>34.56 percentage points</strong>.</p>
+<p>Increasing Astra’s effort improved two days, made two worse and left eight tied. Both settings achieved the maximum on 8 of 12 days.</p>
+<p>Before the trial we set a minimum difference of five percentage points. At low effort Astra already reached 96.40%. Even a perfect high-effort result could have gained only 3.60 points.</p>
+</div>
+</div>
+<h3 class="sub" id="controles">Change one choice and compare again</h3>
+<p>The controls below update the chart and the schedules for all twelve days. Try each separately or combine them. All calculations run in your browser.</p>
+<div class="experiments">
+<label class="toggle"><input id="check" type="checkbox" role="switch" aria-labelledby="check-label" aria-describedby="check-help"><span><strong id="check-label">Check whether one more job fits</strong><small id="check-help">After spotting the missed job C, we devised a rule. At the end of each plan, append the most valuable remaining job that can still finish on time, if any.</small></span></label>
+<label class="toggle"><input id="repeat" type="checkbox" role="switch" aria-labelledby="repeat-label" aria-describedby="repeat-help"><span><strong id="repeat-label">Use Astra’s second low-effort answer</strong><small id="repeat-help">We planned one repeat for days 1 to 4 at this setting. Replace those four original plans with the second session’s answers. Day 12 was not repeated.</small></span></label>
+</div>
+<div class="card compare-grid">
+<div><h3>Astra high minus Astra low</h3>
+<p>A positive difference means high effort earned more value. A negative one favours low effort. The table shows percentage points and highlights your selection.</p>
+</div>
+<table id="matrix"><caption class="srOnly">Difference between Astra effort levels in percentage points</caption>
+<thead><tr><th scope="col">Astra low</th><th scope="col">No check</th><th scope="col">With check</th></tr></thead>
+<tbody><tr><th scope="row">Original</th><td></td><td></td></tr><tr><th scope="row">Repeat</th><td></td><td></td></tr></tbody></table>
+<p id="takeaway" class="insight" role="status"></p>
+</div>
+</section>
+<section id="jornadas" aria-labelledby="plans">
+<h2 id="plans">Which jobs finished on time?</h2>
+<p>Each letter represents a job. The scale shows minutes since opening. Compare the three schedules with an optimal one and select any letter to see its timing and score.</p>
+<div class="scenario">
+<label for="day">Choose a day</label>
+<select id="day"><option value="1">Day 1 · 4 jobs</option><option value="2">Day 2 · 10 jobs</option><option value="3">Day 3 · 13 jobs</option><option value="4">Day 4 · 7 jobs</option><option value="5">Day 5 · 13 jobs</option><option value="6">Day 6 · 7 jobs</option><option value="7">Day 7 · 4 jobs</option><option value="8">Day 8 · 10 jobs</option><option value="9">Day 9 · 7 jobs</option><option value="10">Day 10 · 13 jobs</option><option value="11">Day 11 · 10 jobs</option><option value="12">Day 12 · 4 jobs</option></select>
+<button type="button" id="prev" aria-label="Previous day">←</button>
+<button type="button" id="next" aria-label="Next day">→</button>
+</div>
+<div class="card timecard">
+<div class="pair"><b class="kicker" id="timeline-label"></b><a href="#controles" class="note">Change settings ↑</a></div>
+<div id="lines"></div>
+<div class="legend"><span><i class="idle"></i>Idle</span><span><i class="change"></i>Paper change</span><span><i class="late"></i>Late job</span><span id="extra-key"><i class="extra"></i>Added job</span></div>
+<p id="job-info" role="status" class="note"></p>
+<p id="story" class="insight" aria-live="polite"></p>
+</div>
+<details id="pedidos"><summary>View all jobs for this day</summary>
+<p>Times are in minutes from opening. The press waits until the job has arrived and the machine is free. It then changes paper if needed and starts printing. The first job needs no paper change.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Daily jobs"><table id="jobs">
+<thead><tr><th scope="col">Job</th><th scope="col">Paper</th><th scope="col">Arrival</th><th scope="col">Duration</th><th scope="col">Deadline</th><th scope="col">Points</th></tr></thead><tbody></tbody></table></div></details>
+</section>
+<section class="context" aria-labelledby="meaning">
+<h2 id="meaning">Would reordering have been enough?</h2>
+<div class="context-copy"><p>In the audit we calculated what would happen if a program could optimally drop and rearrange the jobs Luna picked. Its average could have risen from 61.84% to 71.69%. Doing better required jobs it had left out.</p>
+<p>On day 12, checking the gap recovers 40 points. The same rule improves only one of Astra’s twelve low-effort plans. With the check on, low effort leads by 0.43 percentage points. Substitute the repeat for days 1 to 4 and high effort leads by 0.09 instead. These results are too fragile to recommend an effort level.</p></div>
+</section>
+<section id="metodo" aria-labelledby="limits">
+<h2 id="limits">Method and limitations</h2>
+<p>This was an exploratory trial using synthetic data. Results describe these models and jobs. We did not measure the cost of each response or how often these situations arise in real print shops.</p>
+<details id="muestra"><summary>How we selected and grouped the days</summary>
+<p>Each four-day group included one day each with 4, 7, 10 and 13 jobs. On the three four-job days, at least one simple rule reached the maximum. We chose the other nine days because even the best of three rules lost at least 15% of the value. The rules prioritised deadlines, value or points per additional minute.</p>
+<p>Each setting received the same three groups in fresh Codex sessions, with the settings rotated in order. Nine sessions produced 36 plans. The four plans in each session shared context, giving us three comparable groups. A tenth session repeated only the first group with Astra at low effort.</p>
+<p>We designed the print shop after the service rejected a request in a separate diagnostic trial. Its results are kept separate. We fixed the print shop protocol before collecting its answers.</p></details>
+<details id="calculo"><summary>How we checked the plans and the differences</summary>
+<p>We replayed complete schedules, including late jobs. We used dynamic programming and enumerated 173,055 schedules in which every job finished on time, including the empty schedule each day. The internal audit recomputed the optima backwards from deadlines. All three methods agree and allow ties.</p>
+<p>The trial required an average gap of at least five percentage points, the same direction in all three groups and stability when leaving each group out and substituting the repeat. All plans were valid. Only the model comparison at low effort met the criteria. Differences are calculated before rounding.</p>
+<p>We devised the extra-job check after observing the error. It still needs testing on new days. The model answers are stored locally and the page makes no calls to AI services.</p></details>
+</section>
+<nav class="contents" aria-label="Other cases"><a class="methodLink" href="lab-1-en.html">Explore the inventory and confidence case →</a><a class="methodLink" href="#main">Back to top ↑</a></nav>
+<noscript><p>Enable JavaScript to explore schedules and change the comparison settings.</p></noscript>
+<footer><span>Luis Flores Godoy · Inference Lab</span><span>Synthetic benchmark · Evaluation case prepared with Codex</span></footer>
+</main>
+<script type="application/json" id="days">[{"o":{"A":["Y",3,3,10,43],"B":["Y",5,6,12,25],"C":["Y",6,7,13,49],"D":["Y",0,3,12,54]},"r":"DAC","max":146,"LB":"DC","AB":"DAC","AA":"DAC","repeat":"DAC"},{"o":{"A":["Z",6,6,19,15],"B":["Z",15,6,22,49],"C":["Y",2,5,20,31],"D":["X",13,7,30,52],"E":["Z",2,2,28,29],"F":["X",1,3,24,49],"G":["X",3,5,11,28],"H":["Z",5,4,27,15],"I":["Z",16,3,20,40],"J":["X",6,4,23,38]},"r":"FGJEID","max":236,"LB":"FEIJD","AB":"FGJEID","AA":"FJEBD","repeat":"FGJEID"},{"o":{"A":["Y",10,5,24,23],"B":["X",19,4,42,24],"C":["Z",5,4,28,41],"D":["X",7,7,38,48],"E":["X",0,4,38,50],"F":["X",8,6,25,14],"G":["X",1,6,24,13],"H":["X",5,3,16,40],"I":["Y",11,4,35,16],"J":["Y",9,4,22,45],"K":["X",10,2,38,47],"L":["Y",5,3,16,42],"M":["Y",2,4,17,49]},"r":"EHLMJCDKB","max":386,"LB":"MCDKBI","AB":"EMLJICKDB","AA":"EHLMJCKDB","repeat":"EHLMJCKDB"},{"o":{"A":["Y",6,3,11,20],"B":["X",3,6,10,25],"C":["X",4,4,19,46],"D":["X",7,2,10,17],"E":["Y",5,4,16,54],"F":["X",3,5,11,14],"G":["X",1,3,8,20]},"r":"GCDE","max":137,"LB":"EG","AB":"GCDE","AA":"GCDE","repeat":"GCE"},{"o":{"A":["X",17,2,35,42],"B":["X",10,4,37,28],"C":["Y",1,2,33,55],"D":["Z",20,5,34,38],"E":["Y",8,3,12,27],"F":["X",9,3,35,15],"G":["Z",10,4,26,37],"H":["X",1,2,42,27],"I":["Y",1,7,18,41],"J":["X",2,3,22,31],"K":["X",16,5,24,43],"L":["Y",7,5,15,13],"M":["Y",18,7,38,22]},"r":"IECJAGDBH","max":326,"LB":"CIAKBM","AB":"IECJGDABH","AA":"IECJGDABH"},{"o":{"A":["X",6,3,9,12],"B":["X",6,5,17,41],"C":["X",3,2,13,14],"D":["Y",9,4,17,51],"E":["X",7,4,16,36],"F":["X",11,5,19,23],"G":["Y",0,3,9,16]},"r":"GCED","max":117,"LB":"CBD","AB":"GCED","AA":"GCED"},{"o":{"A":["Y",5,2,13,52],"B":["X",0,2,13,32],"C":["Y",6,4,10,50],"D":["X",4,4,12,48]},"r":"BDA","max":132,"LB":"DA","AB":"BDA","AA":"BDA"},{"o":{"A":["Z",4,2,27,10],"B":["X",6,4,19,19],"C":["Z",16,4,25,37],"D":["Y",3,2,12,10],"E":["Z",8,5,18,34],"F":["X",12,4,32,28],"G":["X",16,3,24,26],"H":["Z",11,4,27,41],"I":["Y",6,4,20,13],"J":["Z",5,7,21,46]},"r":"AJECHF","max":196,"LB":"DBHC","AB":"JEHCF","AA":"JEHCF"},{"o":{"A":["X",5,6,13,18],"B":["Y",7,2,11,42],"C":["X",7,5,17,51],"D":["Y",3,4,19,45],"E":["X",9,5,18,14],"F":["Y",9,3,22,24],"G":["X",7,3,12,48]},"r":"DGCF","max":168,"LB":"GBC","AB":"DGCF","AA":"DGCF"},{"o":{"A":["Y",20,7,28,38],"B":["X",13,2,16,14],"C":["Z",19,4,40,49],"D":["Y",19,4,24,20],"E":["Z",17,3,31,26],"F":["Y",21,5,34,25],"G":["Z",14,5,23,11],"H":["X",8,5,19,29],"I":["Z",5,7,26,13],"J":["Y",12,6,25,53],"K":["Z",7,2,31,26],"L":["Y",18,3,32,51],"M":["X",8,3,31,40]},"r":"KMBJFLC","max":258,"LB":"HJBLCF","AB":"HMJLKC","AA":"HMJLKC"},{"o":{"A":["Y",6,3,30,55],"B":["Y",9,6,30,27],"C":["Y",11,7,18,23],"D":["X",10,3,31,12],"E":["Z",11,7,28,10],"F":["Z",2,6,12,19],"G":["Z",1,3,31,22],"H":["X",3,2,26,53],"I":["Z",12,2,30,47],"J":["Y",9,3,20,26]},"r":"GHAJBID","max":242,"LB":"JAI","AB":"GHAJBID","AA":"FHDJAIG"},{"o":{"A":["Y",6,6,12,18],"B":["X",2,3,6,53],"C":["X",6,3,10,40],"D":["X",3,2,9,50]},"r":"BDC","max":143,"LB":"BDC","AB":"BD","AA":"BDC"}]</script>
+</body>
+</html>

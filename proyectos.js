@@ -18,6 +18,7 @@ const proyectos = [
     enlaces: [
       ["Abrir Inference Lab", "lab/index.html?v=bi1"],
       ["Caso de inventario y confianza", "lab/lab-1.html"],
+      ["Caso de la imprenta", "lab/lab-4.html"],
       ["Examinar las respuestas", "lab/explorar.html?v=bi1#empate"],
       ["Ver código y pruebas", "https://github.com/lfgcg27/inference-lab"]
     ]

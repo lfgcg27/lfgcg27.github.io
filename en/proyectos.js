@@ -18,6 +18,7 @@ const proyectos = [
     enlaces: [
       ["Open the guided Lab demo", "../lab/en.html?v=bi1#ejemplo"],
       ["Inventory and confidence case study", "../lab/lab-1-en.html"],
+      ["Print scheduling case study", "../lab/lab-4-en.html"],
       ["Inspect the original answers", "../lab/explorar.html?lang=en&v=bi1#empate"],
       ["View code and tests", "https://github.com/lfgcg27/inference-lab"]
     ]
