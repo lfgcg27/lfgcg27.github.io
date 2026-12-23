@@ -1,6 +1,6 @@
 # Luis Flores Godoy · Applied AI and data
 
-[Open the portfolio](https://lfgcg27.github.io/) · Interactive case studies in Spanish.
+[English portfolio](https://lfgcg27.github.io/en/) · [Portfolio en español](https://lfgcg27.github.io/) · [English CV](https://lfgcg27.github.io/recursos/Luis-Flores-Godoy-CV-EN.pdf)
 
 - **[Inference Lab](https://github.com/lfgcg27/inference-lab)** compares saved model responses and lets you explore disagreements, order handling and SQL tests.
 - **[OrderLens](https://github.com/lfgcg27/orderlens)** shows why an incorrect join inflates sales and how a missing page of orders changes the result.

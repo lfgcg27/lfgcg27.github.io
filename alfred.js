@@ -197,6 +197,7 @@ const alfred=(()=>{
       r=ruta;
       i=pieza;
       history.replaceState(null,"",`${raiz}/${origen(r,i)}`);
+      actualizarIdioma();
       actualizar(cambia);
     }
     function acercar(destino,block="nearest"){

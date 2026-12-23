@@ -299,3 +299,7 @@ details[open]>summary,summary:hover,.metodo summary:hover,.trayectoria summary:h
   .trayectoria .idiomas{padding-top:20px}
   .metodo summary{font-size:16px}
 }
+
+.idioma{display:inline-flex;align-items:center;min-height:44px;padding-inline:5px;color:#d4dcea}
+.idioma:hover,.idioma:focus-visible{color:var(--menta)}
+@media(max-width:420px){.acciones{gap:9px}.acciones .contacto{padding-inline:9px}.acciones .cv{gap:5px}}

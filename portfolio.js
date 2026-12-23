@@ -286,8 +286,13 @@ function iniciarDemo(demo){
   elegir(0);
 }
 
+function actualizarIdioma(){
+  $("english").href="en/"+location.hash;
+}
+
 function navegar(){
   if(location.hash==="#proyecto/pedidos")history.replaceState(null,"","#proyecto/orderlens");
+  actualizarIdioma();
   const ruta=location.hash.slice(1)||"inicio";
   const vistas={perfil,contacto,proyectos:catalogo};
   const seccion=ruta.startsWith("proyecto/alfred/")?"proyecto/alfred":ruta;

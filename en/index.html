@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070c">
+  <meta name="description" content="Luis Flores Godoy, physicist working in AI evaluation, automation and data analysis. Interactive projects with Python and SQL.">
+  <title>Luis Flores Godoy · Applied AI and data</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="../alfred.css">
+  <script defer src="proyectos.js"></script>
+  <script defer src="../recursos/ejemplos.js"></script>
+  <script defer src="filamentos.js"></script>
+  <script defer src="../recursos/alfred-datos.js"></script>
+  <script defer src="alfred.js"></script>
+  <script defer src="portfolio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#proyectos">Skip to projects</a>
+  <header>
+    <a class="marca" href="#inicio" aria-label="Luis Flores Godoy, home">
+      <canvas id="firma" width="160" height="96" aria-hidden="true"></canvas><span>LFG</span>
+    </a>
+    <div class="acciones"><a class="idioma" id="espanol" href="https://lfgcg27.github.io/" lang="es" hreflang="es" aria-label="Versión en español">ES</a>
+      <a class="cv" href="../recursos/Luis-Flores-Godoy-CV-EN.pdf" download>Download CV <span class="download" aria-hidden="true"></span></a>
+      <a class="contacto" href="#contacto">Contact <i aria-hidden="true"></i></a>
+    </div>
+  </header>
+  <main>
+    <div id="inicio">
+      <canvas id="ondas" aria-hidden="true"></canvas>
+      <div class="presentacion">
+        <p class="disciplina">Applied AI <span>·</span> Automation <span>·</span> Data</p>
+        <h1>Luis Flores Godoy</h1>
+        <p class="bio">I'm a physicist working in applied AI. I want to understand where models fail, which workflows are worth automating and when we can trust the data.</p>
+        <a class="enlace yo" href="#perfil">About me <i aria-hidden="true"></i></a>
+      </div>
+      <div id="destacados" aria-label="Featured projects" role="group"></div>
+      <a id="archivo" class="destino" href="#proyectos">
+        <span class="punto" aria-hidden="true"></span>
+        <span class="titulo">All projects <i aria-hidden="true"></i></span>
+      </a>
+      <div class="pie">
+        <span class="lugar"><span class="localizacion" aria-hidden="true"></span>Badajoz, Spain</span>
+        <div class="pasos" hidden>
+          <button type="button" aria-label="Previous featured projects">←</button>
+          <span role="status"></span>
+          <button type="button" aria-label="Next featured projects">→</button>
+        </div>
+        <button id="pausa" type="button" aria-label="Pause animation"><span aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <div class="pagina" id="interior" hidden tabindex="-1"></div>
+    <noscript>Enable JavaScript to explore the projects. You can also download the CV from the header.</noscript>
+  </main>
+</body>
+</html>

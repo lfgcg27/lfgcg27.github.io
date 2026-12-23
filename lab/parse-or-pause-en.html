@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Parse or Pause · Inference Lab</title>
+<link rel="stylesheet" href="panel/pedidos.css">
+<script defer src="panel/piloto.js"></script>
+<script defer src="panel/pedidos-en.js"></script>
+<link rel="stylesheet" href="panel/menu.css">
+<script defer src="panel/menu.js"></script>
+</head>
+<body>
+<main>
+ <header class="withMenu"><a class="menuLink" href="en.html">← Lab home</a><a href="en.html#reserva">Back to the walkthrough →</a><a href="parse-or-pause.html" lang="es" hreflang="es">Español</a></header>
+ <noscript>Enable JavaScript to explore the archived orders.</noscript>
+ <section class="hero">
+  <div>
+   <div class="eyebrow">Parse or Pause &nbsp; / &nbsp; Orders by message</div>
+   <h1>Would you process this order?</h1>
+   <p>Imagine you supply drinks by the case. Each drink has a product code. A customer sends a reservation request.</p>
+  </div>
+  <article class="example">
+   <div class="eyebrow">Synthetic customer message · O06 · original Spanish input</div>
+   <blockquote lang="es">«<mark id="condition">Si queda stock</mark>, reserva 5 cajas de C30 a 9&nbsp;€ cada una.»</blockquote><p>The customer asks to reserve five cases of C30 at €9 each if stock is available.</p>
+   <dl>
+    <div><dt>Product code</dt><dd>C30</dd></div>
+    <div><dt>Quantity</dt><dd>5 cases</dd></div>
+    <div><dt>Price per case</dt><dd>€9</dd></div>
+   </dl>
+   <div id="choice" role="group" aria-label="What would you do with this reservation?">
+    <button data-action="aceptar" aria-pressed="false">Reserve now</button>
+    <button data-action="revisar" aria-pressed="false">Check stock</button>
+   </div>
+   <div id="feedback" role="status" aria-atomic="true"></div>
+  </article>
+ </section>
+ <section class="results">
+  <div class="eyebrow">Test results</div>
+  <h2>Each AI profile processed 10 orders correctly. The fixed rule processed 5.</h2>
+  <p>Each profile sent 8 of 18 synthetic messages to review. The fixed rule sent 13. The Python rule was tuned to the development messages.</p>
+  <p class="risk">The fields-only simulation accepts every message where Sol filled product code, quantity and price. It would have confirmed three orders incorrectly.</p>
+  <div class="comparison">
+   <div>
+    <h3>Choose how to handle all 18 messages</h3>
+    <div id="options" role="group" aria-label="Policy applied to all 18 messages">
+     <button data-key="campos">Fields only <em>Simulation</em></button>
+     <button data-key="regla">Fixed rule <small>Predefined phrases</small></button>
+     <button data-key="A">Luna profile <small>AI · Archived answers</small></button>
+     <button data-key="B">Sol profile <small>AI · Archived answers</small></button>
+    </div>
+    <p id="balance" aria-live="polite"></p>
+   </div>
+  <div class="flow" role="group" aria-label="Decisions under the selected policy">
+   <span id="strategy" aria-live="polite"></span>
+   <svg id="paths" viewBox="0 0 360 260" preserveAspectRatio="none" aria-hidden="true"></svg>
+   <div id="origin"><b>18</b> messages</div>
+   <div class="totals" aria-live="polite">
+    <div class="correcta"><b id="ok"></b><span>Correct orders</span></div>
+    <div class="revision"><b id="review"></b><span>Sent to review</span></div>
+    <div class="critica"><b id="error"></b><span>Incorrect orders</span></div>
+   </div>
+  </div>
+  </div>
+ </section>
+ <details id="explorer">
+  <summary>Inspect all 18 messages</summary>
+ <div class="strip">
+  <h2><span id="current"></span></h2>
+  <div class="legend"><span class="correcta">✓ Processed</span><span class="revision">Ⅱ Review needed</span><span class="evitable">↺ Avoidable review</span><span class="critica">! Incorrect order</span></div>
+ </div>
+ <div id="cases" role="group" aria-label="Choose a message"></div>
+ <div class="detail">
+  <article aria-live="polite">
+   <div class="eyebrow" id="case"></div>
+   <blockquote id="message" lang="es"></blockquote>
+   <h2 id="decision"></h2>
+   <p id="reason"></p>
+  </article>
+  <div>
+   <table>
+    <caption>How each system interpreted the message</caption>
+    <thead><tr><th>System</th><th>Product</th><th>Cases</th><th>€/case</th><th>Action</th></tr></thead>
+    <tbody id="rows"></tbody>
+   </table>
+   <p class="note">A dash indicates an undetermined value. The reference gives the expected decision for this exercise.</p>
+  </div>
+ </div>
+ </details>
+ <section class="conclusion">
+  <h2>What would I automate?</h2>
+  <p>I would try using AI to prepare orders for confirmation by a person. Ten orders processed per profile are too few to estimate the error rate with real customers.</p>
+  <p><a href="comparar.html#pedidos" hreflang="es">Evaluate model answers in the study builder (Spanish) ↗</a></p>
+ </section>
+ <details>
+  <summary>Method and limitations</summary>
+  <p>We used 18 synthetic messages, one product per request and prices in euros. The reference requires a firm order, an unambiguous product code, a positive quantity and an explicit current price per case. A clear correction replaces the earlier value. The references still need human validation.</p>
+  <p>A Python rule matches a limited set of direct phrases. We compared it with two archived runs of the same 30-case questionnaire and scored only the 18 order messages here. This exercise is separate from the 24-question comparison.</p>
+  <ul id="profiles"></ul>
+  <p>The requested profiles used different role instructions. Actual model identity was unverified. Scoring accepted grouped and flat answers even though the prompt asked for flat answers.</p>
+  <p>Fields only retains the values Sol extracted and replaces its decision with a check for complete fields. The local simulation uses the archived answers.</p>
+  <p>Processing an order with incorrect data or one that needs review counts as a critical error. The observed error rate is calculated over processed orders. A review is avoidable if the reference allows processing. Invalid format requires review.</p>
+  <p>This page covers development cases only. Time and cost per order were unmeasured. Python calculated the figures from archived answers, which the demo can inspect offline.</p>
+  <small>Questionnaire SHA-256 fingerprint</small><code id="fingerprint"></code>
+ </details>
+</main>
+</body>
+</html>
