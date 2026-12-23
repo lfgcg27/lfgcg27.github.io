@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Two answers to the same inventory problem claim maximum confidence. Only one adds up to the units the warehouse received.">
+<title>100% confidence. Four units too many. · Inference Lab</title>
+<link rel="alternate" hreflang="es" href="lab-1.html">
+<link rel="stylesheet" href="panel/bienvenida.css">
+<link rel="stylesheet" href="lab-1.css">
+<link rel="stylesheet" href="../cabecera.css?v=cd740d2">
+<link rel="stylesheet" href="panel/idioma.css">
+<script defer src="lab-1.js"></script>
+</head>
+<body class="portada">
+<a class="skip" href="#main">Skip to the case study</a>
+<main id="main">
+<header class="lab-bar"><a class="lab-portfolio" href="en.html?v=bi1#portico">← Inference Lab</a>
+<details class="idioma"><summary>Select language</summary><div class="opciones-idioma"><a id="language" href="lab-1.html" lang="es" hreflang="es">Español</a><span lang="en" aria-current="true">English</span></div></details></header>
+<div class="case-intro">
+<h1><span>100% confidence.</span> Four units too many.</h1>
+<p class="lead">Two answers to the same inventory problem claim maximum confidence. Only one adds up to the units the warehouse received.</p>
+</div>
+<section class="context" aria-labelledby="context-heading">
+<h2 id="context-heading">What we tested and why</h2>
+<div class="context-copy"><p>If you use AI to review an order or reconcile stock, can you rely on its stated confidence to decide when to ask for a review? A second answer takes another call, and when the answers disagree you still have to choose.</p><p>We tested five ways to make that decision on fictional exercises based on operational tasks such as reconciling inventory or scheduling shifts. The warehouse case on this page is one of those exercises.</p><p>In this case, the second opinion found the solution, but a confidence tie kept the wrong answer. The demo shows how an inventory rule can catch that mistake using the task inputs and what kinds of errors can still pass the check.</p></div>
+</section>
+<section class="context" aria-labelledby="warehouse-heading">
+<h2 id="warehouse-heading">The warehouse exercise</h2>
+<div class="context-copy"><p>Imagine a warehouse that starts empty. Over eight days it receives 31 units in batches with different expiry dates. Customers request 24 units in total. Each day, the warehouse removes the batches that expire, receives new stock and fills orders from the oldest arrivals first. Any demand it cannot meet that day goes unfulfilled.</p><p>We asked the same AI model to solve the problem twice, once at medium reasoning effort and once at high effort. For each run, it had to report how many units expired, how many units customers ordered but never received, and how many remained in stock at the end of day eight.</p></div>
+</section>
+<nav class="contents" aria-label="Case study sections"><a class="goLab" href="#balance">Check the stock balance <span aria-hidden="true">↓</span></a><a class="methodLink" href="#estudio">Compare the five strategies</a><a class="methodLink" href="#metodo">Method and limitations</a></nav>
+<section id="balance" aria-labelledby="balance-heading">
+<h2 id="balance-heading">Check the stock balance</h2>
+<p>Choose an answer and add the units that expired, the units delivered and the units still in stock. The sum should match the 31 units received. To work out how many were delivered, subtract the unmet demand in the answer from the 24 units requested.</p>
+<div class="choices" role="group" aria-labelledby="balance-heading"><button type="button" data-choice="0" aria-pressed="true">Medium effort</button><button type="button" data-choice="1" aria-pressed="false">High effort</button><button type="button" data-choice="2" aria-pressed="false">Counterexample</button></div>
+<div class="card" aria-live="polite" aria-atomic="true">
+<p class="eyebrow">Reported confidence <strong id="confidence">100/100</strong></p>
+<div class="terms">
+<div><strong id="expired">13</strong><span>Expired</span></div>
+<div><strong id="served">21</strong><span>Delivered</span></div>
+<div><strong id="stock">1</strong><span>Closing stock</span></div>
+<div><strong id="total">35</strong><span>Total</span></div>
+</div>
+<div class="meter" aria-hidden="true"><div class="received"></div><div id="over"></div></div>
+<p class="marker">Units received · 31</p>
+<p id="status" class="verdict" data-failure="true">The answer accounts for 35 units. Only 31 came in.</p>
+<p id="explanation">If unmet demand was 3 units, 21 units were fulfilled. Add 13 expired units and 1 in closing stock and you get 4 extra units.</p>
+</div>
+<details id="dias"><summary>Show daily stock movements</summary><p>Each day, remove expired batches, receive new stock and fulfil demand in order of arrival. Unmet demand is lost on the day.</p>
+<table><thead><tr><th scope="col">Day</th><th scope="col">Received</th><th scope="col">Expired</th><th scope="col">Demand</th><th scope="col">Fulfilled</th><th scope="col">Unmet</th><th scope="col">Closing</th></tr></thead><tbody><tr><td>1</td><td>5</td><td>0</td><td>1</td><td>1</td><td>0</td><td>4</td></tr><tr><td>2</td><td>10</td><td>0</td><td>2</td><td>2</td><td>0</td><td>12</td></tr><tr><td>3</td><td>0</td><td>2</td><td>4</td><td>4</td><td>0</td><td>6</td></tr><tr><td>4</td><td>9</td><td>0</td><td>3</td><td>3</td><td>0</td><td>12</td></tr><tr><td>5</td><td>0</td><td>9</td><td>4</td><td>3</td><td>1</td><td>0</td></tr><tr><td>6</td><td>4</td><td>0</td><td>6</td><td>4</td><td>2</td><td>0</td></tr><tr><td>7</td><td>3</td><td>0</td><td>2</td><td>2</td><td>0</td><td>1</td></tr><tr><td>8</td><td>0</td><td>0</td><td>2</td><td>1</td><td>1</td><td>0</td></tr></tbody></table>
+<p>Audited result. 11 units expired, 4 units of demand went unmet, and closing stock was 0.</p></details>
+</section>
+<section id="estudio" aria-labelledby="study-heading">
+<h2 id="study-heading">Compare the five strategies</h2>
+<h3>Which problems did we use?</h3>
+<p>We created 12 types of exercise. Each type had two problems with the same rules and different inputs. The inventory type, for example, used two fictional warehouses with different batches and orders.</p>
+<ul class="task-groups"><li><strong>Records and calculations.</strong> Inventory, support tickets, tiered billing, workshop attendance, carryover allowances and reconciling occupancy counts.</li><li><strong>Search and planning.</strong> Routes, shift rosters, loading equipment, signal sequences, recording schedules and sensor placement.</li></ul>
+<p>That gives 24 problems. For each one, we requested one answer at medium effort and one at high effort, then repeated the test in a second round. We collected 96 answers and applied all five rules to the same set. Each rule picks one answer per problem per round, so its full score is out of 48. An answer is marked correct when it matches every figure the exercise asks for.</p>
+<h3>How each strategy makes a decision</h3>
+<ul class="task-groups"><li><strong>Use medium.</strong> Uses the medium-effort answer.</li><li><strong>Use high.</strong> Uses the high-effort answer.</li><li><strong>Choose by task type.</strong> Uses medium for records and calculations, and high for search and planning.</li><li><strong>Review when uncertain.</strong> Starts with medium. Requests high effort if the answer is unusable or reports confidence below 90 out of 100.</li><li><strong>Always get two answers.</strong> Requests both medium and high. If they disagree, it chooses the answer with higher reported confidence. A tie keeps the medium-effort answer.</li></ul>
+<h3>How do the results change under another scoring choice?</h3>
+<p>The table starts with all problems and the original scoring rules. Try excluding the two inventory problems to see whether they drive the result. You can also see what happens under another reading of two sensor-placement problems.</p>
+<details id="sensores" class="scoring-note"><summary>Why are there two ways to score the sensor exercises?</summary><p>The task was to choose sensors to cover several zones. The original scoring required at least one sensor per zone and two for a special zone. The wording can also be read as requiring two sensors in every zone. You can apply that reading or exclude both sensor problems to see how the comparison changes.</p></details>
+<div class="scenario"><label for="scenario">What to compare</label><select id="scenario"><option value="0">All problems, original scoring</option><option value="1">Exclude the two inventory problems</option><option value="2">Require two sensors in every zone</option><option value="3">Exclude the two sensor problems</option></select></div>
+<p id="interpretation" aria-live="polite">High effort solved the warehouse problem on this page in both rounds. It was the only problem where the two answers differed. The confidence rule skipped review, and a tie kept the wrong answer after the second opinion.</p>
+<table><thead><tr><th scope="col">Strategy</th><th scope="col">Correct</th><th scope="col">Answers requested (medium + high)</th><th scope="col">Estimated time (s)</th></tr></thead><tbody><tr><th scope="row">Use medium</th><td><span data-score>46/48</span></td><td>48 + 0</td><td>780</td></tr><tr><th scope="row">Use high</th><td><span data-score>48/48</span></td><td>0 + 48</td><td>840</td></tr><tr><th scope="row">Choose by task type</th><td><span data-score>46/48</span></td><td>24 + 24</td><td>828</td></tr><tr><th scope="row">Review when uncertain</th><td><span data-score>46/48</span></td><td>48 + 0</td><td>780</td></tr><tr><th scope="row">Always get two answers</th><td><span data-score>46/48</span></td><td>48 + 48</td><td>1 620</td></tr></tbody></table>
+<p class="note">The last two columns describe the full study under every scoring view. Estimated time sums the observed intervals of the requests each strategy would use, including coordination. The platform did not show token usage or billed costs.</p>
+</section>
+<section id="metodo" aria-labelledby="method-heading">
+<h2 id="method-heading">Method and limitations</h2>
+<p>We used GPT-6.2 Sol in fresh Codex sessions and fixed the prompts, reference answers and selection rules in advance. We reversed the order of the effort settings in round two. Every setting gave exactly the same answer when we repeated each problem. The audit recalculated the results from the saved responses.</p><p>We devised the stock-balance check after observing the failure. It can rule out an impossible answer here, and fresh exercises would be needed to measure how many errors it catches. Both rounds reproduced the same warehouse error, so the two extra correct decisions at high effort come from one distinct problem.</p>
+</section>
+<noscript><p>Enable JavaScript to compare answers and change the case selection.</p></noscript>
+<footer><span>Luis Flores Godoy · Inference Lab</span><span>Synthetic benchmark · Evaluation case prepared with Codex</span></footer>
+</main>
+<script type="application/json" id="study-data">{"vectors": [[13, 3, 1], [11, 4, 0], [10, 3, 0]], "statuses": ["The answer accounts for 35 units. Only 31 came in.", "The balance checks out and the daily calculation confirms the answer.", "The balance checks out, but the answer is wrong."], "explanations": ["If unmet demand was 3 units, 21 units were fulfilled. Add 13 expired units and 1 in closing stock and you get 4 extra units.", "The warehouse fulfilled 20 of the 24 units requested. Another 11 expired, leaving zero in stock.", "This constructed example assigns 21 units to fulfilled demand and 10 to expiry. The total balances. Daily movements show that 11 actually expired."], "total": 31, "demand": 24, "scores": [[46, 48, 46, 46, 46], [44, 44, 44, 44, 44], [42, 44, 42, 42, 42], [42, 44, 42, 42, 42]], "denominators": [48, 44, 48, 44], "interpretation": ["High effort solved the warehouse problem on this page in both rounds. It was the only problem where the two answers differed. The confidence rule skipped review, and a tie kept the wrong answer after the second opinion.", "Exclude both inventory problems from both rounds and the five strategies tie. The entire gap came from the warehouse problem on this page.", "Requiring two sensors per zone changes the correct answer to both exercises. Each strategy loses four correct decisions, two per round. The gap stays the same.", "Exclude both sensor problems from both rounds and high still leads by two correct decisions. Both come from the same warehouse problem."]}</script>
+</body>
+</html>

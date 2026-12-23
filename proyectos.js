@@ -17,6 +17,7 @@ const proyectos = [
     limite: "Aquí se muestran dos rondas con las mismas preguntas y los niveles de esfuerzo solicitados en Codex. Hace falta repetir con tareas nuevas para generalizar el resultado.",
     enlaces: [
       ["Abrir Inference Lab", "lab/index.html?v=bi1"],
+      ["Caso de inventario y confianza", "lab/lab-1.html"],
       ["Examinar las respuestas", "lab/explorar.html?v=bi1#empate"],
       ["Ver código y pruebas", "https://github.com/lfgcg27/inference-lab"]
     ]
