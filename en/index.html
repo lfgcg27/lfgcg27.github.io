@@ -9,12 +9,14 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="estilo.css">
   <link rel="stylesheet" href="../alfred.css">
+  <link rel="stylesheet" href="../cabecera.css">
   <script defer src="proyectos.js"></script>
   <script defer src="../recursos/ejemplos.js"></script>
   <script defer src="filamentos.js"></script>
   <script defer src="../recursos/alfred-datos.js"></script>
   <script defer src="alfred.js"></script>
   <script defer src="portfolio.js"></script>
+  <script defer src="../idioma.js"></script>
 </head>
 <body>
   <a class="skip" href="#proyectos">Skip to projects</a>
@@ -22,7 +24,14 @@
     <a class="marca" href="#inicio" aria-label="Luis Flores Godoy, home">
       <canvas id="firma" width="160" height="96" aria-hidden="true"></canvas><span>LFG</span>
     </a>
-    <div class="acciones"><a class="idioma" id="espanol" href="https://lfgcg27.github.io/" lang="es" hreflang="es" aria-label="Versión en español">ES</a>
+    <div class="acciones">
+      <details class="idioma">
+        <summary>Select language</summary>
+        <div class="opciones-idioma">
+          <a id="espanol" href="../" lang="es" hreflang="es">Español</a>
+          <button type="button" lang="en" aria-current="true">English</button>
+        </div>
+      </details>
       <a class="cv" href="../recursos/Luis-Flores-Godoy-CV-EN.pdf" download>Download CV <span class="download" aria-hidden="true"></span></a>
       <a class="contacto" href="#contacto">Contact <i aria-hidden="true"></i></a>
     </div>

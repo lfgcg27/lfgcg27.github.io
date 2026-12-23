@@ -1,0 +1,116 @@
+.acciones {
+  gap: clamp(10px, 1.15vw, 22px);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.acciones > a, .idioma summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 44px;
+  padding: 10px 21px;
+  color: var(--blanco);
+  border: 1px solid #ffffff47;
+  border-radius: 24px;
+  white-space: nowrap;
+}
+
+.acciones > a:hover, .idioma summary:hover, .idioma[open] > summary {
+  color: var(--blanco);
+  background: #ffffff0b;
+  border-color: #fff9;
+}
+
+.idioma {
+  position: relative;
+}
+
+.idioma summary {
+  list-style: none;
+}
+
+.idioma summary::-webkit-details-marker {
+  display: none;
+}
+
+.idioma summary::after {
+  content: "";
+  width: .48em;
+  height: .48em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.idioma[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.opciones-idioma {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1;
+  width: 100%;
+  min-width: 150px;
+  padding: 6px;
+  border: 1px solid #ffffff47;
+  border-radius: 18px;
+  background: #0c111b;
+  box-shadow: 0 12px 30px #0008;
+}
+
+.opciones-idioma > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  width: 100%;
+  padding: 8px 14px;
+  border-radius: 12px;
+  outline-offset: -2px;
+}
+
+.opciones-idioma > :hover, .opciones-idioma > :focus-visible {
+  background: #ffffff12;
+}
+
+.opciones-idioma [aria-current] {
+  color: var(--menta);
+}
+
+.opciones-idioma [aria-current]::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+@media (max-width: 780px) {
+  header { top: 20px; }
+  .acciones { font-size: 14px; gap: 10px; }
+  .acciones > a, .idioma summary { padding: 8px 13px; gap: 10px; }
+}
+
+@media (max-width: 650px) {
+  header {
+    top: 16px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .acciones { display: contents; }
+  .marca { grid-area: 1 / 1; justify-self: start; }
+  .idioma { grid-area: 1 / 1 / 2 / -1; justify-self: end; z-index: 1; }
+  .acciones > a { width: 100%; }
+  #inicio, #interior { padding-top: 144px; }
+}
+
+@media (max-width: 360px) {
+  .acciones { font-size: 13px; }
+  .acciones > a, .idioma summary { padding-inline: 9px; gap: 8px; }
+}

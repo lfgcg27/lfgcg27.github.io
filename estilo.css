@@ -15,12 +15,9 @@ header,.pie{position:absolute;z-index:3;left:var(--margen);right:var(--margen);j
 header{top:clamp(22px,4.7vh,62px)}
 .marca{gap:10px;font-size:23px;line-height:1;font-weight:650;letter-spacing:-.07em}
 #firma{width:53px;height:32px}
-.acciones{gap:clamp(22px,2.4vw,48px);font-size:15px;font-weight:500}
-.cv,.contacto,.enlace{gap:12px;min-height:44px;width:fit-content}
-.cv{color:#d4dcea}
-.contacto{border:1px solid #ffffff47;padding:10px 21px;border-radius:24px;gap:15px}
-.contacto:hover,.botones a:hover,.pasos button:hover,#pausa:hover{background:#ffffff0b;border-color:#fff9}
-.cv:hover,.enlace:hover,.volver:hover{color:var(--menta)}
+.enlace{gap:12px;min-height:44px;width:fit-content}
+.botones a:hover,.pasos button:hover,#pausa:hover{background:#ffffff0b;border-color:#fff9}
+.enlace:hover,.volver:hover{color:var(--menta)}
 /* Flechas con el mismo grosor en todas las plataformas. */
 i,.download{font-style:normal;display:inline-block;width:.8em;height:.8em;position:relative;flex:none}
 i:before,.download:before{content:"";position:absolute;inset:0;border-top:1.55px solid currentColor;border-right:1.55px solid currentColor}
@@ -104,7 +101,6 @@ h1,h2,h3,.titulo{line-height:1.08;letter-spacing:-.055em;font-weight:550}
 @media(max-width:610px){
   :root{--margen:6.25vw}
   header{top:20px}.marca{gap:5px;font-size:19px}#firma{width:40px;height:26px}
-  .acciones{gap:16px;font-size:13px}.contacto{padding:7px 13px;gap:10px;min-height:38px}.cv{gap:8px}
   #inicio{min-height:max(920px,100svh);padding:102px 0 20px}.presentacion{width:88%}
   .disciplina{font-size:clamp(10px,2.65vw,12px);letter-spacing:.07em;gap:.6em}.disciplina:before{width:18px}
   .presentacion h1{font-size:clamp(39px,11vw,60px);margin:16px 0}.bio{font-size:17px;line-height:1.48}
@@ -248,7 +244,6 @@ code{color:#d2e7ff;overflow-wrap:anywhere}
   .selector button{font-size:13px;min-height:38px;padding:9px 11px}
   #demo{padding:21px 16px}#demo #conclusion{font-size:17px}
   .botones{margin-bottom:36px}
-  .acciones .cv{min-height:40px}
   .pasos{gap:9px}
   .botones a{max-width:100%}
   .cierre{align-items:flex-start;flex-direction:column}
@@ -299,7 +294,3 @@ details[open]>summary,summary:hover,.metodo summary:hover,.trayectoria summary:h
   .trayectoria .idiomas{padding-top:20px}
   .metodo summary{font-size:16px}
 }
-
-.idioma{display:inline-flex;align-items:center;min-height:44px;padding-inline:5px;color:#d4dcea}
-.idioma:hover,.idioma:focus-visible{color:var(--menta)}
-@media(max-width:420px){.acciones{gap:9px}.acciones .contacto{padding-inline:9px}.acciones .cv{gap:5px}}
