@@ -40,8 +40,8 @@ const proyectos = [
     pregunta: "When should an assistant act or stop?",
     descripcion: "I designed an assistant that adapts how it works to each request. Explore when it reads memory, delegates or waits for approval.",
     destacado: true,
-    tecnologias: ["Codex", "Python", "SQLite", "JavaScript"],
+    tecnologias: ["Codex", "Python", "SQLite", "JavaScript", "n8n"],
     aportacion: "I set the boundaries for what the assistant could do on its own and what required my approval. I used AI assistance to build a standalone portfolio edition with fictional examples and recovery tests.",
-    limite: "The map illustrates the original assistant architecture. The delivery exercise replays Python and SQLite results with a simulated inbox. The website runs offline without accessing accounts or running agents."
+    limite: "The map illustrates the original assistant architecture. The delivery exercise replays Python and SQLite results with a simulated inbox. The quote walkthrough shows recorded local n8n runs with fictional documents. The website runs offline without accessing accounts or running agents."
   }
 ];

@@ -40,8 +40,8 @@ const proyectos = [
     pregunta: "¿Cuándo debe actuar la IA y cuándo parar?",
     descripcion: "Diseñé un asistente que adapta su forma de trabajar a cada petición. Explora cuándo usa memoria, reparte el trabajo o espera permiso.",
     destacado: true,
-    tecnologias: ["Codex", "Python", "SQLite", "JavaScript"],
+    tecnologias: ["Codex", "Python", "SQLite", "JavaScript", "n8n"],
     aportacion: "Definí qué podía hacer el asistente por su cuenta y qué requería mi aprobación. Con ayuda de IA preparé una versión didáctica con ejemplos ficticios y pruebas de recuperación tras fallos.",
-    limite: "El mapa explica la arquitectura del asistente original. La prueba reproduce resultados de Python y SQLite con un buzón simulado. Esta web funciona sin acceder a cuentas ni ejecutar agentes."
+    limite: "El mapa explica la arquitectura del asistente original. La prueba del aviso reproduce resultados de Python y SQLite con un buzón simulado. La de presupuestos muestra ejecuciones locales de n8n con documentos ficticios. Esta web funciona sin acceder a cuentas ni ejecutar agentes."
   }
 ];

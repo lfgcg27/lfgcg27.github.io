@@ -1,0 +1,140 @@
+{
+  "caso": "limite",
+  "flujo": "FlujoPrivado0006",
+  "ejecucion": null,
+  "inicio": "2026-12-23T10:30:52.285Z",
+  "milisegundosCLI": 7465,
+  "ultimo": "Registro simulado",
+  "nodos": [
+    "Inicio manual",
+    "Correos ficticios",
+    "Recepción",
+    "Extracción",
+    "Normalización",
+    "Comprobación",
+    "Decisión",
+    "Revisión humana pendiente",
+    "Registro simulado"
+  ],
+  "coincide": true,
+  "salida": {
+    "nuevos": [
+      {
+        "clave": "COM-17-limite-v1",
+        "limiteCent": 35000,
+        "obligatorio": "CSV",
+        "filas": [
+          {
+            "nombre": "Atlas",
+            "prefijo": "A",
+            "revision": 1,
+            "archivo": "atlas.txt",
+            "mensajes": [
+              "M-81"
+            ],
+            "problemas": [],
+            "repetidos": 0,
+            "texto": "Presupuesto Atlas | revisión 1\nA-P | Cuota mensual: 280,00 EUR\nA-P | Alta obligatoria: 70,00 EUR\nA-F | Exportación incluida: CSV y PDF\nCondiciones | Impuestos incluidos. Al inicio se cobra una cuota y el alta. Sin otros cargos.",
+            "campos": {
+              "cuota": [
+                {
+                  "linea": 2,
+                  "clausula": "A-P",
+                  "valor": "280,00 EUR"
+                }
+              ],
+              "alta": [
+                {
+                  "linea": 3,
+                  "clausula": "A-P",
+                  "valor": "70,00 EUR"
+                }
+              ],
+              "formato": [
+                {
+                  "linea": 4,
+                  "clausula": "A-F",
+                  "valor": "CSV y PDF"
+                }
+              ]
+            },
+            "cuotaCent": 28000,
+            "altaCent": 7000,
+            "csv": true,
+            "totalCent": 35000,
+            "margenCent": 0,
+            "estado": "apta",
+            "motivos": [
+              "Dentro del límite y con CSV"
+            ]
+          },
+          {
+            "nombre": "Brisa",
+            "prefijo": "B",
+            "revision": 1,
+            "archivo": "brisa.txt",
+            "mensajes": [
+              "M-82"
+            ],
+            "problemas": [],
+            "repetidos": 0,
+            "texto": "Presupuesto Brisa | revisión 1\nB-P | Cuota mensual: 330 EUR\nB-P | Alta obligatoria: 0 EUR\nB-F | Exportación incluida: CSV\nCondiciones | Impuestos incluidos. Al inicio se cobra una cuota y el alta. Sin otros cargos.",
+            "campos": {
+              "cuota": [
+                {
+                  "linea": 2,
+                  "clausula": "B-P",
+                  "valor": "330 EUR"
+                }
+              ],
+              "alta": [
+                {
+                  "linea": 3,
+                  "clausula": "B-P",
+                  "valor": "0 EUR"
+                }
+              ],
+              "formato": [
+                {
+                  "linea": 4,
+                  "clausula": "B-F",
+                  "valor": "CSV"
+                }
+              ]
+            },
+            "cuotaCent": 33000,
+            "altaCent": 0,
+            "csv": true,
+            "totalCent": 33000,
+            "margenCent": 2000,
+            "estado": "apta",
+            "motivos": [
+              "Dentro del límite y con CSV"
+            ]
+          }
+        ],
+        "aptas": [
+          "Atlas",
+          "Brisa"
+        ],
+        "pendientes": [],
+        "propuesta": "Comparar",
+        "revisionHumana": {
+          "estado": "pendiente",
+          "tareas": [
+            "Ambas cumplen. Pedir un criterio de desempate."
+          ],
+          "destino": "Bandeja de revisión simulada"
+        }
+      }
+    ],
+    "eventos": [
+      {
+        "clave": "COM-17-limite-v1",
+        "resultado": "registrada",
+        "accion": null,
+        "adjuntosRepetidos": 0
+      }
+    ]
+  }
+}

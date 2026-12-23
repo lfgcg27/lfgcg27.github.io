@@ -117,8 +117,11 @@ const alfred=(()=>{
     return `<div class="linea">${volver()}${volver("proyectos","All projects")}</div>
       <div class="af-intro"><div><p class="kicker">${p.categoria} · Architecture</p>
         <h1>Alfred</h1><p class="bajada">${p.descripcion}</p></div>
+        <div class="af-pruebas">
         <a id="af-atajo" class="af-atajo"><span class="kicker">${icono("aviso")} Interactive exercise</span>
         <strong>Did the notice arrive? ${flecha}</strong><span>The receipt is missing. Decide whether to send the notice again.</span></a>
+        <a id="af-ofertas" class="af-atajo"><span class="kicker">${icono("ofertas")} PDFs and n8n</span>
+        <strong>Which quote fits? ${flecha}</strong><span>Check both quotes and see what happens if a price changes.</span></a></div>
       </div>
       <section id="af-mapa" aria-label="Illustrated architecture walkthrough">
         <div class="af-titulo"><h2>What would you ask Alfred?</h2><p>Choose a request, then select a component to see whether it is involved and why.</p></div>
@@ -177,10 +180,12 @@ const alfred=(()=>{
       });
       const [d,razon]=r.motivos[i];
       $("af-atajo").href=irAviso("E1");
+      $("af-ofertas").href=`${raiz}/presupuestos/${origen(r,i)}`;
       tablero.querySelector(".af-respuesta").innerHTML=`
         <span class="kicker">Illustrated example</span>
         <p class="af-frase">«${r.pregunta}»</p>
         <h3>${r.resultado}</h3><p>${r.detalle}</p>
+        ${r.id==="ofertas"?`<a class="af-link" href="${$("af-ofertas").hash}">See the PDFs and the n8n runs →</a>`:""}
         ${r.id==="plazos"?`<a class="af-link" href="${irAviso("R1")}">Recover the missing page →</a>`:""}
         <div class="af-motivo"><h3>${piezas[i][1]} <small>${r.activas.includes(i)?"In use":"Outside this request"}</small></h3>
         <p>${piezas[i][2]} ${razon}</p>
@@ -197,7 +202,7 @@ const alfred=(()=>{
       r=ruta;
       i=pieza;
       history.replaceState(null,"",`${raiz}/${origen(r,i)}`);
-      updateLanguageLink();
+      actualizarIdioma();
       actualizar(cambia);
     }
     function acercar(destino,block="nearest"){
@@ -337,7 +342,10 @@ const alfred=(()=>{
   }
   function mostrar(el,p,args){
     if(args[0]==="aviso")aviso(el,args.slice(1));
-    else mapa(el,p,args);
+    else if(args[0]==="presupuestos"){
+      const [r,i]=seleccion(args[1],args[2]);
+      presupuestos(el,origen(r,i),r.nombre,args.slice(3));
+    }else mapa(el,p,args);
   }
   return {mostrar};
 })();

@@ -1,0 +1,151 @@
+{
+  "inicio": "2026-12-23T10:29:52.473Z",
+  "imagen": "n8nio/n8n@sha256:ffdb8e7579dc895a636f2454beddc52d2fdb96877b5469f89bc5d0d95b955f67",
+  "casos": [
+    {
+      "caso": "base",
+      "flujo": "FlujoPrivado0001",
+      "ejecucion": null,
+      "inicio": "2026-12-23T10:30:14.408Z",
+      "milisegundosCLI": 8439,
+      "ultimo": "Registro simulado",
+      "nodos": 9,
+      "coincide": true
+    },
+    {
+      "caso": "desconocida",
+      "flujo": "FlujoPrivado0002",
+      "ejecucion": null,
+      "inicio": "2026-12-23T10:30:22.849Z",
+      "milisegundosCLI": 7976,
+      "ultimo": "Registro simulado",
+      "nodos": 9,
+      "coincide": true
+    },
+    {
+      "caso": "duplicado",
+      "flujo": "FlujoPrivado0003",
+      "ejecucion": null,
+      "inicio": "2026-12-23T10:30:30.827Z",
+      "milisegundosCLI": 6958,
+      "ultimo": "Registro simulado",
+      "nodos": 9,
+      "coincide": true
+    },
+    {
+      "caso": "contradiccion",
+      "flujo": "FlujoPrivado0004",
+      "ejecucion": null,
+      "inicio": "2026-12-23T10:30:37.787Z",
+      "milisegundosCLI": 7424,
+      "ultimo": "Registro simulado",
+      "nodos": 9,
+      "coincide": true
+    },
+    {
+      "caso": "caida",
+      "flujo": "FlujoPrivado0005",
+      "ejecucion": null,
+      "inicio": "2026-12-23T10:30:45.213Z",
+      "milisegundosCLI": 7070,
+      "ultimo": "Registro simulado",
+      "nodos": 9,
+      "coincide": true
+    },
+    {
+      "caso": "limite",
+      "flujo": "FlujoPrivado0006",
+      "ejecucion": null,
+      "inicio": "2026-12-23T10:30:52.285Z",
+      "milisegundosCLI": 7465,
+      "ultimo": "Registro simulado",
+      "nodos": 9,
+      "coincide": true
+    },
+    {
+      "caso": "centimo",
+      "flujo": "FlujoPrivado0007",
+      "ejecucion": null,
+      "inicio": "2026-12-23T10:30:59.752Z",
+      "milisegundosCLI": 7277,
+      "ultimo": "Registro simulado",
+      "nodos": 9,
+      "coincide": true
+    },
+    {
+      "caso": "formato",
+      "flujo": "FlujoPrivado0008",
+      "ejecucion": null,
+      "inicio": "2026-12-23T10:31:07.030Z",
+      "milisegundosCLI": 7377,
+      "ultimo": "Registro simulado",
+      "nodos": 9,
+      "coincide": true
+    },
+    {
+      "caso": "revision",
+      "flujo": "FlujoPrivado0009",
+      "ejecucion": null,
+      "inicio": "2026-12-23T10:31:14.408Z",
+      "milisegundosCLI": 8208,
+      "ultimo": "Registro simulado",
+      "nodos": 9,
+      "coincide": true
+    },
+    {
+      "caso": "moneda",
+      "flujo": "FlujoPrivado0010",
+      "ejecucion": null,
+      "inicio": "2026-12-23T10:31:22.617Z",
+      "milisegundosCLI": 9034,
+      "ultimo": "Registro simulado",
+      "nodos": 9,
+      "coincide": true
+    },
+    {
+      "caso": "conflicto",
+      "flujo": "FlujoPrivado0011",
+      "ejecucion": null,
+      "inicio": "2026-12-23T10:31:31.652Z",
+      "milisegundosCLI": 8304,
+      "ultimo": "Registro simulado",
+      "nodos": 9,
+      "coincide": true
+    },
+    {
+      "caso": "sinAlta",
+      "flujo": "FlujoPrivado0012",
+      "ejecucion": null,
+      "inicio": "2026-12-23T10:31:39.958Z",
+      "milisegundosCLI": 8342,
+      "ultimo": "Registro simulado",
+      "nodos": 9,
+      "coincide": true
+    },
+    {
+      "caso": "cero",
+      "flujo": "FlujoPrivado0013",
+      "ejecucion": null,
+      "inicio": "2026-12-23T10:31:48.302Z",
+      "milisegundosCLI": 7002,
+      "ultimo": "Registro simulado",
+      "nodos": 9,
+      "coincide": true
+    },
+    {
+      "caso": "ninguna",
+      "flujo": "FlujoPrivado0014",
+      "ejecucion": null,
+      "inicio": "2026-12-23T10:31:55.306Z",
+      "milisegundosCLI": 9518,
+      "ultimo": "Registro simulado",
+      "nodos": 9,
+      "coincide": true
+    }
+  ],
+  "version": "3.7.5",
+  "red": "none",
+  "importados": 14,
+  "fin": "2026-12-23T10:32:04.826Z",
+  "retirado": true
+}

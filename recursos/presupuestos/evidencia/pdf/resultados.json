@@ -1,0 +1,120 @@
+{
+  "imagen": "n8nio/n8n@sha256:ffdb8e7579dc895a636f2454beddc52d2fdb96877b5469f89bc5d0d95b955f67",
+  "version": "3.7.5",
+  "ensayos": [
+    {
+      "caso": "original",
+      "resultado": "registrada",
+      "ultimo": "Guardar propuesta",
+      "totales": [
+        37000,
+        33000
+      ],
+      "aptas": [
+        "Brisa"
+      ],
+      "filasPrevias": 0,
+      "filaConservada": 1,
+      "propuesta": "Proponer"
+    },
+    {
+      "caso": "reenvio",
+      "resultado": "repetida",
+      "ultimo": "Detener y explicar",
+      "totales": [
+        37000,
+        33000
+      ],
+      "aptas": [
+        "Brisa"
+      ],
+      "filasPrevias": 1,
+      "filaConservada": 1,
+      "propuesta": "Proponer"
+    },
+    {
+      "caso": "modificado",
+      "resultado": "conflicto",
+      "ultimo": "Detener y explicar",
+      "totales": [
+        37000,
+        37500
+      ],
+      "aptas": [],
+      "filasPrevias": 1,
+      "filaConservada": 1,
+      "propuesta": "Ninguna"
+    },
+    {
+      "caso": "desconocido",
+      "resultado": "conflicto",
+      "ultimo": "Detener y explicar",
+      "totales": [
+        37000,
+        null
+      ],
+      "aptas": [],
+      "filasPrevias": 1,
+      "filaConservada": 1,
+      "propuesta": "Aclarar"
+    },
+    {
+      "caso": "restaurado",
+      "resultado": "repetida",
+      "ultimo": "Detener y explicar",
+      "totales": [
+        37000,
+        33000
+      ],
+      "aptas": [
+        "Brisa"
+      ],
+      "filasPrevias": 1,
+      "filaConservada": 1,
+      "propuesta": "Proponer"
+    }
+  ],
+  "historial": [
+    {
+      "id": 1,
+      "workflowId": "FlujoPdfDemo0017",
+      "status": "success",
+      "mode": "manual",
+      "startedAt": "2026-12-23 10:47:28.355",
+      "stoppedAt": "2026-12-23 10:47:29.081"
+    },
+    {
+      "id": 2,
+      "workflowId": "FlujoPdfDemo0017",
+      "status": "success",
+      "mode": "manual",
+      "startedAt": "2026-12-23 10:47:31.722",
+      "stoppedAt": "2026-12-23 10:47:31.904"
+    },
+    {
+      "id": 3,
+      "workflowId": "FlujoPdfDemo0017",
+      "status": "success",
+      "mode": "manual",
+      "startedAt": "2026-12-23 10:47:34.437",
+      "stoppedAt": "2026-12-23 10:47:34.603"
+    },
+    {
+      "id": 4,
+      "workflowId": "FlujoPdfDemo0017",
+      "status": "success",
+      "mode": "manual",
+      "startedAt": "2026-12-23 10:47:37.132",
+      "stoppedAt": "2026-12-23 10:47:37.310"
+    },
+    {
+      "id": 5,
+      "workflowId": "FlujoPdfDemo0017",
+      "status": "success",
+      "mode": "manual",
+      "startedAt": "2026-12-23 10:47:39.720",
+      "stoppedAt": "2026-12-23 10:47:39.886"
+    }
+  ],
+  "retirado": true
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "workflowId": "FlujoPrivado0001",
+    "status": "success",
+    "mode": "cli",
+    "startedAt": "2026-12-23 10:30:20.700",
+    "stoppedAt": "2026-12-23 10:30:22.667"
+  },
+  {
+    "id": 2,
+    "workflowId": "FlujoPrivado0002",
+    "status": "success",
+    "mode": "cli",
+    "startedAt": "2026-12-23 10:30:28.758",
+    "stoppedAt": "2026-12-23 10:30:30.636"
+  },
+  {
+    "id": 3,
+    "workflowId": "FlujoPrivado0003",
+    "status": "success",
+    "mode": "cli",
+    "startedAt": "2026-12-23 10:30:35.966",
+    "stoppedAt": "2026-12-23 10:30:37.613"
+  },
+  {
+    "id": 4,
+    "workflowId": "FlujoPrivado0004",
+    "status": "success",
+    "mode": "cli",
+    "startedAt": "2026-12-23 10:30:43.349",
+    "stoppedAt": "2026-12-23 10:30:45.028"
+  },
+  {
+    "id": 5,
+    "workflowId": "FlujoPrivado0005",
+    "status": "success",
+    "mode": "cli",
+    "startedAt": "2026-12-23 10:30:50.295",
+    "stoppedAt": "2026-12-23 10:30:52.088"
+  },
+  {
+    "id": 6,
+    "workflowId": "FlujoPrivado0006",
+    "status": "success",
+    "mode": "cli",
+    "startedAt": "2026-12-23 10:30:57.787",
+    "stoppedAt": "2026-12-23 10:30:59.564"
+  },
+  {
+    "id": 7,
+    "workflowId": "FlujoPrivado0007",
+    "status": "success",
+    "mode": "cli",
+    "startedAt": "2026-12-23 10:31:04.735",
+    "stoppedAt": "2026-12-23 10:31:06.839"
+  },
+  {
+    "id": 8,
+    "workflowId": "FlujoPrivado0008",
+    "status": "success",
+    "mode": "cli",
+    "startedAt": "2026-12-23 10:31:12.426",
+    "stoppedAt": "2026-12-23 10:31:14.219"
+  },
+  {
+    "id": 9,
+    "workflowId": "FlujoPrivado0009",
+    "status": "success",
+    "mode": "cli",
+    "startedAt": "2026-12-23 10:31:20.726",
+    "stoppedAt": "2026-12-23 10:31:22.435"
+  },
+  {
+    "id": 10,
+    "workflowId": "FlujoPrivado0010",
+    "status": "success",
+    "mode": "cli",
+    "startedAt": "2026-12-23 10:31:29.393",
+    "stoppedAt": "2026-12-23 10:31:31.468"
+  },
+  {
+    "id": 11,
+    "workflowId": "FlujoPrivado0011",
+    "status": "success",
+    "mode": "cli",
+    "startedAt": "2026-12-23 10:31:37.202",
+    "stoppedAt": "2026-12-23 10:31:39.757"
+  },
+  {
+    "id": 12,
+    "workflowId": "FlujoPrivado0012",
+    "status": "success",
+    "mode": "cli",
+    "startedAt": "2026-12-23 10:31:46.326",
+    "stoppedAt": "2026-12-23 10:31:48.117"
+  },
+  {
+    "id": 13,
+    "workflowId": "FlujoPrivado0013",
+    "status": "success",
+    "mode": "cli",
+    "startedAt": "2026-12-23 10:31:53.308",
+    "stoppedAt": "2026-12-23 10:31:55.126"
+  },
+  {
+    "id": 14,
+    "workflowId": "FlujoPrivado0014",
+    "status": "success",
+    "mode": "cli",
+    "startedAt": "2026-12-23 10:32:02.834",
+    "stoppedAt": "2026-12-23 10:32:04.650"
+  }
+]

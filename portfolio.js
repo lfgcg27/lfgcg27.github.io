@@ -322,7 +322,7 @@ function navegar(){
   }
   actualizarEscena();
   window.scrollTo(0,ruta==="proyectos"&&vistaAnterior.startsWith("proyecto/")?posicion:0);
-  if($("af-mapa")&&vistaAnterior.startsWith("proyecto/alfred/aviso/")&&!inicio){
+  if($("af-mapa")&&(vistaAnterior.startsWith("proyecto/alfred/aviso/")||vistaAnterior.startsWith("proyecto/alfred/presupuestos"))&&!inicio){
     $("af-mapa").scrollIntoView({block:"start"});
     interior.querySelector("[data-pieza][aria-pressed=true]").focus({preventScroll:true});
   }

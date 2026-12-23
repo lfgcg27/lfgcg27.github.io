@@ -1,0 +1,143 @@
+/* Extensión de la ficha y las pruebas de Alfred. */
+.af-pruebas{display:grid;gap:18px}
+.af-pruebas .af-atajo{padding-block:3px;gap:5px;font-size:15px}
+.af-pruebas .af-atajo strong{font-size:clamp(23px,2vw,32px)}
+#af-ofertas{--tinta:var(--menta);border-color:#72ebd169}
+#af-ofertas i,.af-respuesta a[href*="/presupuestos/"]{color:var(--menta)}
+#af-ofertas:before{box-shadow:0 0 9px 2px var(--menta),0 0 29px 6px #46bba9}
+.pf{--estado:var(--violeta);margin-top:14px}
+.pf .af-secuencia{justify-content:flex-start;gap:clamp(25px,5vw,74px);padding-bottom:0}
+.pf .af-secuencia a{padding:0 2px 12px;font-size:16px}
+.pf .af-secuencia small{color:inherit}
+.pf h1{font-size:clamp(46px,4.7vw,78px);line-height:1.04;letter-spacing:-.063em;text-wrap:balance;margin:11px 0 18px}
+.pf h3{font-size:22px;letter-spacing:-.035em;margin:0 0 10px}
+.pf p{font-size:16px;max-width:83ch;text-wrap:pretty}
+.pf .kicker{font-size:12px}
+.pf-intro,.pf-documentos,.pf-visor,#pf-respuesta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:7%}
+.pf-intro{margin:clamp(32px,5vh,64px) 0}
+.pf-grafico{margin:0;font-variant-numeric:tabular-nums}
+.pf-grafico figcaption{color:var(--tenue)}
+.pf-escala{position:relative;height:26px;margin-top:8px;color:#d7c9fa;font-size:13px}
+.pf-escala span{position:absolute;left:87.5%;transform:translateX(-50%);white-space:nowrap}
+.pf-barra{position:relative}
+.pf-barra+.pf-barra{margin-top:22px}
+.pf-barra .linea{gap:4px 12px;font-size:15px;color:var(--tenue)}
+.pf-barra .linea:first-child{color:white;font-size:21px;letter-spacing:-.03em}
+.pf-barra strong,.pf-barra b{font-weight:550}
+.pf-barra b,.pf-barra .linea:last-child strong{color:var(--estado)}
+.pf-pista{display:flex;height:11px;background:#ffffff14;border-radius:20px;position:relative;margin:8px 0 10px}
+.pf-pista:after{content:"";position:absolute;left:87.5%;top:-6px;bottom:-6px;width:1px;background:white;box-shadow:0 0 6px 1px var(--violeta)}
+.pf-pista span:first-child{background:var(--estado);border-radius:8px 0 0 8px}
+.pf-pista span+span{background:repeating-linear-gradient(115deg,var(--estado) 0 3px,transparent 3px 6px);border-radius:0 8px 8px 0}
+.pf-barra:last-child .pf-pista span:first-child{border-radius:8px}
+.pf-veredicto,.pf-final,.pf-pie{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center}
+.pf-veredicto{--estado:var(--menta);padding:24px 0;border-block:1px solid var(--linea);justify-content:space-between;gap:20px}
+.pf-veredicto .af-recibo{flex:1 1 420px}
+.pf .af-recibo{padding:4px 0 6px 22px}
+.pf .af-recibo:before{top:18px}
+.pf .af-recibo h2{margin:0 0 6px;font-size:clamp(24px,2.1vw,34px)}
+.pf-siguiente{display:inline-flex;align-items:center;gap:14px;min-height:48px;color:#0c0c18;background:var(--tinta);border-radius:28px;padding:10px 21px;font-size:16px;font-weight:600;line-height:1.25}
+.pf-siguiente span{font-size:20px}
+.pf-siguiente:hover{background:white}
+.pf-seccion{margin-top:34px}
+.pf-documentos{margin-top:18px;align-items:start}
+.pf-doc{padding:12px 0 20px;border-top:1px solid var(--linea)}
+.pf-doc h3{font-size:26px;margin:0}
+.pf-doc .linea{min-height:44px}
+.pf-doc .metodo{margin-top:12px}
+.pf-doc .metodo summary{font-size:16px}
+.pf-doc p,.pf .pf-nota,.pf-final{font-size:15px;color:var(--tenue)}
+.pf-mensaje{margin:14px 0;white-space:pre-line}
+.pf pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:24em;overflow:auto;background:#0d121f;color:#d4e4ff;padding:16px;font:14px/1.6 Consolas,monospace}
+.pf-final{border-top:1px solid var(--linea);justify-content:space-between;padding-top:16px;margin-top:26px}
+.pf-titulo{margin:30px 0 22px}
+.pf-titulo h1{font-size:clamp(42px,4.1vw,70px)}
+.pf-titulo .bajada{max-width:78ch}
+.pf-controles{width:fit-content}
+.pf-controles button{min-height:40px}
+.pf-visor{margin:24px 0 14px;grid-template-columns:1fr 1.06fr;gap:5%}
+.pf-visor .af-recibo h2{margin:8px 0 12px}
+.pf-visor .af-recibo{--estado:var(--menta)}
+.pf-visor .pf-pie{margin-top:14px}
+#pf-imagen{display:block;position:relative;overflow:hidden;border-radius:13px;aspect-ratio:5.1}
+#pf-imagen img{width:100%;height:auto;position:absolute;top:50%;left:0;transform:translateY(-52%)}
+/* Encuadre del último tramo en la captura original de 2300 × 1040. */
+#pf-imagen.pf-cerca{aspect-ratio:590/390}
+#pf-imagen.pf-cerca img{width:389.83%;max-width:none;left:auto;right:-16.95%}
+.pf-visor.pf-completo{grid-template-columns:100%;gap:16px}
+.pf-completo>div{display:flex;align-items:center;gap:5%}
+.pf-completo .pf-pie{flex:none;display:grid;gap:0}
+.pf-tabla{list-style:none;padding:0;margin:18px 0 0}
+.pf-tabla li{display:grid;grid-template-columns:2em 1.05fr 1fr 1.5fr auto;align-items:center;column-gap:18px;padding:9px 0;border-top:1px solid var(--linea);font-size:15px}
+.pf-tabla li span:first-child{color:var(--violeta);font:14px Consolas,monospace}
+.pf-tabla span{color:var(--tenue)}
+.pf-tabla strong{font-weight:550}
+.pf-seccion>.pf-pie{margin:16px 0 26px}
+.pf-elegir{display:flex;gap:9px;flex-wrap:wrap}
+.pf-elegir :is(button,select){border-radius:24px;border:1px solid #ffffff44;min-height:44px;font:500 15px/1.25 "Segoe UI",Arial,sans-serif;padding:9px 15px;max-width:100%;color:#e2e4f1;background:#0c0c18;cursor:pointer}
+.pf-elegir select{padding-right:7px}
+.pf-elegir option{background:#10101c;color:white}
+.pf-elegir [aria-pressed=true],.pf-elegir select.pf-activo{color:#090819;background:var(--violeta);border-color:transparent}
+.pf-elegir :is(button,select):hover{border-color:var(--violeta)}
+.pf-elegir select:focus-visible{outline:2px solid var(--azul);outline-offset:4px}
+#pf-respuesta{margin:30px 0 24px}
+#pf-respuesta h2{margin:5px 0 10px}
+#pf-respuesta h3{color:var(--violeta);font-size:20px}
+.pf-doc.apta{--estado:var(--menta)}
+.pf-doc.excluida{--estado:var(--naranja)}
+.pf-doc strong,.pf-doc dd:last-child{font-weight:550}
+.pf-doc .linea strong{color:var(--estado);font-size:15px}
+.pf-doc dl{margin:5px 0 12px}
+.pf-doc dl div{display:flex;justify-content:space-between;gap:15px;color:var(--tenue);font-size:16px;padding:5px 0}
+.pf-doc dl div:last-child{color:var(--estado);font-size:20px}
+.pf-doc dd{margin:0;text-align:right}
+.pf .pf-cuentas{margin:12px 0 18px;color:var(--azul)}
+#pf-detalle h3{margin:22px 0 10px}
+@media(max-width:940px){
+  .pf-intro,.pf-documentos,.pf-visor,#pf-respuesta{column-gap:5%}
+  .pf .af-secuencia{display:flex}
+  .pf-barra .linea{font-size:14px}
+  .pf-tabla li{column-gap:10px}
+  .af-pruebas .af-atajo{font-size:14px}
+}
+@media(max-width:760px){
+  .pf .af-secuencia{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .pf .af-secuencia a{justify-content:center;text-align:center;font-size:14px;line-height:1.25;height:100%;padding-bottom:9px}
+  .pf .af-secuencia small{display:none}
+  .pf{margin-top:8px}
+  .pf-intro,.pf-documentos,.pf-visor,#pf-respuesta{grid-template-columns:100%;gap:20px}
+  .pf-intro,.pf-titulo{margin:24px 0}
+  .pf h1,.pf-titulo h1{font-size:clamp(35px,8.5vw,51px);margin:7px 0 12px}
+  .pf .bajada{font-size:17px}
+  .pf-escala{margin:0;height:20px}
+  .pf-grafico figcaption{font-size:11px;margin-bottom:4px}
+  .pf-escala span{right:0;left:auto;transform:none;width:25%;text-align:center;font-size:12px}
+  .pf-barra+.pf-barra{margin-top:14px}
+  .pf-veredicto{padding:18px 0;gap:12px}
+  .pf .af-recibo{padding-left:17px}
+  .pf-controles{width:100%;border-radius:22px}
+  .pf-controles button{flex:1;min-width:0;padding:8px 4px;line-height:1.3}
+  .pf-visor{margin-top:18px;gap:10px}
+  .pf-visor .pf-pie{margin:6px 0;display:flex;gap:4px 22px}
+  .pf-completo>div{display:block}
+  #pf-imagen.pf-cerca{aspect-ratio:420/390;max-width:440px;width:100%;margin:auto}
+  #pf-imagen.pf-cerca img{width:547.62%;right:-23.81%}
+  .pf-tabla li{grid-template-columns:2em 1fr;gap:2px 6px;padding:14px 0 4px}
+  .pf-tabla li>:nth-child(n+3){grid-column:2}
+  .pf-documentos{gap:8px}
+  .pf-seccion{margin-top:24px}
+  .pf-elegir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .pf-elegir :is(button,select){font-size:14px;padding:8px 10px}
+  .pf-elegir select{padding-inline:6px}
+  #pf-respuesta{margin-top:22px}
+  .pf-doc dl div:last-child{font-size:18px}
+  .pf-doc .linea{gap:6px}
+  .af-pruebas{gap:14px}
+}
+@media(max-width:380px){
+  .pf .af-secuencia a,.pf-controles button,.pf-elegir :is(button,select){font-size:13px}
+  .pf .af-secuencia{gap:5px}
+  .pf-escala span{width:auto}
+  .pf-barra .linea{font-size:13px;column-gap:5px}
+  .pf-doc h3{font-size:23px}
+}

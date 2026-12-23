@@ -1,0 +1,398 @@
+{
+  "name": "Compras · Presupuestos en PDF",
+  "nodes": [
+    {
+      "id": "084aa8f2-3547-4019-a1a2-000000000001",
+      "name": "Inicio manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        320
+      ]
+    },
+    {
+      "id": "084aa8f2-3547-4019-a1a2-000000000002",
+      "name": "Preparar registro",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "RevisionPresupuestosDemo17",
+        "columns": {
+          "column": [
+            {
+              "name": "clave",
+              "type": "string"
+            },
+            {
+              "name": "propuesta",
+              "type": "string"
+            },
+            {
+              "name": "detalle",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "position": [
+        192,
+        320
+      ]
+    },
+    {
+      "id": "084aa8f2-3547-4019-a1a2-000000000003",
+      "name": "Leer correos",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/home/node/.n8n-files/presupuestos/*.eml",
+        "options": {}
+      },
+      "position": [
+        384,
+        320
+      ]
+    },
+    {
+      "id": "084aa8f2-3547-4019-a1a2-000000000004",
+      "name": "Abrir mensajes",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "parameters": {
+        "operation": "text",
+        "binaryPropertyName": "data",
+        "destinationKey": "correo",
+        "options": {}
+      },
+      "position": [
+        576,
+        320
+      ]
+    },
+    {
+      "id": "084aa8f2-3547-4019-a1a2-000000000005",
+      "name": "Separar adjuntos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const solicitud = {\"expediente\":\"COM-17\",\"revision\":1,\"limiteCent\":35000,\"obligatorio\":\"CSV\",\"ofertas\":[{\"nombre\":\"Atlas\",\"prefijo\":\"A\",\"revision\":1,\"archivo\":\"atlas.pdf\"},{\"nombre\":\"Brisa\",\"prefijo\":\"B\",\"revision\":1,\"archivo\":\"brisa.pdf\"}],\"mensajes\":[{\"id\":\"M-81\",\"de\":\"equipo@atlas.example\",\"asunto\":\"Propuesta de suscripción Atlas\",\"adjunto\":\"atlas.pdf\",\"estado\":\"ok\"},{\"id\":\"M-82\",\"de\":\"ventas@brisa.example\",\"asunto\":\"Condiciones de Brisa\",\"adjunto\":\"brisa.pdf\",\"estado\":\"ok\"}]};\nfunction adjuntos(items,solicitud) {\n  return items.map(({json},i)=>{\n    const texto=json.correo.replace(/\\r\\n/g,'\\n');\n    const remitente=texto.match(/^From: ([^\\n]+)/m)?.[1];\n    const m=solicitud.mensajes.find(m=>m.de===remitente);\n    const limite=texto.match(/^Content-Type: multipart\\/mixed; boundary=\"([^\"]+)\"/m)?.[1];\n    if(!m || !limite || !texto.includes('Message-ID: <'+m.id+'@')) throw Error('Correo fuera de la demostración');\n    const partes=texto.split('--'+limite).filter(p=>p.startsWith('\\nContent-Type: application/pdf\\n'));\n    if(partes.length!==1) throw Error('Se esperaba un solo PDF por correo');\n    const [cab,contenido]=partes[0].split('\\n\\n');\n    if(!cab.includes('Content-Transfer-Encoding: base64') || !cab.includes('filename=\"'+m.adjunto+'\"'))\n      throw Error('El adjunto no corresponde al proveedor');\n    const data=contenido.replace(/\\s+/g,'');\n    if(!data.startsWith('JVBERi0')) throw Error('El adjunto no es un PDF');\n    return {json:{mensaje:m.id,adjunto:m.adjunto},pairedItem:{item:i},\n      binary:{data:{data,mimeType:'application/pdf',fileName:m.adjunto,fileExtension:'pdf'}}};\n  });\n}\nreturn adjuntos($input.all(),solicitud);"
+      },
+      "position": [
+        768,
+        320
+      ]
+    },
+    {
+      "id": "084aa8f2-3547-4019-a1a2-000000000006",
+      "name": "Extraer PDF",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "data",
+        "options": {
+          "joinPages": true,
+          "keepSource": "json"
+        }
+      },
+      "position": [
+        960,
+        320
+      ]
+    },
+    {
+      "id": "084aa8f2-3547-4019-a1a2-000000000007",
+      "name": "Comparar ofertas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const solicitud = {\"expediente\":\"COM-17\",\"revision\":1,\"limiteCent\":35000,\"obligatorio\":\"CSV\",\"ofertas\":[{\"nombre\":\"Atlas\",\"prefijo\":\"A\",\"revision\":1,\"archivo\":\"atlas.pdf\"},{\"nombre\":\"Brisa\",\"prefijo\":\"B\",\"revision\":1,\"archivo\":\"brisa.pdf\"}],\"mensajes\":[{\"id\":\"M-81\",\"de\":\"equipo@atlas.example\",\"asunto\":\"Propuesta de suscripción Atlas\",\"adjunto\":\"atlas.pdf\",\"estado\":\"ok\"},{\"id\":\"M-82\",\"de\":\"ventas@brisa.example\",\"asunto\":\"Condiciones de Brisa\",\"adjunto\":\"brisa.pdf\",\"estado\":\"ok\"}]};\nfunction interpretar(items,solicitud) {\n  const entrada=solicitud.mensajes;\n  const mensajes=items.map(({json:j})=>{\n    const m=entrada.find(m=>m.id===j.mensaje && m.adjunto===j.adjunto);\n    if(!m || j.numpages!==1 || typeof j.text!=='string') throw Error('No se pudo leer el PDF de una página');\n    const texto=j.text.replace(/\\s+/g,' ').trim();\n    if(!texto.includes('COM-17') || !texto.includes('Tienda Olmo')) throw Error('Solicitud o cliente inesperados');\n    const bloque=texto.match(/Presupuesto .*?(?= El alta corresponde)/)?.[0];\n    if(!bloque) throw Error('No se reconocen las condiciones del adjunto');\n    const limpio=bloque.replace(' El servicio permite preparar y consultar informes de ventas de la tienda. PRECIOS Y PRESTACIONES ', ' ')\n      .replace(' FACTURACIÓN ', ' ').replace(/ (?=[AB]-[PF] \\| |Condiciones \\| )/g,'\\n');\n    return {...m,texto:limpio};\n  });\n  return {...solicitud,mensajes};\n}\nfunction recibir(lote) {\n  const {expediente,revision,limiteCent,obligatorio,ofertas,mensajes} = lote;\n  if (!/^[a-zA-Z0-9-]+$/.test(expediente) || !Number.isSafeInteger(revision) || revision < 1 ||\n      !Number.isSafeInteger(limiteCent) || limiteCent < 0 || obligatorio !== 'CSV' ||\n      ofertas.length !== 2 || new Set(ofertas.map(o=>o.archivo)).size !== 2)\n    throw new Error('Solicitud fuera del contrato');\n  const filas = ofertas.map(o => {\n    const fuentes = mensajes.filter(m => m.adjunto === o.archivo);\n    const problemas = [];\n    const distintas = new Set(fuentes.map(m => JSON.stringify([m.estado,m.texto])));\n    if (!fuentes.length) problemas.push('Falta el documento');\n    else if (distintas.size > 1 || fuentes.some(m=>mensajes.some(n=>n.id===m.id && n.adjunto!==m.adjunto)))\n      problemas.push('Copias incompatibles');\n    else if (fuentes[0].estado !== 'ok' || typeof fuentes[0].texto !== 'string')\n      problemas.push('Fuente no disponible (' + fuentes[0].estado + ')');\n    return {...o, mensajes:fuentes.map(m=>m.id), problemas,\n      repetidos:fuentes.length-distintas.size, texto:problemas.length ? null : fuentes[0].texto};\n  });\n  return {clave:expediente+'-v'+revision, limiteCent, obligatorio, filas};\n}\nfunction extraer(lote) {\n  return {...lote, filas:lote.filas.map(f => {\n    const problemas = [...f.problemas];\n    const campos = {cuota:[],alta:[],formato:[]};\n    const lineas = f.texto === null ? [] : f.texto.trim().split(/\\r?\\n/);\n    const cabecera = 'Presupuesto ' + f.nombre + ' | revisión ' + f.revision;\n    if (f.texto !== null && lineas[0] !== cabecera) problemas.push('Identidad o revisión incorrecta');\n    const patrones = [\n      ['cuota',f.prefijo+'-P | Cuota mensual: '],\n      ['alta',f.prefijo+'-P | Alta obligatoria: '],\n      ['formato',f.prefijo+'-F | Exportación incluida: ']\n    ];\n    let condiciones = 0;\n    if (!problemas.length) for (let i=1; i<lineas.length; i++) {\n      const linea = lineas[i].trim();\n      if (!linea) continue;\n      if (linea === 'Condiciones | Impuestos incluidos. Al inicio se cobra una cuota y el alta. Sin otros cargos.') {\n        condiciones++; continue;\n      }\n      const patron = patrones.find(([,p])=>linea.startsWith(p));\n      if (!patron) { problemas.push('Línea sin reconocer L'+(i+1)); continue; }\n      const [campo,p] = patron;\n      campos[campo].push({linea:i+1,clausula:p.slice(0,3),valor:linea.slice(p.length).trim()});\n    }\n    if (!problemas.length && condiciones !== 1) problemas.push('Condiciones de cobro sin confirmar');\n    return {...f,problemas,campos};\n  })};\n}\nfunction normalizar(lote) {\n  function euros(s) {\n    const m = /^(\\d{1,9})(?:[,.](\\d{1,2}))? EUR$/.exec(s);\n    return m ? Number(m[1])*100 + Number((m[2]||'').padEnd(2,'0')) : null;\n  }\n  return {...lote, filas:lote.filas.map(f=>{\n    const problemas = [...f.problemas];\n    function unico(campo, convertir, etiqueta) {\n      if (f.problemas.length) return null;\n      const valores = new Set(f.campos[campo].map(c=>convertir(c.valor)));\n      if (valores.size > 1) problemas.push(etiqueta+' contradictori'+(campo==='formato'?'o':'a'));\n      else if (!valores.size || valores.has(null)) problemas.push(etiqueta+' sin confirmar');\n      else return [...valores][0];\n      return null;\n    }\n    const cuotaCent = unico('cuota',euros,'Cuota');\n    const altaCent = unico('alta',euros,'Alta');\n    const csv = unico('formato',s=>['CSV','CSV y PDF'].includes(s) ? true : s==='solo PDF' ? false : null,'CSV');\n    return {...f,cuotaCent,altaCent,csv,problemas};\n  })};\n}\nfunction comprobar(lote) {\n  return {...lote, filas:lote.filas.map(f=>{\n    const {cuotaCent,altaCent,csv} = f;\n    const totalCent = cuotaCent===null || altaCent===null ? null : cuotaCent+altaCent;\n    const margenCent = totalCent===null ? null : lote.limiteCent-totalCent;\n    const excede = (cuotaCent ?? 0)+(altaCent ?? 0) > lote.limiteCent; // cota inferior, nunca total imputado\n    const estado = excede || csv===false ? 'excluida' :\n      totalCent===null || csv===null ? 'pendiente' : 'apta';\n    const motivos = [...f.problemas];\n    if (excede) motivos.push('Supera el límite del primer mes');\n    if (csv===false) motivos.push('CSV excluido');\n    if (estado==='apta') motivos.push('Dentro del límite y con CSV');\n    return {...f,totalCent,margenCent,estado,motivos};\n  })};\n}\nfunction decidir(lote) {\n  const nombres = estado => lote.filas.filter(f=>f.estado===estado).map(f=>f.nombre);\n  const aptas = nombres('apta'), pendientes = nombres('pendiente');\n  const propuesta = pendientes.length ? 'Aclarar' : aptas.length>1 ? 'Comparar' : aptas.length ? 'Proponer' : 'Ninguna';\n  return {...lote,aptas,pendientes,propuesta};\n}\nfunction revisar(lote) {\n  const tareas = [];\n  for (const f of lote.filas.filter(f=>f.estado==='pendiente')) {\n    for (const problema of f.problemas) {\n      let accion = 'Pedir documento válido de la revisión '+f.revision;\n      if (problema.startsWith('Fuente') || problema.startsWith('Falta')) accion = 'Recuperar el adjunto y comprobar su revisión';\n      if (problema.startsWith('Alta')) accion = 'Confirmar el alta obligatoria en EUR'+\n        (f.cuotaCent===null ? '' : ' (máximo '+((lote.limiteCent-f.cuotaCent)/100).toFixed(2).replace('.',',')+' €)');\n      if (problema.startsWith('Cuota')) accion = 'Verificar la cuota mensual en EUR';\n      if (problema.startsWith('CSV')) accion = 'Confirmar CSV incluido sin suplemento';\n      tareas.push(f.nombre+' · '+accion);\n    }\n  }\n  if (!tareas.length) tareas.push({\n    Proponer:'Revisar el cálculo y las cláusulas de '+lote.aptas[0]+' antes de decidir.',\n    Comparar:'Ambas cumplen. Pedir un criterio de desempate.',\n    Ninguna:'Revisar las exclusiones y decidir si se solicitan alternativas.'\n  }[lote.propuesta]);\n  return {...lote,revisionHumana:{estado:'pendiente',tareas,destino:'Bandeja de revisión simulada'}};\n}\nconst lote=interpretar($input.all(),solicitud);\nreturn [{json:[recibir,extraer,normalizar,comprobar,decidir,revisar].reduce((l,fn)=>fn(l),lote)}];"
+      },
+      "position": [
+        1152,
+        320
+      ]
+    },
+    {
+      "id": "084aa8f2-3547-4019-a1a2-000000000008",
+      "name": "Buscar expediente",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "RevisionPresupuestosDemo17"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "clave",
+              "condition": "eq",
+              "keyValue": "={{ $json.clave }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "position": [
+        1344,
+        320
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "id": "084aa8f2-3547-4019-a1a2-000000000009",
+      "name": "Verificar reenvío",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "function registrar({lotes,previos}) {\n  const indice = new Map(previos.map(r=>[r.clave,r]));\n  const nuevos = [], eventos = [];\n  for (const lote of lotes) {\n    const anterior = indice.get(lote.clave);\n    const contenido = r=>JSON.stringify([r.limiteCent,r.obligatorio,r.filas.map(f=>\n      [f.nombre,f.revision,f.archivo,f.texto,f.problemas])]);\n    let resultado = 'registrada';\n    if (anterior) resultado = contenido(anterior)===contenido(lote) ? 'repetida' : 'conflicto';\n    else { nuevos.push(lote); indice.set(lote.clave,lote); }\n    eventos.push({clave:lote.clave,resultado,\n      accion:resultado==='conflicto'?'Bloquear y revisar el cambio de versión':null,\n      adjuntosRepetidos:lote.filas.reduce((s,f)=>s+f.repetidos,0)});\n  }\n  return {nuevos,eventos};\n}\nconst propuesta=$('Comparar ofertas').first().json;\nconst previos=$input.all().filter(x=>x.json.id!==undefined).map(x=>JSON.parse(x.json.detalle));\nif(previos.length>1) throw Error('Registro ambiguo. Revisar antes de continuar.');\nconst respuesta=registrar({lotes:[propuesta],previos});\nreturn [{json:{clave:propuesta.clave,resultado:respuesta.eventos[0].resultado,accion:respuesta.eventos[0].accion,propuesta:propuesta.propuesta,detalle:JSON.stringify(propuesta)}}];"
+      },
+      "position": [
+        1536,
+        320
+      ]
+    },
+    {
+      "id": "084aa8f2-3547-4019-a1a2-000000000010",
+      "name": "¿Es nuevo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "155948b8-3301-42b6-b625-352961c010cc",
+              "leftValue": "={{ $json.resultado }}",
+              "rightValue": "registrada",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        1728,
+        320
+      ]
+    },
+    {
+      "id": "084aa8f2-3547-4019-a1a2-000000000011",
+      "name": "Guardar propuesta",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "RevisionPresupuestosDemo17"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "clave": "={{ $json.clave }}",
+            "propuesta": "={{ $json.propuesta }}",
+            "detalle": "={{ $json.detalle }}"
+          },
+          "schema": [
+            {
+              "id": "clave",
+              "displayName": "clave",
+              "type": "string",
+              "required": false,
+              "display": true,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "propuesta",
+              "displayName": "propuesta",
+              "type": "string",
+              "required": false,
+              "display": true,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "detalle",
+              "displayName": "detalle",
+              "type": "string",
+              "required": false,
+              "display": true,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        1920,
+        208
+      ]
+    },
+    {
+      "id": "084aa8f2-3547-4019-a1a2-000000000012",
+      "name": "Detener y explicar",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        1920,
+        432
+      ]
+    }
+  ],
+  "connections": {
+    "Inicio manual": {
+      "main": [
+        [
+          {
+            "node": "Preparar registro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar registro": {
+      "main": [
+        [
+          {
+            "node": "Leer correos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer correos": {
+      "main": [
+        [
+          {
+            "node": "Abrir mensajes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Abrir mensajes": {
+      "main": [
+        [
+          {
+            "node": "Separar adjuntos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Separar adjuntos": {
+      "main": [
+        [
+          {
+            "node": "Extraer PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer PDF": {
+      "main": [
+        [
+          {
+            "node": "Comparar ofertas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Comparar ofertas": {
+      "main": [
+        [
+          {
+            "node": "Buscar expediente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar expediente": {
+      "main": [
+        [
+          {
+            "node": "Verificar reenvío",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verificar reenvío": {
+      "main": [
+        [
+          {
+            "node": "¿Es nuevo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Es nuevo?": {
+      "main": [
+        [
+          {
+            "node": "Guardar propuesta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Detener y explicar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

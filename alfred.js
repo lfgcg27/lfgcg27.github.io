@@ -117,8 +117,11 @@ const alfred=(()=>{
     return `<div class="linea">${volver()}${volver("proyectos","Todos los proyectos")}</div>
       <div class="af-intro"><div><p class="kicker">${p.categoria} · Arquitectura</p>
         <h1>Alfred</h1><p class="bajada">${p.descripcion}</p></div>
+        <div class="af-pruebas">
         <a id="af-atajo" class="af-atajo"><span class="kicker">${icono("aviso")} Prueba interactiva</span>
         <strong>¿Llegó el aviso? ${flecha}</strong><span>Falta el justificante. Decide si volverías a enviar el mensaje.</span></a>
+        <a id="af-ofertas" class="af-atajo"><span class="kicker">${icono("ofertas")} Presupuestos y n8n</span>
+        <strong>¿Qué oferta encaja? ${flecha}</strong><span>Comprueba los dos PDF y descubre qué pasa si cambia un precio.</span></a></div>
       </div>
       <section id="af-mapa" aria-label="Ejemplo ilustrado de la arquitectura">
         <div class="af-titulo"><h2>¿Qué le pedirías?</h2><p>Elige una petición y toca una pieza para ver por qué interviene o se queda fuera.</p></div>
@@ -177,10 +180,12 @@ const alfred=(()=>{
       });
       const [d,razon]=r.motivos[i];
       $("af-atajo").href=irAviso("E1");
+      $("af-ofertas").href=`${raiz}/presupuestos/${origen(r,i)}`;
       tablero.querySelector(".af-respuesta").innerHTML=`
         <span class="kicker">Ejemplo ilustrado</span>
         <p class="af-frase">«${r.pregunta}»</p>
         <h3>${r.resultado}</h3><p>${r.detalle}</p>
+        ${r.id==="ofertas"?`<a class="af-link" href="${$("af-ofertas").hash}">Ver los PDF y las pruebas en n8n →</a>`:""}
         ${r.id==="plazos"?`<a class="af-link" href="${irAviso("R1")}">Recuperar la página →</a>`:""}
         <div class="af-motivo"><h3>${piezas[i][1]} <small>${r.activas.includes(i)?"En uso":"Fuera de esta petición"}</small></h3>
         <p>${piezas[i][2]} ${razon}</p>
@@ -337,7 +342,10 @@ const alfred=(()=>{
   }
   function mostrar(el,p,args){
     if(args[0]==="aviso")aviso(el,args.slice(1));
-    else mapa(el,p,args);
+    else if(args[0]==="presupuestos"){
+      const [r,i]=seleccion(args[1],args[2]);
+      presupuestos(el,origen(r,i),r.nombre,args.slice(3));
+    }else mapa(el,p,args);
   }
   return {mostrar};
 })();
