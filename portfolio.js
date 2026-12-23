@@ -6,7 +6,8 @@ const github="https://github.com/lfgcg27";
 const linkedin="https://www.linkedin.com/in/luis-flores-godoy/";
 const destacados=proyectos.filter(p=>p.destacado);
 const seleccion=destacados.length?destacados:proyectos;
-const paginas=Math.ceil(seleccion.length/2);
+const porPagina=3;
+const paginas=Math.ceil(seleccion.length/porPagina);
 let pagina=0;
 let busqueda="";
 let posicion=0;
@@ -25,13 +26,15 @@ function pista(id){
     const [cruce,agrupados]=ejemplos.ventas;
     return `<span aria-hidden="true" class="pista">${cruce.length} filas → <strong>${agrupados.length} pedidos</strong></span>`;
   }
+  if(id==="alfred")return '<span aria-hidden="true" class="pista">¿Llegó el aviso?</span>';
   return "";
 }
 
 function destacar(){
-  const pareja=seleccion.slice(pagina*2,pagina*2+2);
-  $("destacados").innerHTML=pareja.map((p,i)=>`
-    <a class="destino ${i===0?"norte":"sur"}" href="#proyecto/${p.id}">
+  const grupo=seleccion.slice(pagina*porPagina,(pagina+1)*porPagina);
+  $("inicio").classList.toggle("trio",grupo.length===3);
+  $("destacados").innerHTML=grupo.map((p,i)=>`
+    <a class="destino ${["norte","sur","centro"][i]}" href="#proyecto/${p.id}">
       <span class="punto" aria-hidden="true"></span>
       <span class="tipo">${p.categoria}</span>
       <span class="titulo"><span>${p.tituloCorto||p.titulo}</span> ${flecha}</span>
@@ -116,7 +119,8 @@ function perfil(){
       <div class="tareas">
         <div><h3>Evaluación de IA</h3><p>Diseño pruebas para modelos de lenguaje, comparo sus errores y reviso qué respuesta sirve para cada tarea.</p>
         <a href="#proyecto/inference-lab" class="enlace">Ver Inference Lab ${flecha}</a></div>
-        <div><h3>Automatización</h3><p>Conecto servicios con n8n, APIs y webhooks. He integrado búsquedas en Supabase con modelos de lenguaje.</p></div>
+        <div><h3>Automatización</h3><p>Conecto servicios con n8n, APIs y webhooks. He integrado búsquedas en Supabase con modelos de lenguaje.</p>
+        <a href="#proyecto/alfred" class="enlace">Ver Alfred ${flecha}</a></div>
         <div><h3>Análisis de datos</h3><p>Reviso datos con Python y SQL. Uso Power BI y Looker Studio para explicar los resultados a los equipos.</p>
         <a href="#proyecto/orderlens" class="enlace">Ver OrderLens ${flecha}</a></div>
       </div>
@@ -286,7 +290,8 @@ function navegar(){
   if(location.hash==="#proyecto/pedidos")history.replaceState(null,"","#proyecto/orderlens");
   const ruta=location.hash.slice(1)||"inicio";
   const vistas={perfil,contacto,proyectos:catalogo};
-  const proyecto=proyectos.find(p=>ruta==="proyecto/"+p.id);
+  const seccion=ruta.startsWith("proyecto/alfred/")?"proyecto/alfred":ruta;
+  const proyecto=proyectos.find(p=>seccion==="proyecto/"+p.id);
   if(!proyecto&&ruta!=="inicio"&&!Object.hasOwn(vistas,ruta)){
     location.replace("#proyectos");
     return;
@@ -301,7 +306,11 @@ function navegar(){
     if(vistaAnterior)document.querySelector(".marca").focus({preventScroll:true});
   }else{
     interior.dataset.pagina=proyecto?.id||ruta;
-    interior.innerHTML=proyecto?detalleProyecto(proyecto):vistas[ruta]();
+    if(proyecto?.id==="alfred"){
+      alfred.mostrar(interior,proyecto,ruta.split("/").slice(2));
+    }else{
+      interior.innerHTML=proyecto?detalleProyecto(proyecto):vistas[ruta]();
+    }
     if(proyecto&&demos[proyecto.id])iniciarDemo(demos[proyecto.id]);
     if(ruta==="proyectos"){
       $("buscar").value=busqueda;
@@ -313,6 +322,10 @@ function navegar(){
   }
   actualizarEscena();
   window.scrollTo(0,ruta==="proyectos"&&vistaAnterior.startsWith("proyecto/")?posicion:0);
+  if($("af-mapa")&&vistaAnterior.startsWith("proyecto/alfred/aviso/")&&!inicio){
+    $("af-mapa").scrollIntoView({block:"start"});
+    interior.querySelector("[data-pieza][aria-pressed=true]").focus({preventScroll:true});
+  }
   vistaAnterior=ruta;
 }
 dibujarFirma();

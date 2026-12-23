@@ -28,7 +28,7 @@ function crearEscena(){
   const tinta=fondo.getContext("2d");
   const boton=document.getElementById("pausa");
   const reducir=matchMedia("(prefers-reduced-motion: reduce)");
-  const colores=["#9bddff","#72ebd1","#ffb387"];
+  const colores=["#9bddff","#72ebd1","#c2abff","#ffb387"];
   let ancho,alto,escala,tramos=[],enlaces=[],puntos=[];
   let pausa=reducir.matches,peticion=0,tiempo=0,ultimo=0,seleccion=-1,raton=null;
   const tau=Math.PI*2;
@@ -52,6 +52,26 @@ function crearEscena(){
     const [ia,pedidos]=puntos,catalogo=puntos.at(-1);
     const g=Math.min(ancho*.092,alto*.175,195);
     tramos=[];
+    if(puntos.length===4){
+      const centro=puntos[2];
+      if(ancho<=900){
+        const r=ancho<=610?48:78;
+        crearTramo(punto(1.3,.24),punto(.86,.35),mover(ia,.44,.03),ia,r*1.6,["#7762c9","#628fe8","#87d6ff"],0,0);
+        crearTramo(ia,mover(ia,-.2,0),mover(pedidos,.16,-.05),pedidos,r*.62,["#9bdcff","#92cdff","#62ead6"],0,1);
+        crearTramo(pedidos,mover(pedidos,-.13,.04),punto(-.13,.46),punto(-.34,.52),r,["#78ffde","#28d0c0","#077a84"],1,1);
+        crearTramo(ia,mover(ia,.85,.06),mover(centro,.23,-.025),centro,r*1.5,["#71c6ff","#9580ed","#c4a0ff"],0,2);
+        crearTramo(centro,mover(centro,-.32,.04),mover(catalogo,.18,-.045),catalogo,r,["#c4a0ff","#b778c0","#ffaf77"],2,3);
+        crearTramo(catalogo,mover(catalogo,-.18,.05),punto(-.1,.86),punto(-.4,.93),r,["#ffaf77","#91405e","#59354b"],3,3);
+      }else{
+        crearTramo(punto(-.2,.93),punto(-.04,.83),mover(pedidos,-.12,-.015),pedidos,g*1.22,["#097b9a","#25c7bf","#8affde"],1,1);
+        crearTramo(pedidos,mover(pedidos,.18,.013),mover(centro,-.12,.08),centro,g*.74,["#73efd3","#5698cf","#b69aff"],1,2);
+        crearTramo(centro,mover(centro,.12,-.08),mover(ia,-.135,.002),ia,g*.7,["#bc9dff","#5a88ff","#97ddff"],2,0);
+        crearTramo(ia,mover(ia,.15,-.007),punto(1.025,.42),punto(1.18,.06),g*1.6,["#9bdfff","#638ff4","#7658dc"],0,0);
+        crearTramo(centro,mover(centro,.13,-.055),mover(catalogo,-.103,-.012),catalogo,g*.56,["#c3a2ff","#bf75cf","#ffac7b"],2,3);
+        crearTramo(catalogo,mover(catalogo,.127,.015),punto(1.04,.46),punto(1.2,.73),g*1.15,["#ffb989","#f77f51","#ff956d"],3,3);
+      }
+      return;
+    }
     // Un último proyecto sin pareja conserva su propio recorrido hasta el catálogo.
     if(puntos.length===1)return;
     if(puntos.length===2){
@@ -133,7 +153,7 @@ function crearEscena(){
     }
     tinta.globalAlpha=1;
   }
-  const colorPunto=i=>i===enlaces.length-1?colores[2]:colores[i];
+  const colorPunto=i=>i===enlaces.length-1?colores.at(-1):colores[i];
   function pintar(){
     ctx.globalCompositeOperation="source-over";
     ctx.globalAlpha=1;

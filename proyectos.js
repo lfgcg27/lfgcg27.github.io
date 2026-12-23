@@ -32,5 +32,16 @@ const proyectos = [
     aportacion: "Definí cuándo contar una venta y cuándo enviarla a revisión. Separé los conflictos de importe de los de canal. Usé IA para implementar y probar estas reglas en Python y SQL.",
     limite: "Ambos casos usan datos ficticios. Los 40 € de diferencia son un error del informe simulado. La demostración usa resultados guardados de dos pruebas locales con Python y SQLite.",
     enlaces: [["Ver código y pruebas", "https://github.com/lfgcg27/orderlens"]]
+  },
+  {
+    id: "alfred",
+    titulo: "Alfred",
+    categoria: "Asistente personal",
+    pregunta: "¿Cuándo debe actuar la IA y cuándo parar?",
+    descripcion: "Diseñé un asistente que adapta su forma de trabajar a cada petición. Explora cuándo usa memoria, reparte el trabajo o espera permiso.",
+    destacado: true,
+    tecnologias: ["Codex", "Python", "SQLite", "JavaScript"],
+    aportacion: "Definí qué podía hacer el asistente por su cuenta y qué requería mi aprobación. Con ayuda de IA preparé una versión didáctica con ejemplos ficticios y pruebas de recuperación tras fallos.",
+    limite: "El mapa explica la arquitectura del asistente original. La prueba reproduce resultados de Python y SQLite con un buzón simulado. Esta web funciona sin acceder a cuentas ni ejecutar agentes."
   }
 ];
