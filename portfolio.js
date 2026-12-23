@@ -189,7 +189,7 @@ function verRonda(i){
   $("conclusion").textContent=i===0?
     "Ambos acertaron 22 de 24. En cuatro preguntas el resultado fue distinto. Cada ajuste acertó dos que el otro falló.":
     "El empate desapareció al repetir las mismas preguntas. El esfuerzo alto acertó las 24 y el medio falló cuatro.";
-  $("detalle").href=i===0?"lab/explorar.html#empate":"lab/explorar.html?vuelta=2#empate";
+  $("detalle").href=i===0?"lab/explorar.html?v=bi1#empate":"lab/explorar.html?v=bi1&vuelta=2#empate";
 }
 function ejemploVentas(){
   return `<div class="linea"><h2>Ventas por canal</h2><div class="selector"><button>Cruce directo</button><button>Agrupar por pedido</button></div></div>

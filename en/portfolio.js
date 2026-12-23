@@ -163,7 +163,7 @@ function ejemploModelos(){
     <div class="comparacion" id="notas"></div>
     <p class="leyenda"><span>✓ Correct</span><span>× Incorrect</span></p>
     <p role="status" id="conclusion"></p>
-    <a id="detalle" class="enlace" target="_blank" rel="noopener" hreflang="es">View original answers and answer keys (Spanish) ${flecha}</a>
+    <a id="detalle" class="enlace" target="_blank" rel="noopener" hreflang="en">View original answers and answer keys ${flecha}</a>
     <div class="criterio">
       <h3>Would I choose high effort by default?</h3>
       <p>Two runs are too few to make that decision. For order processing, I would first check whether high effort avoids accepting contradictory data. A mistaken acceptance can cost more than an unnecessary review.</p>
@@ -189,7 +189,7 @@ function verRonda(i){
   $("conclusion").textContent=i===0?
     "Both scored 22 out of 24. They differed on four questions. Each got two right that the other missed.":
     "The tie disappeared on the same questions. High effort got all 24 right and medium effort missed four.";
-  $("detalle").href=i===0?"../lab/explorar.html#empate":"../lab/explorar.html?vuelta=2#empate";
+  $("detalle").href=i===0?"../lab/explorar.html?lang=en&v=bi1#empate":"../lab/explorar.html?lang=en&v=bi1&vuelta=2#empate";
 }
 function ejemploVentas(){
   return `<div class="linea"><h2>Sales by channel</h2><div class="selector"><button>Direct join</button><button>Group by order</button></div></div>

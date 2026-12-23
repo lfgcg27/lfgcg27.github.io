@@ -16,8 +16,8 @@ const proyectos = [
     aportacion: "Decidí comparar los errores pregunta a pregunta, repetir la prueba y ampliar la evaluación a pedidos y facturación. Utilicé IA para preparar los casos, desarrollar el código y comprobar los cálculos.",
     limite: "Aquí se muestran dos rondas con las mismas preguntas y los niveles de esfuerzo solicitados en Codex. Hace falta repetir con tareas nuevas para generalizar el resultado.",
     enlaces: [
-      ["Abrir Inference Lab", "lab/index.html"],
-      ["Examinar las respuestas", "lab/explorar.html#empate"],
+      ["Abrir Inference Lab", "lab/index.html?v=bi1"],
+      ["Examinar las respuestas", "lab/explorar.html?v=bi1#empate"],
       ["Ver código y pruebas", "https://github.com/lfgcg27/inference-lab"]
     ]
   },

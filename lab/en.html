@@ -5,32 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Evaluate AI responses, compare errors and explore reproducible order and SQL examples.">
+<script defer src="panel/idioma.js"></script>
 <title>Inference Lab · Model evaluation</title>
 <link rel="stylesheet" href="panel/estilos.css">
 <link rel="stylesheet" href="panel/filamentos.css">
 <script defer src="panel/filamentos-en.js"></script>
 <link rel="stylesheet" href="panel/menu.css">
-<link rel="stylesheet" href="panel/bienvenida.css"><style>.lab-language{display:flex;justify-content:space-between;gap:12px;padding:8px clamp(16px,4vw,48px);background:#101627}.lab-language a{padding:9px 0;color:#d4dfef}.lab-language a:focus-visible{outline:2px solid #9deee7}</style>
-<script defer src="panel/menu.js"></script>
+<link rel="stylesheet" href="panel/bienvenida.css">
+<script defer src="panel/menu.js?v=bi1"></script>
 <script defer src="panel/datos.js"></script>
 <script defer src="panel/piloto.js"></script>
 <script defer src="panel/cobertura.js"></script>
-<script defer src="panel/inicio-en.js"></script>
+<script defer src="panel/inicio-en.js?v=bi1"></script>
+<link rel="stylesheet" href="../cabecera.css?v=cd740d2">
+<link rel="stylesheet" href="panel/idioma.css">
 </head>
 <body class="portada">
 <noscript>Enable JavaScript to explore answers and create studies.</noscript>
-<nav class="lab-language" aria-label="Portfolio and language"><a href="../en/#proyecto/inference-lab">← Portfolio</a><a id="lab-es" href="index.html" lang="es" hreflang="es">Español</a></nav><main id="main" tabindex="-1">
+<main id="main" tabindex="-1">
  <section id="portico" class="opening" data-vista="bienvenida">
   <div class="openingTop"><span class="sigil"><svg viewBox="0 0 46 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
      <path d="M2 14C12 14 12 3 22 3S34 14 44 14"/><path d="M2 22C12 22 12 11 22 11S34 22 44 22" stroke="#a8d7ff"/><path d="M2 30C12 30 12 19 22 19S34 30 44 30" stroke="#b09af8"/>
-    </svg></span><a class="menuLink" href="comparar.html" hreflang="es">Open study builder (Spanish) →</a></div>
+    </svg></span><a class="menuLink" href="comparar.html?lang=en">Open study builder →</a></div>
   <div class="leadLab">
    <h1>Inference <span>Lab</span></h1>
    <p>Compare AI answers against Python-checked solutions. See which errors a score hides and when a task needs human review.</p>
    <div class="entry"><a class="goLab" href="#ejemplo">Start the three-step demo <span>→</span></a>
     <a class="setup" href="#servicios">Use answers from my chats <span>→</span></a></div>
    <p class="aporta">I wanted to understand which errors a score hides and extended the comparison to orders and billing. I used AI assistance to prepare the cases, develop the code and verify the calculations.</p>
-   <div class="moreLinks"><a class="methodLink" href="#menu">Explore examples →</a><a class="methodLink" hreflang="es" href="explorar.html#metodo">Scoring method (Spanish) ↗</a></div>
+   <div class="moreLinks"><a class="methodLink" href="#menu">Explore examples →</a><a class="methodLink" href="explorar.html?lang=en#metodo">Scoring method ↗</a></div>
   </div>
   <svg id="ribbons" viewBox="0 0 1440 410" preserveAspectRatio="none" aria-hidden="true">
    <defs>
@@ -57,7 +60,7 @@
     <button class="tryIt" id="roundToggle"></button>
    </div>
   </div>
-  <div class="walkFoot"><a id="roundDetails" hreflang="es" href="explorar.html#empate">Inspect original answers (Spanish) ↗</a><a class="goLab" href="#reserva">Decide whether to accept an order <span>→</span></a></div>
+  <div class="walkFoot"><a id="roundDetails" href="explorar.html?lang=en#empate">Inspect original answers ↗</a><a class="goLab" href="#reserva">Decide whether to accept an order <span>→</span></a></div>
  </section>
  <section class="walk" id="reserva" data-vista="reserva" hidden>
   <div class="openingTop"><a class="menuLink" href="#portico">← Lab home</a><a href="#ejemplo">← Previous</a></div>
@@ -91,7 +94,7 @@
     <details class="contribution">
      <summary>My contribution</summary>
      <p>I chose to compare answers question by question and extend the evaluation to orders and billing. I used AI assistance to develop the code, prepare the cases and verify the calculations.</p>
-     <a hreflang="es" href="explorar.html#metodo">How answers are scored (Spanish) ↗</a>
+     <a href="explorar.html?lang=en#metodo">How answers are scored ↗</a>
     </details>
    </div>
    <div class="evidence">
@@ -102,20 +105,20 @@
     <p class="key">Python ran six deliberately faulty queries in SQLite. This demo compares predictions with those saved results.</p>
    </div>
   </div>
-  <div class="walkFoot"><a hreflang="es" href="explorar.html#laboratorio">Inspect the SQL test (Spanish) ↗</a><a class="goLab" href="comparar.html" hreflang="es">Open study builder (Spanish) <span>→</span></a></div>
+  <div class="walkFoot"><a href="explorar.html?lang=en#laboratorio">Inspect the SQL test ↗</a><a class="goLab" href="comparar.html?lang=en">Open study builder <span>→</span></a></div>
  </section>
  <section id="servicios" class="opening" data-vista="servicios" hidden>
   <div class="openingTop"><a class="menuLink" href="#portico">← Lab home</a><a href="#menu">Explore examples →</a></div>
   <div class="chooser">
    <h1>Which services do you use?</h1>
-   <p>Choose any services you want to add to the study builder. In the Spanish builder, select configurations or use the shortcuts to paste answers. Use the same original questions in each chat, then paste the answers and generate a report.</p>
+   <p>Choose any services you want to add to the study builder. In the builder, select configurations or use the shortcuts to paste answers. Use the same original questions in each chat, then paste the answers and generate a report.</p>
    <div class="choose" role="group" aria-label="Choose any number of services">
     <button type="button" aria-pressed="false" data-app="chatgpt"><b>ChatGPT</b><span>Add a shortcut for pasting ChatGPT answers.</span></button>
     <button type="button" aria-pressed="false" data-app="gemini"><b>Gemini</b><span>Add a shortcut for pasting Gemini answers.</span></button>
     <button type="button" aria-pressed="false" data-app="claude"><b>Claude</b><span>Add a shortcut for pasting Claude answers.</span></button>
    </div>
    <p class="choiceNote">Service selection only changes shortcuts. You can compare archived answers without choosing a service.</p>
-   <div class="begin"><a id="enter" class="goLab" href="comparar.html" hreflang="es">Open study builder (Spanish) →</a><a id="skipServices" href="comparar.html" hreflang="es" hidden>Continue without selection (Spanish)</a></div>
+   <div class="begin"><a id="enter" class="goLab" href="comparar.html?lang=en">Open study builder →</a><a id="skipServices" href="comparar.html?lang=en" hidden>Continue without selection</a></div>
    <span id="selectionStatus" class="srOnly" role="status"></span>
   </div>
  </section>
@@ -129,17 +132,17 @@
     <h1>Where does each<br>model fail?</h1>
     <p>In the first Codex run, <b>seven of nine models</b> scored higher at high effort than at medium. Fewer unanswered questions accounted for part of the improvement.</p>
    </div>
-   <a class="place" id="findings" hreflang="es" href="explorar.html#empate">
+   <a class="place" id="findings" href="explorar.html?lang=en#empate">
     <span class="pin"></span><span class="copy">
-     <span class="label">Same score, different errors (Spanish) <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
+     <span class="label">Same score, different errors <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
      <strong>22 / 24</strong>
      <span class="explain">Example · Sol tied at two effort levels.</span>
     </span>
    </a>
-   <a class="place" id="how" href="comparar.html" hreflang="es">
+   <a class="place" id="how" href="comparar.html?lang=en">
     <span class="pin"></span><span class="copy">
      <span class="label">Study builder <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
-     <strong>Open study builder (Spanish)</strong>
+     <strong>Open study builder</strong>
      <span class="explain">Compare two models or two settings for one model.</span>
     </span>
    </a>
@@ -150,14 +153,14 @@
      <span class="explain">Example · Decide whether to confirm an order.</span>
     </span>
    </a>
-   <a class="place" id="sql" hreflang="es" href="explorar.html#laboratorio">
+   <a class="place" id="sql" href="explorar.html?lang=en#laboratorio">
     <span class="pin"></span><span class="copy">
-     <span class="label">SQL lab (Spanish) <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
+     <span class="label">SQL lab <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
      <strong>6 defects</strong>
      <span class="explain">Example · Catch a billing error.</span>
     </span>
    </a>
-   <div id="cue"><a href="#ejemplo">90-second demo →</a><a href="comparar.html" hreflang="es">Open study builder (Spanish) ↗</a><a hreflang="es" href="explorar.html#metodo">Scoring method (Spanish) ↗</a></div>
+   <div id="cue"><a href="#ejemplo">90-second demo →</a><a href="comparar.html?lang=en">Open study builder ↗</a><a href="explorar.html?lang=en#metodo">Scoring method ↗</a></div>
    <button id="still" aria-label="Pause animation"></button>
   </div>
  </section>

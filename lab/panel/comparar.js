@@ -890,7 +890,7 @@ function cambiarBorradores(siguiente){
     }
   }
   if(anterior)anterior.borradores=borradores;
-  else if(Object.keys(borradores).length && !confirm("Hay un borrador sin estudio. ¿Descartarlo para abrir el archivo?"))
+  else if(Object.keys(borradores).length && !confirm(idiomaLab.traducir("Hay un borrador sin estudio. ¿Descartarlo para abrir el archivo?")))
     throw new Error("Se mantiene el borrador sin evaluar.");
   const entrada=cuaderno.registrar(siguiente);
   porRestaurar=entrada.borradores||{};
@@ -1024,7 +1024,7 @@ async function generar(datos,abrir=false){
     const actuales=[...$("entries").children];
     exigir(!actuales.some(f=>f.hasAttribute("aria-busy")),"Espera a que se carguen las respuestas.");
     if(actuales.some(f=>estadoManual(f)!==f.manualInicial) &&
-       !confirm("Hay cambios sin evaluar en la comparación general. ¿Descartarlos y abrir el otro estudio?"))
+       !confirm(idiomaLab.traducir("Hay cambios sin evaluar en la comparación general. ¿Descartarlos y abrir el otro estudio?")))
       throw new Error("Se conserva el borrador de la comparación general.");
     cambiarBorradores(salida);
     $("entries").replaceChildren();

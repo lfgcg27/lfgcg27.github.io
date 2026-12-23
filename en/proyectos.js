@@ -16,8 +16,8 @@ const proyectos = [
     aportacion: "I chose to compare errors question by question, repeat the test and extend it to orders and billing. I used AI assistance to prepare the cases, develop the code and verify the calculations.",
     limite: "These two runs reuse the same questions at the effort settings requested in Codex. Fresh tasks are needed to see whether the result generalises.",
     enlaces: [
-      ["Open the guided Lab demo", "../lab/en.html#ejemplo"],
-      ["Inspect the original answers (Spanish)", "../lab/explorar.html#empate"],
+      ["Open the guided Lab demo", "../lab/en.html?v=bi1#ejemplo"],
+      ["Inspect the original answers", "../lab/explorar.html?lang=en&v=bi1#empate"],
       ["View code and tests", "https://github.com/lfgcg27/inference-lab"]
     ]
   },

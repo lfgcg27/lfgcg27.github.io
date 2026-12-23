@@ -14,12 +14,12 @@ const menuLab=(()=>{
     const url=new URL(ruta,location.href);
     if(seleccion.length)url.searchParams.set("servicios",seleccion.join(","));
     else url.searchParams.delete("servicios");
-    return url.href;
+    return idiomaLab.localizar(url).href;
   }
   const enlaces=new Map();
   for(const a of document.links){
     const ruta=a.getAttribute("href");
-    if(!/^(index|comparar|explorar|parse-or-pause|informe-ronda|informe-regresion|informe-auditoria)\.html(#|$)/.test(ruta))continue;
+    if(!/^(index|en|comparar|explorar|parse-or-pause(?:-en)?|informe-ronda|informe-regresion|informe-auditoria)\.html([?#]|$)/.test(ruta))continue;
     a.href=destino(ruta);
     enlaces.set(a,a.href);
   }

@@ -51,7 +51,7 @@ const cuaderno=(()=>{
   }
   function quitar(item){
     if(item.guardado){
-      if(!confirm("¿Quitar la copia de este navegador? Los archivos descargados se conservan."))return;
+      if(!confirm(idiomaLab.traducir("¿Quitar la copia de este navegador? Los archivos descargados se conservan.")))return;
       try{localStorage.removeItem(clave+item.doc.sha256)}
       catch{return lista("No se pudo quitar la copia del navegador.")}
       item.guardado=false;

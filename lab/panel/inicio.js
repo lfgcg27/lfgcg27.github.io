@@ -12,7 +12,9 @@ function marcar(lista){
 }
 for(const boton of opciones)boton.onclick=()=>{
   boton.setAttribute("aria-pressed",boton.getAttribute("aria-pressed")!=="true");
-  marcar(opciones.filter(b=>b.getAttribute("aria-pressed")==="true").map(b=>b.dataset.app));
+  const servicios=opciones.filter(b=>b.getAttribute("aria-pressed")==="true").map(b=>b.dataset.app);
+  menuLab.elegir(servicios);
+  marcar(servicios);
 };
 function abrir(){
   const hash=location.hash;
@@ -52,6 +54,7 @@ function firma(){
 }
 // El recorrido lee las mismas respuestas y resultados de SQLite que las vistas detalladas.
 function mostrarVuelta(segunda){
+  porId("roundToggle").dataset.segunda=String(segunda);
   const reto=estudio.reto;
   const datos=segunda?reto.repeticion_sol:reto.modelos["GPT-6.2 Sol"];
   const preguntas=Object.keys(reto.preguntas).sort();
@@ -95,6 +98,7 @@ function probarPedido(){
   };
 }
 function probarFactura(simular){
+  porId("billToggle").dataset.simular=String(simular);
   const caso=estudio.laboratorio;
   const pruebas=caso.ejemplos["GPT-6.2 Sol · Medio"].map(([id,v])=>[id,simular&&id===6?5:v]);
   const {detecciones,total}=corregirSQL(caso,pruebas);

@@ -1,0 +1,41 @@
+.lab-bar{
+  --blanco:#f4f6fb;
+  --menta:#72ebd1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  position:relative;
+  z-index:20;
+  padding:12px 6.5%;
+  background:#080b10;
+  border-bottom:1px solid #ffffff24;
+  font:500 15px/1.45 "Segoe UI",Arial,sans-serif;
+}
+.lab-bar .lab-portfolio{display:flex;align-items:center;min-height:44px;color:#c5d3e6;font:inherit;text-decoration:none}
+.lab-bar .lab-portfolio:hover{color:var(--menta)}
+.lab-bar details.idioma{border:0;padding:0;margin:0;background:none;min-width:0;width:auto}
+.lab-bar .idioma summary,.lab-bar .opciones-idioma button{cursor:pointer;font:inherit;letter-spacing:normal;text-decoration:none;margin:0}
+.lab-bar .idioma summary{line-height:1.45}
+.lab-bar .idioma summary::before{display:none}
+.lab-bar .opciones-idioma button{border:0;color:var(--blanco);background:none;box-shadow:none}
+.lab-bar .opciones-idioma button[aria-current]{color:var(--menta)}
+.lab-bar .opciones-idioma button:is(:hover,:focus-visible){background:#ffffff12}
+.lab-bar :focus-visible{outline:2px solid #9bddff;outline-offset:3px}
+.lab-bar .opciones-idioma button:focus-visible{outline-offset:-2px}
+dialog .lab-bar{padding:0 0 12px;margin:0 0 14px;justify-content:flex-start;background:none;z-index:6}
+body:has(>nav)>.lab-bar{padding-inline:0}
+main:has(#scene),main section.opening,main .walk{min-height:calc(100svh - 69px)}
+main section[data-vista],#menu{scroll-margin-top:72px}
+.lab-bar .idioma summary{min-width:145px}
+header.withMenu a:last-child{text-wrap:balance;max-width:22ch}
+@media(min-width:901px){
+  #home #scene{height:clamp(665px,100svh - 69px,1120px)}
+}
+@media(max-width:780px){
+  .lab-bar{font-size:14px;padding:10px 5%}
+}
+@media(max-width:360px){
+  .lab-bar{font-size:13px;padding:8px 4%}
+  .lab-bar .idioma summary{padding-inline:10px;gap:8px}
+}
