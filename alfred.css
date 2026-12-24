@@ -189,8 +189,8 @@ body:has([data-pagina="alfred"]:not([hidden])){background:radial-gradient(ellips
 .af-buzon dd{margin:0;color:var(--menta);font:20px Consolas,monospace}
 .af-secuencia,.af-paso{display:flex;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;align-items:center}
 .af-secuencia{padding-bottom:10px;border-bottom:1px solid var(--linea)}
-.af-secuencia a{display:flex;align-items:center;gap:9px;min-height:44px;color:#b1bbd0;font-size:15px;border-bottom:2px solid transparent}
-.af-secuencia a:hover,.af-secuencia a[aria-current]{color:var(--estado);border-color:currentColor}
+.af-secuencia :is(a,span){display:flex;align-items:center;gap:9px;min-height:44px;color:#b1bbd0;font-size:15px;border-bottom:2px solid transparent}
+.af-secuencia a:hover,.af-secuencia [aria-current]{color:var(--estado);border-color:currentColor}
 .af-secuencia small{font:13px Consolas,monospace}
 .af-paso{color:var(--tenue);margin:10px 0 32px}
 .af-aviso .metodo summary{font-size:16px}
@@ -198,7 +198,15 @@ body:has([data-pagina="alfred"]:not([hidden])){background:radial-gradient(ellips
 .af-variantes>div{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 .af-variantes .af-link{color:var(--azul)}
 .af-variantes i{font-size:.77em}
-.af-regreso{margin-top:28px}
+.af-regreso{margin-top:12px}
+.af-vinculada summary span{color:var(--menta)}
+#af-detalles::after,.pf-saltar summary::after{content:"＋";margin-left:.5em}
+#af-detalles[aria-expanded=true]::after,.pf-saltar[open] summary::after{content:"−"}
+#af-panel{border-block:1px solid var(--linea);padding:20px 0}
+#af-panel h3{margin:24px 0 8px}
+#af-panel p{max-width:76ch}
+#af-cerrar{display:block;margin-top:12px}
+.af-pruebas,.af-aviso,.pf{scroll-margin:20px}
 @media(max-width:900px){
   .af-caso{gap:4%}
   .af-aviso h1{font-size:45px}
@@ -214,7 +222,7 @@ body:has([data-pagina="alfred"]:not([hidden])){background:radial-gradient(ellips
   .af-recibo h2{margin:5px 0 12px}
   .af-recibo:before{top:16px}
   .af-secuencia{display:grid;grid-template-columns:1fr 1fr}
-  .af-secuencia a{font-size:14px;gap:6px}
+  .af-secuencia :is(a,span){font-size:14px;gap:6px}
   .af-paso{display:grid;justify-items:start;margin-bottom:20px}
   .af-variantes>div{gap:0}
   .af-aviso pre{padding:12px;font-size:13px}
@@ -223,3 +231,7 @@ body:has([data-pagina="alfred"]:not([hidden])){background:radial-gradient(ellips
 .af-intro .af-pruebas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
 .af-intro button.af-atajo{text-align:left;font:inherit;cursor:pointer}
 @media(max-width:760px){.af-intro .af-pruebas{grid-template-columns:1fr}}
+
+.af-regreso+.af-aviso{margin-top:24px}
+.af-paso{border-top:1px solid #ffffff29;padding-top:12px}
+@media(min-width:355px){.af-paso{display:flex;align-items:center}}

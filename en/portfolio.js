@@ -56,6 +56,7 @@ function volver(destino="inicio",texto="Home"){
   return `<a class="volver" href="#${destino}"><span aria-hidden="true">←</span> ${texto}</a>`;
 }
 function accion([texto,url]){
+  if(/^(?:\.\.\/)?lab\//.test(url))return `<a href="${url}">${texto} <span aria-hidden="true">→</span></a>`;
   const descargar=/\.(zip|pdf)$/i.test(url);
   return `<a href="${url}" ${descargar?'download':'target="_blank" rel="noopener noreferrer"'}>${texto}
     ${descargar?'<span class="download" aria-hidden="true"></span>':flecha}</a>`;
@@ -120,7 +121,7 @@ function perfil(){
         <div><h3>AI evaluation</h3><p>I design tests for language models, compare errors and assess which answers are usable for each task.</p>
         <a href="#proyecto/inference-lab" class="enlace">Compare AI errors in Inference Lab ${flecha}</a></div>
         <div><h3>Automation</h3><p>I connect services using n8n, APIs and webhooks. I have integrated Supabase search with language model APIs.</p>
-        <a href="#proyecto/alfred/presupuestos" class="enlace">See how I review quotes with n8n in Alfred ${flecha}</a></div>
+        <a href="#proyecto/alfred/presupuestos/ofertas/agentes/ofertas/original/base/perfil" class="enlace">Alfred demo · Reviewing quotes with n8n ${flecha}</a></div>
         <div><h3>Data analysis</h3><p>I check data with Python and SQL and use Power BI and Looker Studio to explain results to teams.</p>
         <a href="#proyecto/orderlens" class="enlace">See how OrderLens checks sales totals ${flecha}</a></div>
       </div>
@@ -163,7 +164,7 @@ function ejemploModelos(){
     <p class="leyenda"><span>✓ Correct</span><span>× Incorrect</span></p>
     <div class="comparacion" id="notas"></div>
     <p role="status" id="conclusion"></p>
-    <a id="detalle" class="enlace" target="_blank" rel="noopener" hreflang="en">View original answers and answer keys ${flecha}</a>
+    <a id="detalle" class="enlace" hreflang="en">View original answers and answer keys ${flecha}</a>
     <div class="criterio">
       <h3>Would I choose high effort by default?</h3>
       <p>Two runs are too few to make that decision. For order processing, I would first check whether high effort avoids accepting contradictory data. A mistaken acceptance can cost more than an unnecessary review.</p>
@@ -189,7 +190,10 @@ function verRonda(i){
   $("conclusion").textContent=i===0?
     "Both got 22 out of 24 right. They agreed on 20 correct answers. On the other four questions, each setting got two right that the other missed. In one question, the proposed production cost was 90, one below the minimum of 91.":
     "I ran the same questions again. This time, high effort got four more right, with 24 correct compared with 20 at medium effort.";
-  $("detalle").href=i===0?"../lab/explorar.html?lang=en&v=bi1#empate":"../lab/explorar.html?lang=en&v=bi1&vuelta=2#empate";
+  const segunda=i===1?"&vuelta=2":"";
+  $("detalle").href="../lab/explorar.html?lang=en&desde=ficha"+segunda+"#empate";
+  const demo=document.querySelector(".entrar-lab a");
+  demo.href=demo.href.split("?")[0]+"?desde=ficha"+segunda+"#ejemplo";
 }
 function ejemploVentas(){
   return `<div class="linea"><h2>Sales by channel</h2><div class="selector"><button>Join the records</button><button>Count each order once</button></div></div>
@@ -257,14 +261,17 @@ function detalleProyecto(p){
   const siguiente=proyectos[(proyectos.indexOf(p)+1)%proyectos.length];
   const [principal,...resto]=p.enlaces||[];
   const casos=p.id==="inference-lab"?resto.slice(0,-1):[];
-  const externas=principal?accion(principal)+(casos.length?accion(resto.at(-1)):""):"";
-  return `<div class="linea">${volver()} ${volver("proyectos","All projects")}</div>
+  const externas=principal?accion(casos.length?resto.at(-1):principal):"";
+  return `<div class="linea">${vueltaFicha()}</div>
     <div class="cabecera">
       <p class="kicker">${p.categoria}</p>
       <h1>${p.titulo}</h1>
       <h2>${p.funcion}</h2>
       <p class="bajada">${p.descripcion||""}</p>
     </div>
+    ${casos.length?`<div class="botones entrar-lab">${accion(principal)}
+      <a href="../lab/en.html?desde=ficha#menu">Explore cases →</a>
+      <a href="../lab/comparar.html?lang=en&desde=ficha#nuevo">My study →</a></div>`:""}
     ${ejemplo?`<div id="demo">${ejemplo.plantilla()}</div>`:""}
     ${externas?`<div class="botones">${externas}</div>`:""}
     ${casos.length?`<details class="metodo"><summary>Other cases</summary><div class="botones">${casos.map(accion).join("")}</div></details>`:""}
@@ -291,7 +298,7 @@ function iniciarDemo(demo){
 }
 
 function leerOpcionDemo(clave){
-  return new URLSearchParams(location.search).get(clave)==="1";
+  return recorrido.opcion(clave);
 }
 
 function navegar(){
@@ -304,6 +311,7 @@ function navegar(){
     location.replace("#proyectos");
     return;
   }
+  recorrido.preparar(ruta,vistaAnterior);
   if(vistaAnterior==="proyectos")posicion=scrollY;
   const inicio=ruta==="inicio";
   const interior=$("interior");
@@ -330,10 +338,7 @@ function navegar(){
   }
   actualizarEscena();
   window.scrollTo(0,ruta==="proyectos"&&vistaAnterior.startsWith("proyecto/")?posicion:0);
-  if($("af-mapa")&&(vistaAnterior.startsWith("proyecto/alfred/aviso/")||vistaAnterior.startsWith("proyecto/alfred/presupuestos"))&&!inicio){
-    $("af-mapa").scrollIntoView({block:"start"});
-    interior.querySelector("[data-pieza][aria-pressed=true]").focus({preventScroll:true});
-  }
+  recorrido.mostrar(ruta);
   vistaAnterior=ruta;
 }
 dibujarFirma();

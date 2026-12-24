@@ -406,3 +406,17 @@ fieldset{scroll-margin:20px}
  .briefTable .measure small{margin:0 0 0 -7px}
  .briefTable .measure:before{margin-right:auto}
 }
+
+#protocol{margin:18px 0 24px;padding:14px 0;border-block:1px solid var(--line)}
+#protocol #serviceBox{margin:18px 0}
+#review .filtersStudy{justify-content:flex-start;gap:10px}
+.filtersStudy label{flex-wrap:wrap}
+.filtersStudy button[aria-pressed=true]{background:#a0efe2;color:#04131a;border-color:#a0efe2}
+.filtersStudy button:disabled{color:#acb8ca;cursor:default}
+#cambioPregunta{color:#ffcb99}
+#cambioPregunta:empty,#error13:empty{display:none}
+#metodoEstudio{margin-block:18px}
+#metodoEstudio .reading{max-width:76ch}
+#brief{padding-bottom:18px}
+#pageTitle,#metodoEstudio summary,.appliedStudy~details,.avanzado,#protocol{scroll-margin-top:24px}
+#avisoPedidos,#avisoSQL{color:#b4c3d6;font-size:14px}

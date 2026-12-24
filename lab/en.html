@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Evaluate AI responses, compare errors and explore reproducible order and SQL examples.">
-<script defer src="panel/idioma.js?v=lang-pair-1"></script>
+<script defer src="panel/idioma.js?v=nav-2412-1"></script>
 <title>Inference Lab · Model evaluation</title>
 <link rel="stylesheet" href="panel/estilos.css">
 <link rel="stylesheet" href="panel/filamentos.css">
 <script defer src="panel/filamentos-en.js"></script>
 <link rel="stylesheet" href="panel/menu.css">
-<link rel="stylesheet" href="panel/bienvenida.css?v=cases-services-1">
+<link rel="stylesheet" href="panel/bienvenida.css?v=nav-2412-1">
 <script defer src="panel/menu.js?v=bi1"></script>
 <script defer src="panel/datos.js"></script>
 <script defer src="panel/piloto.js"></script>
 <script defer src="panel/cobertura.js"></script>
-<script defer src="panel/inicio-en.js?v=bi1"></script>
+<script defer src="panel/recorrido.js?v=nav-2412-1"></script>
+<script defer src="panel/inicio-en.js?v=nav-2412-1"></script>
 <link rel="stylesheet" href="../cabecera.css?v=lang-pair-1">
 <link rel="stylesheet" href="panel/idioma.css?v=lang-pair-1">
 </head>
@@ -34,7 +35,7 @@
    <div class="entry"><a class="goLab" href="#ejemplo">Start the three-step demo <span>→</span></a>
     </div>
    <p class="aporta">I wanted to understand which errors a score hides and extended the comparison to orders and billing. I used AI assistance to prepare the cases, develop the code and verify the calculations.</p>
-   <div class="moreLinks"><a class="methodLink" href="#menu">Explore saved cases →</a><a class="methodLink" href="comparar.html?lang=en">Create a comparison →</a><a class="methodLink" href="#servicios">Bring answers from my chats →</a></div>
+   <div class="moreLinks"><a class="methodLink" href="#menu">Explore saved cases →</a><a class="methodLink" href="comparar.html#nuevo">My study →</a><a class="methodLink" href="comparar.html#servicios">Bring answers from my chats →</a></div>
   </div>
   <svg id="ribbons" viewBox="0 0 1440 410" preserveAspectRatio="none" aria-hidden="true">
    <defs>
@@ -61,7 +62,7 @@
     <button class="tryIt" id="roundToggle"></button>
    </div>
   </div>
-  <div class="walkFoot"><a id="roundDetails" href="explorar.html?lang=en#empate">Inspect original answers ↗</a><a class="goLab" href="#reserva">See what happens when an AI mistake confirms an order <span>→</span></a></div>
+  <div class="walkFoot"><a id="roundDetails" data-detalle="empate" href="explorar.html?lang=en#empate">Inspect original answers →</a><a class="goLab" href="#reserva">See what happens when an AI mistake confirms an order <span>→</span></a></div>
  </section>
  <section class="walk" id="reserva" data-vista="reserva" hidden>
   <div class="openingTop"><a class="menuLink" href="#portico">← Inference Lab home</a><a href="#ejemplo">← Step 1 · Compare AI responses</a></div>
@@ -83,7 +84,7 @@
     <p class="key">In this test, Luna and Sol both identified all ten firm orders and sent eight messages to review. Fresh messages are needed to estimate future risk.</p>
    </div>
   </div>
-  <div class="walkFoot"><a href="parse-or-pause-en.html">Compare all policies ↗</a><a class="goLab" href="#factura">Check a bill <span>→</span></a></div>
+  <div class="walkFoot"><a data-detalle="pedidos" href="parse-or-pause-en.html">Compare all policies ↗</a><a class="goLab" href="#factura">Check a bill <span>→</span></a></div>
  </section>
  <section class="walk" id="factura" data-vista="factura" hidden>
   <div class="openingTop"><a class="menuLink" href="#portico">← Inference Lab home</a><a href="#reserva">← Step 2 · Review an order</a></div>
@@ -96,7 +97,7 @@
     <details class="contribution">
      <summary>My contribution</summary>
      <p>I chose to compare answers question by question and extend the evaluation to orders and billing. I used AI assistance to develop the code, prepare the cases and verify the calculations.</p>
-     <a href="explorar.html?lang=en#metodo">How answers are scored ↗</a>
+     <a data-detalle="metodo" href="explorar.html#metodo">How answers are scored ↗</a>
     </details>
    </div>
    <div class="evidence">
@@ -108,7 +109,7 @@
    </div>
   </div>
   <p>Before automating a task, I check which mistakes affect a decision and which tests can catch them.</p>
-  <div class="walkFoot"><a href="../en/index.html#proyecto/inference-lab">Back to the project →</a><a href="explorar.html?lang=en#laboratorio">Inspect the SQL test ↗</a><a class="goLab" href="comparar.html?lang=en">Try another comparison <span>→</span></a></div>
+  <div class="walkFoot"><a data-detalle="laboratorio" href="explorar.html#laboratorio">Full SQL experiment →</a><a href="comparar.html#sql">Test my model →</a><a class="goLab" href="#menu">Explore cases →</a></div>
  </section>
  <section id="servicios" class="opening" data-vista="servicios" hidden>
   <div class="openingTop"><a class="menuLink" href="#portico">← Inference Lab home</a><a href="#menu">Explore examples →</a></div>
@@ -134,40 +135,49 @@
     <h1>Inference Lab cases</h1>
     <p>Choose a task to see what the AI did and how I checked its answers.</p>
    </div>
-   <a class="place" id="findings" href="explorar.html?lang=en#empate">
+   <a class="place" id="findings" href="explorar.html?desde=casos#empate">
     <span class="pin"></span><span class="copy">
      <span class="label">Same score, different errors <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
      <strong>22 / 24</strong>
      <span class="explain">Example · Sol tied at two effort levels.</span>
     </span>
    </a>
-   <a class="place" id="how" href="comparar.html?lang=en">
+   <a class="place" id="how" href="lab-1-en.html?desde=casos">
     <span class="pin"></span><span class="copy">
-     <span class="label">Study builder <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
-     <strong>Open study builder</strong>
-     <span class="explain">Compare two models or two settings for one model.</span>
+     <span class="label">Inventory <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
+     <strong>Warehouse</strong>
+     <span class="explain">Check the stock balance.</span>
     </span>
    </a>
-   <a class="place" id="tie" href="parse-or-pause-en.html">
+   <a class="place" id="tie" href="parse-or-pause-en.html?desde=casos">
     <span class="pin"></span><span class="copy">
-     <span class="label">Business case <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
+     <span class="label">Orders <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
      <strong>Process or review?</strong>
      <span class="explain">Example · Decide whether to confirm an order.</span>
     </span>
    </a>
-   <a class="place" id="sql" href="explorar.html?lang=en#laboratorio">
+   <a class="place" id="sql" href="explorar.html?desde=casos#laboratorio">
     <span class="pin"></span><span class="copy">
      <span class="label">SQL lab <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
      <strong>6 defects</strong>
      <span class="explain">Example · Catch a billing error.</span>
     </span>
    </a>
-   <div id="cue">
-   <a id="optionsLink" href="#servicios">Choose services</a>
-   <a href="#ejemplo">90-second demo →</a><a href="comparar.html?lang=en">Open study builder ↗</a><a href="explorar.html?lang=en#metodo">Scoring method ↗</a></div>
-   <button id="still" aria-label="Pause animation"></button>
+   <div id="cue"><a href="lab-4-en.html?desde=casos">Print shop · Schedule jobs on one press →</a></div>
+   <button id="still" aria-label="Pause motion"></button>
   </div>
- <div class="moreLinks caseLinks"><a class="methodLink" href="lab-1-en.html">Inventory · Check a stock balance →</a><a class="methodLink" href="lab-4-en.html">Print shop · Schedule jobs on one press →</a><a class="methodLink" href="explorar.html?lang=en#inicio">Evaluation results and method →</a></div>
+  <div id="resultados" tabindex="-1">
+   <h2>Published results and method</h2>
+   <div class="moreLinks caseLinks">
+    <a class="methodLink" href="explorar.html?desde=casos#modelos">Nine-model table →</a>
+    <a class="methodLink" href="explorar.html?desde=casos#metodo">Method and limitations →</a>
+   </div>
+   <details class="informes"><summary>Technical reports</summary><div class="moreLinks caseLinks">
+    <a class="methodLink" href="informe-ronda.html?desde=casos">Score report →</a>
+    <a class="methodLink" href="informe-regresion.html?desde=casos">Alternative tests →</a>
+    <a class="methodLink" href="informe-auditoria.html?desde=casos">Technical audit →</a>
+   </div></details>
+  </div>
  </section>
 </main>
 </body>

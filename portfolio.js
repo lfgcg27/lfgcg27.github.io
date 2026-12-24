@@ -56,6 +56,7 @@ function volver(destino="inicio",texto="Inicio"){
   return `<a class="volver" href="#${destino}"><span aria-hidden="true">←</span> ${texto}</a>`;
 }
 function accion([texto,url]){
+  if(/^(?:\.\.\/)?lab\//.test(url))return `<a href="${url}">${texto} <span aria-hidden="true">→</span></a>`;
   const descargar=/\.(zip|pdf)$/i.test(url);
   return `<a href="${url}" ${descargar?'download':'target="_blank" rel="noopener noreferrer"'}>${texto}
     ${descargar?'<span class="download" aria-hidden="true"></span>':flecha}</a>`;
@@ -120,7 +121,7 @@ function perfil(){
         <div><h3>Evaluación de IA</h3><p>Diseño pruebas para modelos de lenguaje, comparo sus errores y reviso qué respuesta sirve para cada tarea.</p>
         <a href="#proyecto/inference-lab" class="enlace">Comparar errores de IA en Inference Lab ${flecha}</a></div>
         <div><h3>Automatización</h3><p>Conecto servicios con n8n, APIs y webhooks. He integrado búsquedas en Supabase con modelos de lenguaje.</p>
-        <a href="#proyecto/alfred/presupuestos" class="enlace">Ver cómo reviso presupuestos con n8n en Alfred ${flecha}</a></div>
+        <a href="#proyecto/alfred/presupuestos/ofertas/agentes/ofertas/original/base/perfil" class="enlace">Demo de Alfred · Revisar presupuestos con n8n ${flecha}</a></div>
         <div><h3>Análisis de datos</h3><p>Reviso datos con Python y SQL. Uso Power BI y Looker Studio para explicar los resultados a los equipos.</p>
         <a href="#proyecto/orderlens" class="enlace">Ver cómo compruebo las ventas en OrderLens ${flecha}</a></div>
       </div>
@@ -163,7 +164,7 @@ function ejemploModelos(){
     <p class="leyenda"><span>✓ Acierto</span><span>× Error</span></p>
     <div class="comparacion" id="notas"></div>
     <p role="status" id="conclusion"></p>
-    <a id="detalle" class="enlace" target="_blank" rel="noopener">Ver respuestas y soluciones ${flecha}</a>
+    <a id="detalle" class="enlace">Ver respuestas y soluciones ${flecha}</a>
     <div class="criterio">
       <h3>¿Activaría siempre el esfuerzo alto?</h3>
       <p>Con estas dos rondas aún no lo elegiría por defecto. Para tramitar pedidos, por ejemplo, comprobaría primero si evita aceptar datos contradictorios. Ese error puede tener más consecuencias que pedir una revisión innecesaria.</p>
@@ -189,7 +190,10 @@ function verRonda(i){
   $("conclusion").textContent=i===0?
     "Ambos acertaron 22 de 24. Coincidieron en 20 aciertos. En las otras cuatro preguntas, cada ajuste acertó dos que el otro falló. En una pregunta, el coste de producción propuesto fue 90, por debajo del mínimo de 91.":
     "Volví a pasar las mismas preguntas. Esta vez el ajuste alto acertó cuatro más: 24 frente a 20 del ajuste medio.";
-  $("detalle").href=i===0?"lab/explorar.html?v=bi1#empate":"lab/explorar.html?v=bi1&vuelta=2#empate";
+  const segunda=i===1?"&vuelta=2":"";
+  $("detalle").href="lab/explorar.html?desde=ficha"+segunda+"#empate";
+  const demo=document.querySelector(".entrar-lab a");
+  demo.href=demo.href.split("?")[0]+"?desde=ficha"+segunda+"#ejemplo";
 }
 function ejemploVentas(){
   return `<div class="linea"><h2>Ventas por canal</h2><div class="selector"><button>Al unir los registros</button><button>Una vez por pedido</button></div></div>
@@ -257,14 +261,17 @@ function detalleProyecto(p){
   const siguiente=proyectos[(proyectos.indexOf(p)+1)%proyectos.length];
   const [principal,...resto]=p.enlaces||[];
   const casos=p.id==="inference-lab"?resto.slice(0,-1):[];
-  const externas=principal?accion(principal)+(casos.length?accion(resto.at(-1)):""):"";
-  return `<div class="linea">${volver()} ${volver("proyectos","Todos los proyectos")}</div>
+  const externas=principal?accion(casos.length?resto.at(-1):principal):"";
+  return `<div class="linea">${vueltaFicha()}</div>
     <div class="cabecera">
       <p class="kicker">${p.categoria}</p>
       <h1>${p.titulo}</h1>
       <h2>${p.funcion}</h2>
       <p class="bajada">${p.descripcion||""}</p>
     </div>
+    ${casos.length?`<div class="botones entrar-lab">${accion(principal)}
+      <a href="lab/index.html?desde=ficha#menu">Explorar casos →</a>
+      <a href="lab/comparar.html?desde=ficha#nuevo">Mi estudio →</a></div>`:""}
     ${ejemplo?`<div id="demo">${ejemplo.plantilla()}</div>`:""}
     ${externas?`<div class="botones">${externas}</div>`:""}
     ${casos.length?`<details class="metodo"><summary>Otros casos</summary><div class="botones">${casos.map(accion).join("")}</div></details>`:""}
@@ -291,7 +298,7 @@ function iniciarDemo(demo){
 }
 
 function leerOpcionDemo(clave){
-  return new URLSearchParams(location.search).get(clave)==="1";
+  return recorrido.opcion(clave);
 }
 
 function navegar(){
@@ -304,6 +311,7 @@ function navegar(){
     location.replace("#proyectos");
     return;
   }
+  recorrido.preparar(ruta,vistaAnterior);
   if(vistaAnterior==="proyectos")posicion=scrollY;
   const inicio=ruta==="inicio";
   const interior=$("interior");
@@ -330,10 +338,7 @@ function navegar(){
   }
   actualizarEscena();
   window.scrollTo(0,ruta==="proyectos"&&vistaAnterior.startsWith("proyecto/")?posicion:0);
-  if($("af-mapa")&&(vistaAnterior.startsWith("proyecto/alfred/aviso/")||vistaAnterior.startsWith("proyecto/alfred/presupuestos"))&&!inicio){
-    $("af-mapa").scrollIntoView({block:"start"});
-    interior.querySelector("[data-pieza][aria-pressed=true]").focus({preventScroll:true});
-  }
+  recorrido.mostrar(ruta);
   vistaAnterior=ruta;
 }
 dibujarFirma();

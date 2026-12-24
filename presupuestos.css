@@ -7,7 +7,7 @@
 #af-ofertas:before{box-shadow:0 0 9px 2px var(--menta),0 0 29px 6px #46bba9}
 .pf{--estado:var(--violeta);margin-top:14px}
 .pf .af-secuencia{justify-content:flex-start;gap:clamp(25px,5vw,74px);padding-bottom:0}
-.pf .af-secuencia a{padding:0 2px 12px;font-size:16px}
+.pf .af-secuencia span{padding:0 2px 12px;font-size:16px}
 .pf .af-secuencia small{color:inherit}
 .pf h1{font-size:clamp(46px,4.7vw,78px);line-height:1.04;letter-spacing:-.063em;text-wrap:balance;margin:11px 0 18px}
 .pf h3{font-size:22px;letter-spacing:-.035em;margin:0 0 10px}
@@ -59,20 +59,23 @@
 .pf-visor .af-recibo h2{margin:8px 0 12px}
 .pf-visor .af-recibo{--estado:var(--menta)}
 .pf-visor .pf-pie{margin-top:14px}
-#pf-imagen{display:block;position:relative;overflow:hidden;border-radius:13px;aspect-ratio:5.1}
+#pf-imagen{display:block}
+.pf-captura{display:block;position:relative;overflow:hidden;border-radius:13px;aspect-ratio:5.1}
 #pf-imagen img{width:100%;height:auto;position:absolute;top:50%;left:0;transform:translateY(-52%)}
 /* Encuadre del último tramo en la captura original de 2300 × 1040. */
-#pf-imagen.pf-cerca{aspect-ratio:590/390}
+#pf-imagen.pf-cerca .pf-captura{aspect-ratio:590/390}
 #pf-imagen.pf-cerca img{width:389.83%;max-width:none;left:auto;right:-16.95%}
 .pf-visor.pf-completo{grid-template-columns:100%;gap:16px}
 .pf-completo>div{display:flex;align-items:center;gap:5%}
 .pf-completo .pf-pie{flex:none;display:grid;gap:0}
 .pf-tabla{list-style:none;padding:0;margin:18px 0 0}
-.pf-tabla li{display:grid;grid-template-columns:2em 1.05fr 1fr 1.5fr auto;align-items:center;column-gap:18px;padding:9px 0;border-top:1px solid var(--linea);font-size:15px}
+.pf-tabla li{display:grid;grid-template-columns:2em 1.05fr 1fr 1.5fr;align-items:center;column-gap:18px;padding:9px 0;border-top:1px solid var(--linea);font-size:15px}
 .pf-tabla li span:first-child{color:var(--violeta);font:14px Consolas,monospace}
 .pf-tabla span{color:var(--tenue)}
 .pf-tabla strong{font-weight:550}
 .pf-seccion>.pf-pie{margin:16px 0 26px}
+#pf-todos{display:none}
+.pf-saltar summary{cursor:pointer;width:fit-content}
 .pf-elegir{display:flex;gap:9px;flex-wrap:wrap}
 .pf-elegir :is(button,select){border-radius:24px;border:1px solid #ffffff44;min-height:44px;font:500 15px/1.25 "Segoe UI",Arial,sans-serif;padding:9px 15px;max-width:100%;color:#e2e4f1;background:#0c0c18;cursor:pointer}
 .pf-elegir select{padding-right:7px}
@@ -102,7 +105,7 @@
 }
 @media(max-width:760px){
   .pf .af-secuencia{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .pf .af-secuencia a{justify-content:center;text-align:center;font-size:14px;line-height:1.25;height:100%;padding-bottom:9px}
+  .pf .af-secuencia span{justify-content:center;text-align:center;font-size:14px;line-height:1.25;height:100%;padding-bottom:9px}
   .pf .af-secuencia small{display:none}
   .pf{margin-top:8px}
   .pf-intro,.pf-documentos,.pf-visor,#pf-respuesta{grid-template-columns:100%;gap:20px}
@@ -120,13 +123,15 @@
   .pf-visor{margin-top:18px;gap:10px}
   .pf-visor .pf-pie{margin:6px 0;display:flex;gap:4px 22px}
   .pf-completo>div{display:block}
-  #pf-imagen.pf-cerca{aspect-ratio:420/390;max-width:440px;width:100%;margin:auto}
+  #pf-imagen.pf-cerca .pf-captura{aspect-ratio:420/390;max-width:440px;width:100%;margin:auto}
   #pf-imagen.pf-cerca img{width:547.62%;right:-23.81%}
   .pf-tabla li{grid-template-columns:2em 1fr;gap:2px 6px;padding:14px 0 4px}
   .pf-tabla li>:nth-child(n+3){grid-column:2}
   .pf-documentos{gap:8px}
   .pf-seccion{margin-top:24px}
-  .pf-elegir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .pf-elegir{display:block}
+  .pf-elegir button,#pf-mas{display:none}
+  #pf-todos{display:block;width:100%}
   .pf-elegir :is(button,select){font-size:14px;padding:8px 10px}
   .pf-elegir select{padding-inline:6px}
   #pf-respuesta{margin-top:22px}
@@ -135,7 +140,7 @@
   .af-pruebas{gap:14px}
 }
 @media(max-width:380px){
-  .pf .af-secuencia a,.pf-controles button,.pf-elegir :is(button,select){font-size:13px}
+  .pf .af-secuencia span,.pf-controles button,.pf-elegir :is(button,select){font-size:13px}
   .pf .af-secuencia{gap:5px}
   .pf-escala span{width:auto}
   .pf-barra .linea{font-size:13px;column-gap:5px}

@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<script defer src="panel/idioma.js?v=lang-pair-1"></script>
-<script defer src="panel/idioma-estudio.js"></script>
+<script defer src="panel/idioma.js?v=nav-2412-1"></script>
+<script defer src="panel/idioma-estudio.js?v=nav-2412-1"></script>
 <script defer src="panel/idioma-avanzado.js"></script>
 <title>Nueva comparación · Inference Lab</title>
 <link rel="stylesheet" href="panel/estilos.css">
@@ -14,17 +14,17 @@
 <script defer src="panel/tareas.js"></script>
 <link rel="stylesheet" href="panel/filamentos.css">
 <script defer src="panel/filamentos.js"></script>
-<link rel="stylesheet" href="panel/comparar.css">
+<link rel="stylesheet" href="panel/comparar.css?v=nav-2412-1">
 <script defer src="panel/menu.js?v=bi1"></script>
 <script defer src="panel/piloto.js"></script>
 <script defer src="panel/pedidos-estudio.js"></script>
 <script defer src="panel/cobertura.js"></script>
 <script defer src="panel/sql-estudio.js"></script>
-<script defer src="panel/resumen.js?v=bi1"></script>
+<script defer src="panel/resumen.js?v=nav-2412-1"></script>
 <link rel="stylesheet" href="panel/avanzado.css">
 <script defer src="panel/archivo-avanzado.js"></script>
-<script defer src="panel/avanzado.js"></script>
-<script defer src="panel/comparar.js?v=bi1"></script>
+<script defer src="panel/avanzado.js?v=nav-2412-1"></script>
+<script defer src="panel/comparar.js?v=nav-2412-1"></script>
 <link rel="stylesheet" href="panel/menu.css">
 <link rel="stylesheet" href="../cabecera.css?v=lang-pair-1">
 <link rel="stylesheet" href="panel/idioma.css?v=lang-pair-1">
@@ -78,26 +78,27 @@
   </div>
  </section>
  <section id="brief" class="notebook" data-vista="resumen" hidden>
-  <div class="menuRow"><a class="menuLink" href="#inicio">← Mi estudio</a><a href="#historial">Historial</a></div>
+  <div class="menuRow"><a class="menuLink" href="#nuevo">Editar selección</a><a href="#historial">Historial</a></div>
   <div class="kicker">Lectura de resultados</div>
   <h1>Resumen del estudio</h1>
   <p id="takeaway" class="leadNote"></p>
   <div class="briefActions">
    <label id="againstLabel">Comparar con<select id="against"></select></label>
-   <a href="#historial">Añadir estudios ↗</a>
+
    <button id="saveBrief" type="button">Descargar estudio actual ↓</button>
   </div>
-  <p class="fineNote">El estudio temporal dura hasta recargar o cerrar la pestaña.</p><p class="fineNote">El archivo incluye la prueba general y los datos de pedidos y SQL que formen parte de este estudio. Los ejemplos avanzados del 22 de diciembre se consultan aparte en la web.</p>
   <div id="briefData" aria-live="polite"></div>
+  <p class="fineNote">El estudio temporal dura hasta recargar o cerrar la pestaña.</p><p class="fineNote">El archivo incluye la prueba general y los datos de pedidos y SQL que formen parte de este estudio. Los ejemplos avanzados del 22 de diciembre se consultan aparte en la web.</p>
   <p class="fineNote">El tiempo y el consumo corresponden a cada prueba. Los tokens son las unidades de texto que comunica cada proveedor. Una raya indica que falta la medición. Los tiempos de simulación son ficticios.</p>
  </section>
  <section id="library" class="notebook" data-vista="historial" hidden>
-  <div class="menuRow"><a class="menuLink" id="returnLog" href="index.html">← Inicio de Inference Lab</a><a id="openBrief" href="#resumen">Ver resumen →</a></div>
+  <div class="menuRow"><a class="menuLink" id="returnLog" href="index.html">← Inicio de Inference Lab</a></div>
   <div class="kicker">Estudios en este equipo</div>
   <h1>Historial</h1>
-  <p class="leadNote">Abre una prueba anterior o compárala con la actual. Puedes elegir varios archivos a la vez. No se envían preguntas.</p>
+  <p class="leadNote">Añade uno o varios archivos JSON sin cambiar el estudio activo. Para activar uno, elige «Abrir como estudio».</p>
   <div class="briefActions">
-   <button type="button" id="importLog">Abrir archivos de estudio (JSON) ↑</button>
+   <button type="button" id="activarArchivo">Abrir como estudio ↑</button>
+   <button type="button" id="importLog">Añadir al historial para comparar ↑</button>
    <input type="file" id="logFiles" accept=".json,application/json" multiple hidden>
   </div>
   <p id="storageHint" class="fineNote"></p>
@@ -107,14 +108,14 @@
  <section data-vista="nuevo" id="builder">
   <div class="topline">
    <a class="menuLink" id="volverComparador" href="index.html">← Inicio de Inference Lab</a>
-   <div class="accessLog"><a href="#historial">Historial</a><button type="button" id="load">Abrir estudio guardado ↑</button></div>
+   <div class="accessLog"><a href="#historial">Historial</a></div>
    <input id="studyFile" type="file" accept=".json,application/json" hidden>
   </div>
   <div class="intro">
    <svg id="threads" viewBox="0 0 600 220" aria-hidden="true"></svg>
    <div class="kicker">Comparador &nbsp; / &nbsp; 24 preguntas</div>
    <h1 id="builderTitle">Inference Lab · Crear una comparación</h1>
-   <p>Compara dos modelos o dos ajustes del mismo modelo sobre 24 preguntas y descubre dónde falla cada uno. Empieza con respuestas guardadas de Sol y genera un informe. El navegador las corrige con soluciones verificadas.</p>
+   <p id="introEjemplo">Compara dos modelos o dos ajustes del mismo modelo sobre 24 preguntas y descubre dónde falla cada uno. Empieza con respuestas guardadas de Sol y genera un informe. El navegador las corrige con soluciones verificadas.</p>
    <p id="recalcularEstudio" hidden>Editar la selección y generar de nuevo recalcula la comparación general. Se conservan las pruebas de pedidos y SQL del estudio.</p>
   </div>
   <div id="estudioRequerido" class="method13" hidden>
@@ -125,19 +126,18 @@
     <button type="button" class="link13" id="ejemploDesdeAviso">Probar un ejemplo</button>
    </div>
   </div>
-  <div id="serviceBox" data-piloto hidden></div>
   <div class="studyLabel"><h2 id="optionsTitle">Respuestas guardadas</h2><span id="modeHint">Informe instantáneo · Sin envíos</span></div>
-  <details id="preview">
-   <summary>Ver las 12 tareas y por qué cada una tiene dos versiones</summary>
-   <p>Preparamos <strong>12 tareas</strong> y cambiamos los datos de cada una. Así podemos comprobar si la IA vuelve a resolver el problema cuando cambian las cifras o las reglas.</p>
-   <label>Explora una tarea<select id="taskPreview"></select></label>
-   <p id="taskSummary" aria-live="polite"></p>
-   <p id="invoiceExample">En la primera versión, uno de los pagos es de 337. En la segunda, de 355. Las facturas son las mismas, pero ahora hay que buscar otra combinación.</p>
-   <div class="samples"><details><summary>Ver la pregunta en la versión X</summary><pre id="sampleX"></pre></details>
-    <details><summary>Ver la pregunta en la versión Y</summary><pre id="sampleY"></pre></details></div>
-   <p>Enviamos las 12 preguntas X en una conversación y las 12 Y en otra nueva. Así la segunda parte empieza sin ver la primera respuesta. Cada acierto exacto suma un punto.</p>
-  </details>
-  <p>Un modelo es la IA elegida. El esfuerzo indica cuánto razonamiento le pides. Una comparación preparada selecciona por ti dos conjuntos de respuestas guardadas. También puedes traer tus respuestas o abrir un archivo del estudio.</p>
+  <div class="actions13 readyStudy">
+   <button class="primary13" id="quickGenerate" type="submit" form="study">Generar informe <span>→</span></button>
+   <button type="button" id="load">Abrir como estudio ↑</button>
+  </div>
+   <details id="protocol">
+    <summary>Usar mis respuestas</summary>
+  <div id="serviceBox" data-piloto hidden></div>
+    <p>Elige tu chat. Te daremos dos mensajes para copiar y te indicaremos dónde pegar lo que responda. Puedes comparar el resultado con los modelos de la selección o quitar alguno con ×.</p>
+    <div class="actions13"><button id="addGPT">ChatGPT</button><button id="addGemini">Gemini</button><button id="addClaude">Claude</button><button id="addOther">Otro chat</button></div>
+   <p>Necesitarás dos conversaciones independientes por intento. Copia X en la primera e Y en la segunda, con el mismo modelo y ajuste. Los datos son distintos. Añade otro intento para repetir X e Y con ese mismo ajuste, o añade otro modelo o ajuste para compararlos.</p>
+   </details>
   <form id="study" novalidate>
    <small class="localNote">Elige un ejemplo o ajusta los modelos a tu gusto.</small>
    <div class="ejemplos" id="ejemplos" role="group" aria-label="Comparaciones preparadas">
@@ -146,7 +146,6 @@
     <button type="button">Dos modelos con cobertura parcial · Luna y Sol<span>Solo siete respuestas en común en la prueba general</span></button>
    </div>
    <p role="status" id="avisoEjemplo"></p>
-   <p>Necesitarás dos conversaciones independientes por intento. Copia X en la primera e Y en la segunda, con el mismo modelo y ajuste. Los datos son distintos. Añade otro intento para repetir X e Y con ese mismo ajuste, o añade otro modelo o ajuste para compararlos.</p>
    <div id="entries"></div>
    <p id="effortHelp">Al subir el <strong>esfuerzo</strong>, pedimos a la IA que dedique más razonamiento a las preguntas. ¿Mejora su nota?</p>
    <div class="actions13 finish">
@@ -158,11 +157,18 @@
   </form>
   <div class="more13">
    <h2>Más opciones</h2>
-   <details id="protocol">
-    <summary>Traer respuestas de ChatGPT, Gemini, Claude u otro chat</summary>
-    <p>Elige tu chat. Te daremos dos mensajes para copiar y te indicaremos dónde pegar lo que responda. Puedes comparar el resultado con los modelos de arriba o quitar alguno con ×.</p>
-    <div class="actions13"><button id="addGPT">ChatGPT</button><button id="addGemini">Gemini</button><button id="addClaude">Claude</button><button id="addOther">Otro chat</button></div>
-   </details>
+  <details id="preview">
+   <summary>Ver las 12 tareas y por qué cada una tiene dos versiones</summary>
+   <p>Preparamos <strong>12 tareas</strong> y cambiamos los datos de cada una. Así podemos comprobar si la IA vuelve a resolver el problema cuando cambian las cifras o las reglas.</p>
+   <label>Explora una tarea<select id="taskPreview"></select></label>
+   <p id="taskSummary" aria-live="polite"></p>
+   <p id="invoiceExample">En la primera versión, uno de los pagos es de 337. En la segunda, de 355. Las facturas son las mismas, pero ahora hay que buscar otra combinación.</p>
+   <div class="samples"><details><summary>Ver la pregunta en la versión X</summary><pre id="sampleX"></pre></details>
+    <details><summary>Ver la pregunta en la versión Y</summary><pre id="sampleY"></pre></details></div>
+   <p>Enviamos las 12 preguntas X en una conversación y las 12 Y en otra nueva. Así la segunda parte empieza sin ver la primera respuesta. Cada acierto exacto suma un punto.</p>
+  </details>
+  <p>Un modelo es la IA elegida. El esfuerzo indica cuánto razonamiento le pides. Una comparación preparada selecciona por ti dos conjuntos de respuestas guardadas. También puedes traer tus respuestas o abrir un archivo del estudio.</p>
+
    <details id="retry">
     <summary>Repetir una prueba con los mismos ajustes</summary>
     <p>Elige una de las opciones de arriba. Añadiremos un espacio para pegar respuestas nuevas. Comparar dos intentos permite ver si la IA cambia de respuesta ante la misma pregunta.</p>
@@ -170,7 +176,7 @@
    </details>
    <details>
     <summary>Probar cómo se abre un estudio guardado</summary>
-    <p>Descarga el ejemplo y pulsa «Abrir estudio guardado» para elegir el archivo. El navegador recalculará los resultados con las respuestas incluidas.</p>
+    <p>Descarga el ejemplo y pulsa «Abrir como estudio» para elegir el archivo. El navegador recalculará los resultados con las respuestas incluidas.</p>
     <div class="actions13"><a href="ejemplo-estudio.json" download>Descargar estudio de ejemplo (JSON) ↓</a></div>
     <p>En esta web puedes usar respuestas guardadas o pegarlas desde tu chat. Esta demo calcula los resultados en el navegador y no se conecta a tus cuentas.</p>
    </details>
@@ -234,10 +240,31 @@
    </div>
   </template>
  </section>
- <section data-vista="metodo" hidden>
-  <div class="menuRow"><a class="menuLink" href="#inicio">← Mi estudio</a><a class="menuLink" href="#resultados">← Resultados</a></div>
+ <section id="review" data-vista="resultados" hidden>
+  <div class="kicker">Tu comparación</div>
+  <h2 id="pageTitle" tabindex="-1"></h2>
+  <div class="actions13 filtersStudy" role="group" aria-label="Filtrar preguntas">
+   <button data-filter="resultados">Todas</button>
+   <button data-filter="diferencias">Diferencias</button>
+   <button data-filter="omisiones" id="verOmisiones"><span>En blanco</span> · <span id="blankCount"></span></button>
+   <label>Área <select id="skill"></select></label>
+  </div>
+  <p id="cambioPregunta" role="status"></p>
+  <p id="scope"></p>
+  <p id="reglaOmisiones" hidden>En blanco: pregunta evaluada sin contenido. Error: respuesta evaluada e incorrecta. Sin evaluar: parte que no se pudo corregir según el protocolo. Cada blanco suma cero.</p>
+  <p id="protocolNotice" hidden></p>
+  <div id="compararPar" hidden>
+   <div class="pairFields">
+    <label>Opción A<select id="opcionA"></select></label>
+    <label>Opción B<select id="opcionB"></select></label>
+   </div>
+   <p id="balancePar" aria-live="polite"></p>
+   <div id="gruposPar" role="group" aria-label="Filtrar preguntas por acierto"></div>
+  </div>
+  <details id="metodoEstudio">
+   <summary>Método y procedencia</summary>
   <div class="kicker">Cómo leer el informe</div>
-  <h1>¿Qué significa un acierto?</h1>
+  <h2>¿Qué significa un acierto?</h2>
   <div class="reading">
    <p>Pedimos a cada IA que resolviera 12 tareas dos veces, con datos distintos. Una respuesta completamente correcta vale un punto. El máximo es 24.</p>
    <h2>Un ejemplo con facturas</h2>
@@ -263,26 +290,7 @@
     <p id="version"></p>
    </details>
   </div>
- </section>
- <section id="review" data-vista="resultados" hidden>
-  <div class="menuRow"><a class="menuLink" href="#inicio">← Mi estudio</a><a class="menuLink" id="volverResultados" href="#resultados" hidden>← Resultados</a></div>
-  <div class="kicker">Tu comparación</div>
-  <h1 id="pageTitle"></h1>
-  <p id="scope"></p>
-  <p id="reglaOmisiones" hidden>En blanco: pregunta evaluada sin contenido. Error: respuesta evaluada e incorrecta. Sin evaluar: parte que no se pudo corregir según el protocolo. Cada blanco suma cero.</p>
-  <p id="protocolNotice" hidden></p>
-  <div id="compararPar" hidden>
-   <div class="pairFields">
-    <label>Opción A<select id="opcionA"></select></label>
-    <label>Opción B<select id="opcionB"></select></label>
-   </div>
-   <p id="balancePar" aria-live="polite"></p>
-   <div id="gruposPar" role="group" aria-label="Filtrar preguntas por acierto"></div>
-  </div>
-  <div class="actions13 reviewTools">
-   <label>Área <select id="skill"></select></label><a href="#metodo">Método y procedencia ↗</a>
-   <a id="verOmisiones" href="#omisiones">Preguntas en blanco ↗</a>
-  </div>
+  </details>
   <div id="rounds" hidden></div>
   <div id="results"></div>
   <div class="inspection">
@@ -300,7 +308,12 @@
    <button id="guardarPedidos" type="button" class="orderButton" hidden>Descargar estudio ↓</button>
   </div>
   <h1 id="tituloPedidosAvanzado">Decidir si tramitar 18 mensajes</h1>
-  <div class="avanzado" id="avanzadoPedidos" hidden></div>
+  <div class="actions13 appliedStudy">
+   <button id="ejemploPedidos">Ver ejemplo</button>
+   <button id="evaluarPedidos">Evaluar mis respuestas</button>
+   <button id="referenciaPedidos" hidden>Referencia avanzada</button>
+  </div>
+  <p class="fineNote" id="avisoPedidos" hidden>El ejemplo se abre en otra pestaña. Vuelve aquí para evaluar tus respuestas en este estudio.</p>
   <details class="anterior" id="anteriorPedidos" open>
    <summary>Decidir si tramitar 18 mensajes</summary>
   <p>Una regla de Python sirve de referencia de comparación. Explora sus decisiones sobre 18 mensajes ficticios o abre el formulario para pegar respuestas de un chat.</p>
@@ -355,6 +368,7 @@
   </details>
   <p><a href="parse-or-pause.html" target="_blank" rel="noopener" data-piloto>Abrir el ejemplo de la reserva de stock ↗</a></p>
   </details>
+  <div class="avanzado" id="avanzadoPedidos" hidden></div>
  </section>
  <section id="sqlEstudio" data-vista="sql" hidden>
   <div class="menuRow">
@@ -363,7 +377,12 @@
   </div>
   <div class="kicker">Laboratorio SQL</div>
   <h1 id="tituloSQLAvanzado">Probar facturas de agua y pagos pendientes</h1>
-  <div class="avanzado" id="avanzadoSQL" hidden></div>
+  <div class="actions13 appliedStudy">
+   <button id="ejemploSQL">Ver ejemplo</button>
+   <button id="evaluarSQL">Evaluar mis respuestas</button>
+   <button id="referenciaSQL" hidden>Referencia avanzada</button>
+  </div>
+  <p class="fineNote" id="avisoSQL" hidden>El ejemplo se abre en otra pestaña. Vuelve aquí para evaluar tus respuestas en este estudio.</p>
   <details class="anterior" id="anteriorSQL" open>
    <summary>Probar facturas de agua y pagos pendientes</summary>
   <p>El cuestionario contiene dos ejercicios, con seis fallos por consulta. Puedes inspeccionar las respuestas guardadas disponibles o abrir el formulario para probar otro modelo.</p>
@@ -409,6 +428,7 @@
   </details>
   <p data-piloto><a href="explorar.html#laboratorio" target="_blank" rel="noopener">Explorar el ejemplo interactivo de la factura de 5 € ↗</a></p>
   </details>
+  <div class="avanzado" id="avanzadoSQL" hidden></div>
  </section>
 </main>
 </body>

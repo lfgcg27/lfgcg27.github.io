@@ -127,18 +127,12 @@ section.walk h1{font-size:clamp(38px,4.1vw,65px);margin:18px 0 26px;line-height:
  .walkFoot{padding-top:14px}
 }
 
-#home #optionsLink::after{content:" →"}
-/* Dejar espacio entre las áreas pulsables de los casos y los cuatro enlaces. */
-@media(min-width:901px){
- #home #tie{--y:min(70%, calc(100% - 274px))}
-}
-@media(max-width:720px){
- #home #cue{display:grid;grid-template-columns:max-content max-content;gap:0 clamp(12px,4vw,24px);right:calc(5% + 50px);font-size:13px}
- #home #cue a{padding:7px 0}
-}
-@media(max-width:560px){
- #home #sql{--y:76.5%}
-}
-@media(max-width:360px){
- #home #cue{font-size:12px;column-gap:10px}
-}
+#resultados{padding:1.75rem 6.5% 2.5rem;border-top:1px solid var(--line);text-align:center}
+#resultados h2{font-size:clamp(20px,2vw,28px);margin:0 0 .75rem}
+#home #cue{font-size:clamp(15px,1.3vw,20px);right:calc(6% + 50px)}
+#home #cue a{color:var(--accent);white-space:normal;line-height:1.4}
+@media(min-width:901px){#home #tie{--y:min(70%, calc(100% - 274px))}}
+@media(max-width:560px){#home #sql{--y:76.5%}}
+
+.informes>summary{cursor:pointer;color:#afc5dd;font-size:15px;width:fit-content;margin:6px auto 0;padding:10px 12px}
+.informes>summary:hover{color:white;text-decoration:underline}

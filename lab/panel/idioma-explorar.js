@@ -2,6 +2,16 @@
 
 (() => {
   const textos = {
+    "Resultados publicados · 24 preguntas · Codex":"Published results · 24 questions · Codex",
+    "Una respuesta exacta vale un punto. Un error o una omisión valen cero.":"An exact answer earns one point. Wrong or missing answers earn zero.",
+    "← Volver a Casos":"← Back to cases",
+    "← Volver a los resultados publicados":"← Back to published results",
+    "← Volver a la tabla":"← Back to the table",
+    "← Volver a la comparación":"← Back to the comparison",
+    "← Volver al laboratorio SQL":"← Back to the SQL lab",
+    "← Continuar el paso 1":"← Continue step 1",
+    "← Continuar el paso 3":"← Continue step 3",
+    "Ver la demo →":"See the demo →",
     "Ronda amplia · Comparar los nueve modelos": "Broad round · Compare all nine models",
     "Regresión · Comprobar conjuntos alternativos de pruebas": "Regression · Check alternative test sets",
     "Auditoría técnica · Verificar que se reproducen las notas": "Technical audit · Verify that scores can be reproduced",

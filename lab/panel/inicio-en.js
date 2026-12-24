@@ -4,10 +4,10 @@ const opciones=[...document.querySelectorAll("[data-app]")];
 function marcar(lista){
   for(const b of opciones)b.setAttribute("aria-pressed",lista.includes(b.dataset.app));
   const titulos=lista.map(k=>menuLab.nombres[k]).join(", ");
-  porId("enter").href=menuLab.destino("comparar.html",lista);
-  porId("enter").textContent=lista.length?"Continue to study builder →":"Open study builder →";
+  porId("enter").href=menuLab.destino("comparar.html#servicios",lista);
+  porId("enter").textContent=lista.length?"Import answers →":"Continue without choosing services →";
   porId("skipServices").hidden=!lista.length;
-  porId("skipServices").href=menuLab.destino("comparar.html",[]);
+  porId("skipServices").href=menuLab.destino("comparar.html#servicios",[]);
   porId("selectionStatus").textContent=titulos||"No services selected";
 }
 for(const boton of opciones)boton.onclick=()=>{
@@ -19,18 +19,19 @@ for(const boton of opciones)boton.onclick=()=>{
 function abrir(){
   const hash=location.hash;
   if(["#empate","#modelos","#laboratorio","#metodo"].includes(hash)){
-    location.replace(menuLab.destino("explorar.html"+hash));return;
+    location.replace(menuLab.destino("explorar.html"+location.search+hash));return;
   }
   const ruta=hash.slice(1);
   const id=["servicios","ejemplo","reserva","factura"].includes(ruta)?ruta:
-    ruta==="menu"||ruta==="inicio"?"home":"portico";
+    ["menu","inicio","resultados"].includes(ruta)?"home":"portico";
   for(const sec of document.querySelectorAll("main section"))sec.hidden=sec.id!==id;
   const lista=menuLab.leer();
   marcar(lista);
-  porId("optionsLink").textContent=lista.length?"My services ("+lista.length+")":"Choose services";
-  porId("how").querySelector(".explain").textContent=lista.length>1?
-    "Compare answers from "+lista.length+" services.":lista.length?
-    "Use archived answers or try "+menuLab.nombres[lista[0]]+".":"Compare two models or two settings for one model.";
+  if(ruta==="resultados"){
+    porId("resultados").focus();
+    porId("resultados").scrollIntoView();
+    return;
+  }
   window.scrollTo(0,0);
   porId("main").focus({preventScroll:true});
 }
@@ -83,7 +84,6 @@ function mostrarVuelta(segunda){
   porId("roundStory").textContent=segunda?
     "On the same questions, high effort got four more answers right than medium. Two runs are too few to recommend a setting.":
     "Both settings answered 22 questions correctly. Each missed two that the other got right.";
-  porId("roundDetails").href=menuLab.destino(segunda?"explorar.html?vuelta=2#empate":"explorar.html#empate");
   porId("roundToggle").textContent=segunda?"Back to the first run":"See the repeat run";
   porId("roundToggle").onclick=()=>mostrarVuelta(!segunda);
 }

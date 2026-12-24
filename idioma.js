@@ -6,6 +6,8 @@ if (destinoIdioma.protocol === "file:") destinoIdioma.pathname += "index.html";
 
 function actualizarIdioma() {
   destinoIdioma.hash=location.hash;
+  destinoIdioma.searchParams.delete("desde");
+  if(location.hash.startsWith("#proyecto/"))destinoIdioma.searchParams.set("desde",recorrido.padre);
   for(const clave of ["ronda","ventas","lote","reintento"])destinoIdioma.searchParams.delete(clave);
   const opcion=document.getElementById("demo")?.dataset.opcion;
   if(location.hash==="#proyecto/inference-lab" && opcion==="1"){

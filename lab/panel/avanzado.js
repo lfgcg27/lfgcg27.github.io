@@ -64,6 +64,7 @@ const avanzada=(()=>{
       return;
     }
     $("avisoEjemplo").textContent="";
+    $("study").append($("error13"));
     $("entries").replaceChildren();
     for(const archivo of ejemplos[i])agregar({archivo});
     numerar();
@@ -92,7 +93,8 @@ const avanzada=(()=>{
         (p.sql.principal_completo?q.diagnosticos.length+"/4 diagnósticos":"SQL parcial, sin diagnósticos")+
         (q.prueba?" · "+q.prueba.pares_separados+"/231 pares diferenciados":" · Sin selección de pruebas")));
     }
-    div.append(enlace("Ver pedidos →","pedidos"),enlace("Ver SQL →","sql"));
+    if(!documento.pedidos)div.append(enlace("Ver pedidos →","pedidos"));
+    if(!documento.sql)div.append(enlace("Ver SQL →","sql"));
     caja.append(div);
   }
   function originales(n){
@@ -180,15 +182,34 @@ const avanzada=(()=>{
     const opciones=lista(), con=opciones.filter(o=>o.perfil), sin=opciones.filter(o=>!o.perfil);
     const guardadas=documento?.[k]?.series||[];
     caja.replaceChildren();
-    caja.hidden=!opciones.length;
-    $("titulo"+sufijo+"Avanzado").textContent=con.length?
-      (pedidos?"Calcular y revisar 14 pedidos de una distribuidora":"Revisar la deuda de clientes y localizar errores de cálculo"):
-      (pedidos?"Decidir si tramitar 18 mensajes":"Probar facturas de agua y pagos pendientes");
-    anterior.open=anterior.dataset.solicitado==="si" || !con.length || guardadas.some(s=>!s.archivo) ||
-      [...$("form"+sufijo).querySelectorAll("textarea")].some(t=>t.value.trim());
+    caja.hidden=!con.length;
+    anterior.open=true;
+    const ejemplo=anterior.querySelector("a[target]");
+    if(ejemplo){
+      ejemplo.parentElement.hidden=true;
+      const enlace=new URL(ejemplo.href);
+      enlace.searchParams.set("desde","estudio");
+      ejemplo.href=enlace.href;
+    }
+    $("ejemplo"+sufijo).hidden=!ejemplo;
+    $("ejemplo"+sufijo).onclick=()=>ejemplo.click();
+    $("aviso"+sufijo).hidden=!documento||!ejemplo;
+    $("evaluar"+sufijo).onclick=()=>{
+      anterior.open=true;
+      const formulario=$("nuevaPrueba"+sufijo);
+      formulario.open=true;
+      formulario.querySelector("summary").focus({preventScroll:true});
+      formulario.scrollIntoView({block:"start"});
+    };
+    $("referencia"+sufijo).hidden=!con.length;
+    $("referencia"+sufijo).onclick=()=>{
+      caja.tabIndex=-1;
+      caja.focus({preventScroll:true});
+      caja.scrollIntoView({block:"start"});
+    };
     anterior.querySelector("summary").textContent=(pedidos?"Decidir si tramitar 18 mensajes":"Probar facturas de agua y pagos pendientes")+
       (guardadas.length?" · "+guardadas.length+(guardadas.length===1?" respuesta guardada":" respuestas guardadas"):" · Añadir respuestas propias");
-    if(!opciones.length)return;
+    if(!con.length)return;
     caja.append(nodo("div","Archivo avanzado · Codex · 22 dic 2026","kicker"));
     if(sin.length){
       const aviso=nodo("div","","sinDatos");
@@ -201,7 +222,7 @@ const avanzada=(()=>{
       aviso.append(enlace("Elegir una pareja con datos →","nuevo"),enlace("Volver a la prueba general →","resultados"));
       caja.append(aviso);
     }
-    if(!con.length)return;
+    caja.append(nodo("h2",pedidos?"Calcular y revisar 14 pedidos de una distribuidora":"Revisar la deuda de clientes y localizar errores de cálculo"));
     caja.append(nodo("p",pedidos?
       "Los 14 pedidos ficticios incluyen cambios de cantidad, descuentos y portes. Un pedido exacto exige acertar cantidades e importe. La decisión de tramitar se evalúa aparte. Siete pedidos eran aptos y aprobar un pedido con un importe incorrecto es un error crítico.":
       "Un cierre es una foto de lo que deben los clientes en una fecha. La IA calcula el saldo, explica incidencias y propone qué cierres repetir para detectar fallos futuros."));

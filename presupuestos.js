@@ -6,21 +6,24 @@ function presupuestos(el, origen, nombre, [vista, prueba, variante, contexto], s
   const t = (es, ingles) => en ? ingles : es;
   const {pdf, registros, probar} = datosPresupuestos;
   const carpeta = (en ? "../" : "") + "recursos/presupuestos/";
-  const mapa = "proyecto/alfred/" + origen;
+
   const ruta = "#proyecto/alfred/presupuestos/" + origen;
   const vistas = ["ofertas","n8n","casos"];
   const titulos = [t("Presupuestos","Quotes"),t("Flujo en n8n","n8n workflow"),t("Probar casos","Try scenarios")];
   const pagina = vistas.includes(vista) ? vista : vistas[0];
   let indice = Math.max(0,pdf.ensayos.slice(0,3).findIndex(e=>e.caso===prueba));
   let caso = Object.hasOwn(registros.porCaso,variante) ? variante : "base";
+  const perfil=contexto==="perfil";
   const general=contexto==="general"||sinOrigen;
-  const direccion = (v,seleccion=caso) => [ruta,v,pdf.ensayos[indice].caso,seleccion,general?"general":""].filter(Boolean).join("/");
+  const destino=perfil?"#perfil":general?"#proyecto/alfred":"#proyecto/alfred/"+origen;
+  const archivos=t("Archivos de la prueba","Test files");
+  const direccion = (v,seleccion=caso) => [ruta,v,pdf.ensayos[indice].caso,seleccion,perfil?"perfil":general?"general":""].filter(Boolean).join("/");
   const escapar = s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
   const num = n=>String(n).padStart(2,"0");
   const euros = c => c===null ? t("Por confirmar","Unknown") :
     (c/100).toLocaleString(en?"en-IE":"es-ES",{style:"currency",currency:"EUR",minimumFractionDigits:c%100?2:0});
   const archivo = (path,label,descarga=false)=>`<a class="af-link" href="${carpeta+path}" ${descarga?'download':'target="_blank" rel="noopener noreferrer"'}>${label} ${descarga?"↓":flecha}</a>`;
-  const anterior = general?t("Volver al mapa de Alfred","Back to the Alfred map"):t("Retomar en el mapa","Resume in the map")+" · "+nombre;
+  const anterior = perfil?t("Volver al perfil","Back to profile"):general?t("Volver a las pruebas de Alfred","Back to Alfred’s demos"):t("Volver al mapa","Back to the map")+" · "+nombre;
   function guardar(){
     history.replaceState(null,"",direccion(pagina));
     el.querySelectorAll("[data-vista]").forEach(a=>a.href=direccion(a.dataset.vista));
@@ -72,8 +75,7 @@ function presupuestos(el, origen, nombre, [vista, prueba, variante, contexto], s
       <h2>${t("Del correo al primer pago","From email to first payment")}</h2>
       <p>${t("La tienda, los proveedores y los correos son ficticios. En una prueba local, n8n abrió los dos mensajes, extrajo los importes de los PDF y sumó una cuota y el alta. No se envió ningún correo ni se contrató nada.","The shop, suppliers and emails are fictional. In a local test, n8n opened both messages, read the amounts from the PDFs and added the one-off setup fee to the first month. No emails were sent or purchases made. Original evidence is in Spanish.")}</p>
       <div class="pf-documentos">${pdf.proveedores.map(documento).join("")}</div>
-    </section>
-    <div class="pf-pie"><a class="af-link" href="${direccion("casos","desconocida")}">${t("¿Y si falta el precio del alta?","What if the setup fee is missing?")} →</a></div>`;
+    </section>`;
   }
   const capturas=[
     [t("Primer registro","First run"),t("Se guarda la propuesta de Brisa","Brisa is saved for review"),
@@ -87,8 +89,7 @@ function presupuestos(el, origen, nombre, [vista, prueba, variante, contexto], s
     const cambios=t(["Original","Reenvío idéntico","Alta de 45 €","Alta sin confirmar","Vuelve el original"],["Original","Exact duplicate","€45 setup fee","Unknown fee","Original again"]);
     const efectos=t(["Brisa queda pendiente de revisión","Se conserva la única fila","Se bloquea el cambio","Se pide aclarar el alta","Se reconoce la copia"],["Brisa awaits review","One row retained","Change blocked","Fee needs clarification","Duplicate identified"]);
     return pdf.ensayos.map((e,i)=>`<li><span>${num(pdf.historial[i].id)}</span><strong>${cambios[i]}</strong>
-        <span>Brisa · ${euros(e.totales[1])}</span><span>${efectos[i]}</span>
-        ${archivo("evidencia/pdf/"+e.caso+".json",t("Registro ","Run ")+num(i+1))}</li>`).join("");
+        <span>Brisa · ${euros(e.totales[1])}</span><span>${efectos[i]}</span></li>`).join("");
   }
   function flujo(){
     return `<div class="pf-titulo"><p class="kicker">Alfred · n8n ${pdf.version} · ${t("Prueba local con PDF","Local PDF test")}</p>
@@ -99,24 +100,25 @@ function presupuestos(el, origen, nombre, [vista, prueba, variante, contexto], s
     </div>
     <div class="pf-visor">
       <div><div class="af-recibo" aria-live="polite" aria-atomic="true" id="pf-resultado"></div>
-        <div class="pf-pie"><a id="pf-registro" class="af-link" target="_blank" rel="noopener">${t("Registro de esta captura","Run record for this screenshot")} ${flecha}</a><button id="pf-zoom" class="af-link" aria-controls="pf-imagen"></button>
-        <a id="pf-original" class="af-link" target="_blank" rel="noopener">${t("Captura completa","Full screenshot")} ${flecha}</a></div>
+        <div class="pf-pie"><a id="pf-registro" class="af-link" target="_blank" rel="noopener">${t("Registro de esta captura","Run record for this screenshot")} ${flecha}</a><button id="pf-zoom" class="af-link" aria-controls="pf-imagen"></button></div>
       </div>
-      <a id="pf-imagen" target="_blank" rel="noopener"><img width="2300" height="1040" alt=""></a>
+      <a id="pf-imagen" target="_blank" rel="noopener"><span class="pf-captura"><img width="2300" height="1040" alt=""></span><span class="af-link">${t("Captura completa","Full screenshot")} ${flecha}</span></a>
     </div>
     <p class="pf-nota">${t("Capturas originales del editor de n8n en español con mensajes ficticios. Al cambiar de caso consultas resultados guardados.","These are the original Spanish-language n8n screenshots with fictional emails. Switching cases displays saved results.")}</p>
     <section class="pf-seccion">
       <h2>${t("Cinco ejecuciones, un único registro","Five runs, one record")}</h2>
-      <p>${t("El mismo flujo de 12 pasos se ejecutó cinco veces seguidas. La tabla de n8n conservó intacta la propuesta inicial. Abre cada registro para comprobar qué ocurrió.","The same 12-node workflow ran five times in sequence. The n8n table kept the original proposal intact. Open each record to check the outcome.")}</p>
+      <p>${t("El mismo flujo de 12 pasos se ejecutó cinco veces seguidas. La tabla de n8n conservó intacta la propuesta inicial. Los registros están en los archivos de la prueba.","The same 12-node workflow ran five times in sequence. The n8n table kept the original proposal intact. See the test files for individual records.")}</p>
       <ol class="pf-tabla">${tabla()}</ol>
       <details class="metodo"><summary>${t("Qué se probó y qué queda fuera","What the test covered and its limits")}</summary>
         <p>${t("El mapa de Alfred ilustra cómo podría repartir la revisión. Para esta prueba en n8n bastaron reglas de cálculo y comprobación, sin modelos de IA ni subagentes.","Alfred’s map illustrates how it could split the review between agents. This n8n test used calculation and validation rules without AI models or subagents.")}</p>
         <p>${t("Se leyeron dos archivos de correo con PDF de texto. La tabla era real y temporal. No se probaron escaneos, llegadas simultáneas, reinicios ni recuperación tras una caída. El flujo quedó inactivo y el entorno se retiró. No se conectó un buzón real ni se envió o aprobó ninguna compra.","The workflow read two email files with text-based PDFs. The temporary table was real. Scans, concurrent arrivals, restarts and crash recovery were outside the test. The workflow stayed inactive and the environment was removed. No live inbox, messages, approvals or purchases were involved.")}</p>
       </details>
-      <div class="pf-pie">${archivo("documentos/exportado-pdf.n8n.json",t("Flujo con PDF","PDF workflow")+" · JSON")}
-        ${archivo("evidencia/pdf/resultados.json",t("Historial de las cinco pruebas","All five runs")+" · JSON")}</div>
+      <details class="metodo"><summary>${archivos}</summary>
+        <div class="pf-pie">${pdf.ensayos.map((e,i)=>archivo("evidencia/pdf/"+e.caso+".json",t("Registro ","Run ")+num(i+1))).join("")}</div>
+        <div class="pf-pie">${archivo("documentos/exportado-pdf.n8n.json",t("Flujo con PDF","PDF workflow")+" · JSON")}
+        ${archivo("evidencia/pdf/resultados.json",t("Historial de las cinco pruebas","All five runs")+" · JSON")}</div></details>
     </section>
-    <div class="pf-pie">${avanzar("casos",t("Probar otros 14 casos","Try 14 more scenarios"))}</div>`;
+    <div class="pf-pie">${avanzar("casos",t("Probar casos simulados","Try simulated scenarios"))}</div>`;
   }
   function iniciarFlujo(){
     const visor = $("pf-imagen");
@@ -133,7 +135,7 @@ function presupuestos(el, origen, nombre, [vista, prueba, variante, contexto], s
       const img = visor.querySelector("img");
       img.alt = "n8n · "+n+" · "+t("Último paso en verde","Last green step")+" · "+(en?(indice?"Stop and explain":"Save proposal"):e.ultimo);
       $("pf-registro").href=carpeta+"evidencia/pdf/"+e.caso+".json";
-      img.src = visor.href = $("pf-original").href = src;
+      img.src = visor.href = src;
       $("pf-resultado").innerHTML=`<span class="kicker">${t("Ejecución","Run")} ${num(pdf.historial[indice].id)} · ${en?(indice?"Stop and explain":"Save proposal"):e.ultimo}</span><h2>${h}</h2><p>${p}</p>`;
       el.querySelectorAll("[data-prueba]").forEach((b,i)=>b.setAttribute("aria-pressed",i===indice));
     }
@@ -183,11 +185,13 @@ function presupuestos(el, origen, nombre, [vista, prueba, variante, contexto], s
       ${claves.slice(0,5).map(k=>`<button data-caso="${k}">${textos[k][0]}</button>`).join("")}
       <select aria-label="${t("Otros casos","Other scenarios")}" id="pf-mas"><option value="">${t("Más casos…","More cases…")}</option>
         ${claves.slice(5).map(k=>`<option value="${k}">${textos[k][0]}</option>`).join("")}</select>
+      <select aria-label="${t("Caso simulado","Simulated scenario")}" id="pf-todos">
+        ${[claves.slice(0,5),claves.slice(5)].map((grupo,i)=>`<optgroup label="${i?t("Otros casos","Other scenarios"):t("Casos principales","Main scenarios")}">${grupo.map(k=>`<option value="${k}">${textos[k][0]}</option>`).join("")}</optgroup>`).join("")}
+      </select>
     </div>
     <div id="pf-respuesta" aria-live="polite" aria-atomic="true"></div>
     <div class="pf-documentos" id="pf-fichas"></div>
-    <section class="pf-seccion" id="pf-detalle"></section>
-    <div class="pf-pie">${avanzar("n8n",t("Ver las pruebas con PDF","See the PDF tests"))}</div>`;
+    <section class="pf-seccion" id="pf-detalle"></section>`;
   }
   function ficha(f,entrada){
     const estado = {apta:t("Cumple","Qualifies"),excluida:t("Excluida","Over budget"),pendiente:t("Por aclarar","Needs review")}[f.estado];
@@ -208,6 +212,7 @@ function presupuestos(el, origen, nombre, [vista, prueba, variante, contexto], s
     function mostrar(k){
       caso=k;
       el.querySelectorAll("[data-caso]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.caso===k));
+      $("pf-todos").value=k;
       mas.value=claves.indexOf(k)>=5?k:"";
       mas.classList.toggle("pf-activo",!!mas.value);
       const {entrada,salida}=probar(k);
@@ -215,8 +220,8 @@ function presupuestos(el, origen, nombre, [vista, prueba, variante, contexto], s
       const titulo={Proponer:t("Solo Brisa cumple","Only Brisa qualifies"),Comparar:t("Las dos ofertas cumplen","Both quotes qualify"),
         Ninguna:t("Ninguna oferta cumple","Neither quote qualifies"),Aclarar:t("Faltan datos fiables de Brisa","Brisa needs clarification")}[r.propuesta];
       const [etiqueta,razon,paso]=textos[k];
-      $("pf-respuesta").innerHTML=`<div><p class="kicker">${t("Cambio","Change")} · ${etiqueta}</p><p>${razon}</p><h2>${titulo}</h2></div>
-        <div class="af-recibo"><h3>${t("Revisión humana","Human review")}</h3><p>${paso}</p></div>`;
+      $("pf-respuesta").innerHTML=`<div><p class="kicker">${t("Simulación","Simulation")} · ${etiqueta}</p><p>${razon}</p><h2>${titulo}</h2></div>
+        <div class="af-recibo"><h3>${t("Revisión humana","Human review")}</h3><p>${paso}</p><p>${t("La tienda debe aprobar la compra antes de contratar. La simulación solo prepara una recomendación.","The shop must approve any purchase before signing up. The simulation only makes a recommendation.")}</p></div>`;
       $("pf-fichas").innerHTML=r.filas.map(f=>ficha(f,entrada)).join("");
       const calculos=r.filas.map(f=>f.nombre+" · "+(f.totalCent===null?t("total sin confirmar","total unconfirmed"):
         euros(f.cuotaCent)+" + "+euros(f.altaCent)+" = "+euros(f.totalCent))).join(" / ");
@@ -228,23 +233,28 @@ function presupuestos(el, origen, nombre, [vista, prueba, variante, contexto], s
         <pre>${escapar(JSON.stringify({eventos:salida.eventos,comprobaciones:r.filas.map(({nombre,campos,estado,motivos})=>({nombre,campos,estado,motivos}))},null,2))}</pre></details>
         <h3>${t("Comprobación independiente en n8n","Independent n8n check")} ${registros.version} · ${t("Consola","CLI")} ${num(h.id)}</h3>
         <p>${t("Las 14 variantes de texto se ejecutaron por consola. Los nueve pasos de este caso terminaron y su resultado coincide con el cálculo del navegador. La bandeja, el error 503 y el registro son simulados. Solo el flujo con PDF conservó una fila entre ejecuciones de n8n.","All 14 text variants ran from the command line. All nine steps in this case completed and the result matches the browser calculation. The inbox, 503 error and record are simulated. Only the PDF workflow kept a row across n8n runs.")}</p>
+        <details class="metodo"><summary>${archivos}</summary>
         <div class="pf-pie">${archivo("evidencia/n8n/"+k+".json",t("Resultado de este caso","This case’s output"))}
           ${archivo("evidencia/n8n/historial.json",t("Historial","History"))}${archivo("evidencia/n8n/resultados.json",t("14 resultados","14 results"))}
-          ${archivo("exportacion-limpia.n8n.json",t("Flujo de texto","Text workflow")+" · JSON")}</div>`;
+          ${archivo("exportacion-limpia.n8n.json",t("Flujo de texto","Text workflow")+" · JSON")}</div></details>`;
     }
     function elegir(k){mostrar(k);guardar()}
     el.querySelectorAll("[data-caso]").forEach(b=>b.onclick=()=>elegir(b.dataset.caso));
+    $("pf-todos").onchange=e=>elegir(e.target.value);
     mas.onchange=()=>elegir(mas.value||"base");
     mostrar(caso);
   }
-  el.innerHTML=`<div class="linea">${volver()}${volver(mapa,anterior)}</div>
+  el.innerHTML=`
     <section class="pf">
-      <nav class="af-secuencia" aria-label="${t("Comparación de presupuestos","Quote comparison")}">
-        ${vistas.map((v,i)=>`<a data-vista="${v}" href="${direccion(v)}" ${v===pagina?'aria-current="page"':""}><small>${num(i+1)}</small> ${titulos[i]}</a>`).join("")}
-      </nav>
+      <div class="af-secuencia" role="group" aria-label="${t("Comparación de presupuestos","Quote comparison")}">
+        ${vistas.map((v,i)=>`<span ${v===pagina?'aria-current="step"':""}><small>${num(i+1)}</small> ${titulos[i]}</span>`).join("")}
+      </div>
+      <details class="pf-saltar"><summary class="af-link">${t("Ir a otra etapa","Jump to another stage")}</summary>
+        <div class="pf-pie">${vistas.map((v,i)=>v===pagina?"":`<a class="af-link" data-vista="${v}" href="${direccion(v)}">${titulos[i]} →</a>`).join("")}</div>
+      </details>
       ${({ofertas, n8n:flujo, casos})[pagina]()}
-      <p><a class="af-link" href="#${mapa}/decision/6">${t("Cómo se aprueba una acción","How actions are approved")} →</a></p>
-      <div class="pf-final"><a class="af-link" href="#${mapa}">← ${anterior}</a>
+
+      <div class="pf-final"><a class="af-link" href="${destino}">← ${anterior}</a>
         <span>${t("Ejercicio ficticio · Sin envíos ni compras","Fictional exercise · No messages sent or purchases made")}</span>
       </div>
     </section>`;

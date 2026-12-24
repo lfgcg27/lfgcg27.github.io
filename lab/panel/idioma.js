@@ -43,7 +43,7 @@ window.idiomaLab=(()=>{
       url.searchParams.delete("lang");
     }else if(ingles)url.searchParams.set("lang","en");
     else url.searchParams.delete("lang");
-    url.searchParams.set("v","bi1");
+    url.searchParams.set("v","nav-2412-1");
     return url;
   }
   // Conservar exactamente el texto fuente incluso si el visitante cambia varias veces.
@@ -115,7 +115,22 @@ window.idiomaLab=(()=>{
       const volver=div.querySelector(".lab-portfolio");
       if(volver){
         volver.textContent=ingles?"← Project overview":"← Ficha del proyecto";
-        volver.href=(ingles?"../en/":"../")+"index.html?v=lang-pair-1#proyecto/inference-lab";
+        const ficha=new URL((ingles?"../en/":"../")+"index.html#proyecto/inference-lab",location.href);
+        if(parametros.get("desde")==="ficha" && archivo==="explorar.html")ficha.searchParams.set("volver","detalle");
+        if(parametros.get("vuelta")==="2")ficha.searchParams.set("ronda","1");
+        volver.onclick=()=>{
+          const enlace=new URL(volver.href);
+          if(new URLSearchParams(location.search).get("vuelta")==="2")enlace.searchParams.set("ronda","1");
+          else enlace.searchParams.delete("ronda");
+          volver.href=enlace.href;
+        };
+        volver.href=ficha.href;
+        if(archivo==="comparar.html"){
+          volver.target="_blank";
+          volver.rel="noopener";
+          volver.textContent+=" ↗";
+          volver.title=ingles?"Open the project in another tab to keep your study here":"Abrir la ficha en otra pestaña para conservar el estudio aquí";
+        }
       }
       div.querySelector(".idioma").setAttribute("aria-label",ingles?"Select language":"Seleccionar idioma");
       for(const b of div.querySelectorAll("button")){
@@ -152,7 +167,64 @@ window.idiomaLab=(()=>{
       actualizar();
     }
   }
+  function prepararInformes(){
+    const origen=parametros.get("desde");
+    const informe=archivo.startsWith("informe-");
+    for(const a of document.querySelectorAll('a[href*="informe-"]')){
+      const url=new URL(a.href);
+      if(archivo==="explorar.html"){
+        url.searchParams.set("desde","metodo");
+        if(["casos","empate","laboratorio","modelos"].includes(origen))url.searchParams.set("origen",origen);
+      }else if(informe){
+        for(const k of ["desde","origen"]){
+          const valor=parametros.get(k);
+          if(["metodo","casos","empate","laboratorio","modelos"].includes(valor))url.searchParams.set(k,valor);
+        }
+      }
+      a.href=url.href;
+    }
+    if(!informe)return;
+    const nav=document.querySelector("body > nav");
+    const vuelta=document.createElement("a");
+    const casos=origen==="casos";
+    const etiqueta=casos?"← Volver a Casos":origen==="metodo"?"← Volver al método":"← Ver el método";
+    registrar({"← Volver a Casos":"← Back to cases","← Volver al método":"← Back to method","← Ver el método":"← View method","Secciones del informe":"Report sections"});
+    vuelta.textContent=etiqueta;
+    const target=new URL(menuLab.destino(casos?"index.html#resultados":"explorar.html#metodo"));
+    const anterior=parametros.get("origen");
+    if(!casos&&["casos","empate","laboratorio","modelos"].includes(anterior))target.searchParams.set("desde",anterior);
+    vuelta.href=target.href;
+    const indice=document.createElement("select");
+    indice.setAttribute("aria-label","Secciones del informe");
+    indice.add(new Option("Secciones del informe",""));
+    document.querySelectorAll("main h2").forEach((h,i)=>{
+      h.id ||= "apartado-"+(i+1);
+      h.tabIndex=-1;
+      indice.add(new Option(h.textContent,h.id));
+    });
+    indice.onchange=()=>{
+      const h=document.getElementById(indice.value);
+      if(!h)return;
+      location.hash=h.id;
+      h.focus({preventScroll:true});
+      h.scrollIntoView();
+      indice.selectedIndex=0;
+    };
+    nav.replaceChildren(vuelta,indice);
+    if(location.hash.startsWith("#apartado-"))document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
   function iniciar(){
+    prepararInformes();
+    if(parametros.get("desde")==="estudio"){
+      const aviso="Para seguir con tu estudio, vuelve a la pestaña donde abriste este ejemplo.";
+      registrar({[aviso]:"To continue your study, return to the tab where you opened this example."});
+      for(const a of document.querySelectorAll('a[href*="comparar.html"][href$="#sql"],a[href*="comparar.html"][href$="#pedidos"]')){
+        const msg=document.createElement("span");
+        msg.textContent=aviso;
+        if(parejas[archivo]&&ingles)msg.textContent=traducir(aviso);
+        a.replaceWith(msg);
+      }
+    }
     document.body.prepend(barra(true));
     for(const n of document.querySelectorAll("#mensajePedido,#enunciadoSQL,#prompt,#prompt13,#diffPrompt,#sampleX,#sampleY,#casoPedido"))n.lang="es";
     for(const dialog of document.querySelectorAll("dialog"))dialog.prepend(barra(false));

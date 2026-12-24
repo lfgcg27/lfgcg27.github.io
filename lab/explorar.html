@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<script defer src="panel/idioma.js?v=lang-pair-1"></script>
-<script defer src="panel/idioma-explorar.js"></script>
+<script defer src="panel/idioma.js?v=nav-2412-1"></script>
+<script defer src="panel/idioma-explorar.js?v=nav-2412-1"></script>
 <title>Inference Lab · Explorar</title>
 <link rel="stylesheet" href="panel/estilos.css">
 <script defer src="panel/datos.js"></script>
@@ -13,8 +13,8 @@
 <script defer src="panel/cobertura.js"></script>
 <script defer src="panel/interfaz.js"></script>
 <link rel="stylesheet" href="panel/filamentos.css">
-<script defer src="panel/filamentos.js"></script>
-<script defer src="panel/explorar.js"></script>
+<script defer src="panel/recorrido.js?v=nav-2412-1"></script>
+<script defer src="panel/explorar.js?v=nav-2412-1"></script>
 <style>
 .over{color:#92d8ff}
 .link{color:#92d8ff}
@@ -123,6 +123,8 @@ dialog{background:#11151e}
 #evidence samp{font:15px/1.45 "Segoe UI",sans-serif;white-space:pre-line}
 @media(max-width:860px){.sqlStory{grid-template-columns:minmax(0,1fr);gap:10px}.sqlStory p,.takeaway{font-size:16px}}
 @media(max-width:520px){#selection .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.turns{gap:16px}.turns button{line-height:1.3;text-align:left}.pick button{font-size:14px}.sqlStory .figure{padding:12px}}
+[data-vista="metodo"] .backline{position:sticky;top:0;background:var(--paper);z-index:3;padding:12px 0}
+#criterio,#regresion{scroll-margin-top:6rem}
 </style>
 <link rel="stylesheet" href="panel/menu.css">
 <script defer src="panel/menu.js?v=bi1"></script>
@@ -132,48 +134,8 @@ dialog{background:#11151e}
 <body>
 <noscript>Activa JavaScript para explorar las respuestas guardadas.</noscript>
 <main id="main" tabindex="-1">
- <section id="home" data-vista="inicio">
-  <div id="scene">
-   <canvas id="waves" aria-hidden="true"></canvas>
-   <a class="menuLink" href="index.html">← Inicio de Inference Lab</a>
-   <div id="intro">
-    <h1>Inference Lab · Resultados de la evaluación</h1>
-    <p>Probé nueve modelos con las mismas 24 preguntas y tres niveles de razonamiento. Aquí puedes verificar cada respuesta.</p>
-   </div>
-   <a class="place" id="findings" href="#modelos">
-    <span class="pin"></span><span class="copy">
-     <span class="label">Resultados <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
-     <strong><span id="med"></span><i>→</i><span id="high"></span></strong>
-     <span class="explain">216 preguntas por nivel: 9 modelos × 24. Aquí se comparan medio y alto.</span>
-    </span>
-   </a>
-   <a class="place" id="how" href="#metodo">
-    <span class="pin"></span><span class="copy">
-     <span class="label">Método <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
-     <strong>24 preguntas</strong>
-     <span class="explain">Cómo se puntúa cada respuesta.</span>
-    </span>
-   </a>
-   <a class="place" id="tie" href="#empate">
-    <span class="pin"></span><span class="copy">
-     <span class="label">El caso de GPT-6.2 Sol <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
-     <strong>22 de 24</strong>
-     <span class="explain">La misma nota oculta cuatro diferencias.</span>
-    </span>
-   </a>
-   <a class="place" id="sql" href="#laboratorio">
-    <span class="pin"></span><span class="copy">
-     <span class="label">Laboratorio SQL <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
-     <strong>6 fallos</strong>
-     <span class="explain">Otro experimento. ¿Puedes detectarlos con tres pruebas?</span>
-    </span>
-   </a>
-   <div id="cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 5 5 16 3-7 7-3Z"/><path d="M2 8H0M10 3V0M3 3 1 1"/></svg><a href="parse-or-pause.html">Caso empresarial ↗</a><a href="comparar.html">Comparar ↗</a></div>
-   <button id="still" aria-label="Pausar movimiento"></button>
-  </div>
- </section>
  <section data-vista="empate" id="pairing" hidden>
-    <div class="backline"><a class="menuLink" href="index.html">← Inicio de Inference Lab</a><a id="returnRound" href="index.html#ejemplo">Volver al paso 1 · Comparar respuestas →</a></div>
+    <div class="backline"><a class="menuLink retorno" href="index.html#menu">← Volver a Casos</a></div>
    <div class="over">GPT-6.2 Sol · Prueba en Codex</div>
    <h1>Comparar dos ajustes de GPT-6.2 Sol</h1>
    <p class="sub">Comparé dos ajustes del mismo modelo sobre las mismas 24 preguntas. Cada respuesta exacta vale un punto. En la primera prueba, una respuesta calculó un coste de producción de 90 y el mínimo era 91.</p>
@@ -200,13 +162,13 @@ dialog{background:#11151e}
     </div>
    </div>
    <p class="limit"><strong>¿Qué haría antes de elegir?</strong> Revisaría qué errores afectan a mi trabajo. Al repetir las mismas preguntas, alto obtuvo cuatro aciertos más que medio. Para saber si la ventaja se mantiene, habría que probar tareas nuevas.</p>
-   <div class="jumps"><a class="link" href="#metodo">Cómo se puntúa →</a><a class="link" href="#modelos">Ver los nueve modelos →</a><a class="link" href="comparar.html">Crear mi estudio →</a></div>
+   <div class="jumps"><a class="link" href="#metodo">Cómo se puntúa →</a><a class="link" href="#modelos">Ver los nueve modelos →</a></div>
  </section>
   <section data-vista="modelos" hidden>
-    <div class="backline"><a class="menuLink" href="index.html">← Inicio de Inference Lab</a><a href="#inicio">Índice de resultados ↗</a></div>
-    <div class="over">24 preguntas · Primera prueba en Codex</div>
+    <div class="backline"><a class="menuLink retorno" href="index.html#menu">← Volver a Casos</a></div>
+    <div class="over">Resultados publicados · 24 preguntas · Codex</div>
     <h1>Puntuaciones de nueve modelos</h1>
-    <p class="sub">Consulta las respuestas guardadas de la primera prueba. Pulsa una cifra para examinar los errores, los blancos y las entregas ausentes. <a href="#metodo">Cómo hicimos la prueba</a></p>
+    <p class="sub">Consulta las respuestas guardadas de la primera prueba. Pulsa una cifra para examinar los errores, los blancos y las entregas ausentes.</p>
     <div class="filters">
       <label>Área <select id="area"><option value="">Todas las áreas</option></select></label>
       <label>Mostrar <select id="metric"><option>Aciertos</option><option>Preguntas en blanco</option><option>Aciertos con formato estricto</option></select></label>
@@ -228,6 +190,7 @@ dialog{background:#11151e}
         <div id="questions"></div>
         <div class="legend"><span class="yes">Acierto</span><span class="no">Error</span><span class="skip">En blanco</span><span class="missing">Sin entregar</span></div>
         <p class="note" id="strictNote"></p>
+        <p class="note">Una respuesta exacta vale un punto. Un error o una omisión valen cero.</p>
         <a class="link" href="#metodo">Criterios y límites <span>→</span></a>
       </article>
     </div>
@@ -242,7 +205,7 @@ dialog{background:#11151e}
   </section>
 
   <section data-vista="laboratorio" hidden>
-    <div class="backline"><a class="menuLink" href="index.html">← Inicio de Inference Lab</a><a href="index.html#factura">Volver al paso 3 · Facturación →</a></div>
+    <div class="backline"><a class="menuLink retorno" href="index.html#menu">← Volver a Casos</a></div>
     <div class="over">Laboratorio SQL · Facturación</div>
     <h1>Probar el cálculo de las facturas de agua</h1>
     <p class="sub">SQL es la consulta que calcula el importe. Preparé nueve facturas y seis versiones con errores conocidos para comprobar si la IA podía elegir pocas facturas que detectaran todos los errores.</p>
@@ -298,7 +261,7 @@ dialog{background:#11151e}
   </section>
 
   <section data-vista="metodo" hidden>
-    <div class="backline"><a class="menuLink" href="index.html">← Inicio de Inference Lab</a><a href="#inicio">Índice de resultados ↗</a></div>
+    <div class="backline"><a class="menuLink retorno" href="index.html#menu">← Volver a Casos</a></div>
     <div class="over">Método · Reto</div>
     <h1>¿De dónde sale cada puntuación?</h1>
     <p class="sub">Usamos las mismas preguntas en cada ajuste y calculamos las soluciones con Python. El informe muestra la nota, qué preguntas falló cada ajuste y cuáles quedaron sin respuesta.</p>
@@ -317,7 +280,7 @@ dialog{background:#11151e}
         </div>
       </article>
       <article>
-        <h2>2. Damos un punto por respuesta exacta</h2>
+        <h2 id="criterio" tabindex="-1">2. Damos un punto por respuesta exacta</h2>
         <div>
           <p>Un programa en Python compara la respuesta con la solución calculada de antemano. Comprueba el valor, el tipo de dato y el orden de las listas. Si se piden tres datos y solo dos son correctos, la pregunta vale cero.</p>
           <p>Fíjate en lo que ocurrió con GPT-6.2 Sol en la primera prueba.</p>
@@ -357,7 +320,7 @@ dialog{background:#11151e}
         </div>
       </article>
       <article>
-        <div><div class="over">Regresión · Otro estudio</div><h2>¿Por qué el laboratorio se corrige de otra forma?</h2></div>
+        <div><div class="over">Regresión · Otro estudio</div><h2 id="regresion" tabindex="-1">¿Por qué el laboratorio se corrige de otra forma?</h2></div>
         <div>
           <p>Las siete configuraciones con al menos 22 aciertos en Reto resolvieron ocho problemas nuevos. Debían elegir el menor número de escenarios capaz de detectar seis fallos conocidos por problema y predecir el resultado correcto de cada escenario.</p>
           <p>En el ejemplo SQL, comparamos la suma de la consulta correcta con la de cada variante defectuosa. Si la predicción es correcta y la variante da otra suma, la prueba detecta ese fallo. Hay 15 tríos distintos que detectan los seis fallos.</p>

@@ -86,7 +86,6 @@ const cuaderno=(()=>{
   }
   function lista(mensaje=""){
     menuLab.volver($("returnLog"),documento);
-    $("openBrief").hidden=!documento;
     $("storageHint").textContent=(temporal()?
       "Sesión temporal. Descarga los estudios que quieras conservar. Puedes volver a añadirlos juntos en otra sesión.":
       "Por defecto, los estudios duran hasta que recargues o cierres la pestaña. «Conservar en este navegador» guarda las respuestas en este navegador y dirección. Usa solo datos ficticios. Descarga una copia para llevarla a otro equipo.")+
@@ -110,7 +109,7 @@ const cuaderno=(()=>{
       const botones=nodo("div","","logButtons");
       if(actual)botones.append(accion("Ver resumen",()=>{comparado="";location.hash="resumen"}));
       else{
-        botones.append(accion("Abrir",()=>generar(doc,true).catch(e=>lista(e.message))));
+        botones.append(accion("Abrir como estudio",()=>generar(doc,true).catch(e=>lista(e.message))));
         if(documento)botones.append(accion("Comparar con el actual",()=>{
           comparado=doc.sha256;location.hash="resumen";
         }));
@@ -330,10 +329,7 @@ const cuaderno=(()=>{
       if(a){
         const enlace=nodo("a",otro?"Ver estudio actual →":"Ver detalle →");
         enlace.href=k==="general"?"#resultados":"#"+k;
-        if(k!=="general")enlace.onclick=()=>{
-          const d=$(k==="sql"?"anteriorSQL":"anteriorPedidos");
-          d.dataset.solicitado="si";
-        };
+        if(k==="general")enlace.onclick=()=>{$("pageTitle").scrollIntoView()};
         cab.append(enlace);
       }
       bloqueVista.append(cab);
@@ -363,6 +359,14 @@ const cuaderno=(()=>{
       caja.append(bloqueVista);
     }
     if(!otro)avanzada.resumen(caja);
+    for(const k of ["pedidos","sql"]){
+      if(caja.querySelector('a[href="#'+k+'"]'))continue;
+      const enlace=nodo("a",k==="pedidos"?"Añadir respuestas de pedidos →":"Añadir respuestas de SQL →");
+      enlace.href="#"+k;
+      const linea=nodo("p","");
+      linea.append(enlace);
+      caja.append(linea);
+    }
   }
 
   function resumenActual(){
@@ -389,7 +393,7 @@ const cuaderno=(()=>{
     };
     lectura??=leerCopias();
     await lectura;
-    if(location.hash!=="#"+vista)return;
+    if($(vista==="historial"?"library":"brief").hidden)return;
     if(vista==="historial")lista();
     else resumenActual();
   }

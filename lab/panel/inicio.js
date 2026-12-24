@@ -4,10 +4,10 @@ const opciones=[...document.querySelectorAll("[data-app]")];
 function marcar(lista){
   for(const b of opciones)b.setAttribute("aria-pressed",lista.includes(b.dataset.app));
   const titulos=lista.map(k=>menuLab.nombres[k]).join(", ");
-  porId("enter").href=menuLab.destino("comparar.html",lista);
-  porId("enter").textContent=lista.length?"Continuar a mi estudio →":"Crear mi estudio →";
+  porId("enter").href=menuLab.destino("comparar.html#servicios",lista);
+  porId("enter").textContent=lista.length?"Importar respuestas →":"Continuar sin elegir servicios →";
   porId("skipServices").hidden=!lista.length;
-  porId("skipServices").href=menuLab.destino("comparar.html",[]);
+  porId("skipServices").href=menuLab.destino("comparar.html#servicios",[]);
   porId("selectionStatus").textContent=titulos||"Sin servicios seleccionados";
 }
 for(const boton of opciones)boton.onclick=()=>{
@@ -19,18 +19,19 @@ for(const boton of opciones)boton.onclick=()=>{
 function abrir(){
   const hash=location.hash;
   if(["#empate","#modelos","#laboratorio","#metodo"].includes(hash)){
-    location.replace(menuLab.destino("explorar.html"+hash));return;
+    location.replace(menuLab.destino("explorar.html"+location.search+hash));return;
   }
   const ruta=hash.slice(1);
   const id=["servicios","ejemplo","reserva","factura"].includes(ruta)?ruta:
-    ruta==="menu"||ruta==="inicio"?"home":"portico";
+    ["menu","inicio","resultados"].includes(ruta)?"home":"portico";
   for(const sec of document.querySelectorAll("main section"))sec.hidden=sec.id!==id;
   const lista=menuLab.leer();
   marcar(lista);
-  porId("optionsLink").textContent=lista.length?"Mis servicios ("+lista.length+")":"Elegir servicios";
-  porId("how").querySelector(".explain").textContent=lista.length>1?
-    "Compara respuestas de "+lista.length+" servicios.":lista.length?
-    "Usa respuestas guardadas o prueba "+menuLab.nombres[lista[0]]+".":"Compara dos modelos o dos ajustes del mismo modelo.";
+  if(ruta==="resultados"){
+    porId("resultados").focus();
+    porId("resultados").scrollIntoView();
+    return;
+  }
   window.scrollTo(0,0);
   porId("main").focus({preventScroll:true});
 }
@@ -83,7 +84,6 @@ function mostrarVuelta(segunda){
   porId("roundStory").textContent=segunda?
     "Al repetir las mismas preguntas, el esfuerzo alto acertó cuatro más que el medio. Dos intentos aún son pocos para recomendar un ajuste.":
     "Ambos ajustes acertaron 22 preguntas. Cada uno falló en dos que el otro resolvió.";
-  porId("roundDetails").href=menuLab.destino(segunda?"explorar.html?vuelta=2#empate":"explorar.html#empate");
   porId("roundToggle").textContent=segunda?"Volver a la primera prueba":"Ver qué pasó al repetir";
   porId("roundToggle").onclick=()=>mostrarVuelta(!segunda);
 }

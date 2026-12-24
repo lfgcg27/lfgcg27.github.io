@@ -1,10 +1,9 @@
 "use strict";
 window.addEventListener("DOMContentLoaded",()=>{
+ const {origen,params,guardar,volver}=recorrido;
+ const inicial=location.hash.slice(1);
  const series=Object.values(reto.modelos);
  const total=(s,n)=>Object.keys(reto.preguntas).length-s[n].errores.length;
- const aciertos=n=>series.reduce((a,s)=>a+total(s,n),0);
- $("med").textContent=aciertos("Medio");
- $("high").textContent=aciertos("Alto");
  $("gains").textContent=series.filter(s=>total(s,"Alto")>total(s,"Medio")).length+" de "+series.length+" modelos";
 
  const vueltas=[reto.modelos["GPT-6.2 Sol"],reto.repeticion_sol];
@@ -16,6 +15,9 @@ window.addEventListener("DOMContentLoaded",()=>{
    Y08:"El tercer total suma 10 + 10 + 14 + 7. Alto dio 41 y medio, 46."
  };
  function diferencia(serie,k){
+   guardar("vuelta",serie===vueltas[1]?"2":null);
+   guardar("pregunta",k);
+   actualizarRetornos();
    const [,enunciado,ref]=reto.preguntas[k];
    $("diffTitle").textContent=tarea(k)[0];
    $("diffTask").textContent=tarea(k)[1];
@@ -81,7 +83,6 @@ window.addEventListener("DOMContentLoaded",()=>{
  }
  function mostrar(i){
    const serie=vueltas[i];
-   $("returnRound").href=menuLab.destino(i===1?"index.html?vuelta=2#ejemplo":"index.html#ejemplo");
    $("turnTitle").textContent=i===0?"La misma nota, distintos errores":"El empate no se repitió";
    $("firstTurn").setAttribute("aria-pressed",i===0);
    $("secondTurn").setAttribute("aria-pressed",i===1);
@@ -98,11 +99,88 @@ window.addEventListener("DOMContentLoaded",()=>{
      boton.onclick=()=>diferencia(serie,k);
      $("differences").append(boton);
    }
-   diferencia(serie,i===0?"X12":cambios[0]);
+   diferencia(serie,cambios.includes(params.get("pregunta"))?params.get("pregunta"):i===0?"X12":cambios[0]);
  }
  $("firstTurn").onclick=()=>mostrar(0);
  $("secondTurn").onclick=()=>mostrar(1);
- mostrar(new URLSearchParams(location.search).get("vuelta")==="2"?1:0);
-
- filamentos({inicio:"Explorar",metodo:"Método",empate:"El caso de Sol",modelos:"Resultados",laboratorio:"Laboratorio SQL"});
+ const casos="← Volver a Casos";
+ const resultados="← Volver a los resultados publicados";
+ const rutas={
+   modelos:["← Volver a la tabla","criterio"],
+   empate:["← Volver a la comparación","criterio"],
+   laboratorio:["← Volver al laboratorio SQL","regresion"]
+ };
+ let procedencia=Object.hasOwn(rutas,params.get("origen"))?params.get("origen"):null;
+ let foco=null;
+ function actualizarRetornos(){
+   for(const a of document.querySelectorAll(".retorno")){
+     const vista=a.closest("section").dataset.vista;
+     const esMetodo=vista==="metodo";
+     const esCaso=["empate","laboratorio"].includes(vista);
+     let texto=esCaso?casos:resultados;
+     let destino=menuLab.destino(esCaso?"index.html#menu":"index.html#resultados");
+     a.hidden=false;
+     if(origen==="estudio"&&vista===inicial){a.hidden=true;continue}
+     if(esMetodo&&procedencia){
+       texto=rutas[procedencia][0];
+       destino="#"+procedencia;
+     }else if(vista===inicial&&origen==="demo"){
+       const uno=vista==="empate";
+       texto=uno?"← Continuar el paso 1":"← Continuar el paso 3";
+       destino=volver(uno?"ejemplo":"factura");
+     }else if(vista===inicial&&origen==="ficha"){
+       a.hidden=true;
+     }else if(esCaso&&vista===inicial&&!origen){
+       texto="Ver la demo →";
+       destino=menuLab.destino("index.html#ejemplo");
+     }else if(vista==="modelos"&&inicial==="empate"){
+       texto=rutas.empate[0];
+       destino="#empate";
+     }
+     a.textContent=texto;
+     a.href=destino;
+   }
+ }
+ $("questions").addEventListener("click",e=>{foco=e.target.closest("button")});
+ $("matrix").addEventListener("click",e=>{foco=e.target.closest("button")});
+ $("question").addEventListener("close",()=>{
+   if(location.hash==="#modelos"&&foco?.isConnected)foco.focus();
+ });
+ function navegar(evento){
+   const vista=location.hash.slice(1);
+   if(!Object.hasOwn(rutas,vista)&&vista!=="metodo"){
+     location.replace(menuLab.destino("index.html#resultados"));
+     return;
+   }
+   const anterior=evento?new URL(evento.oldURL).hash.slice(1):null;
+   if(vista==="metodo"&&Object.hasOwn(rutas,anterior)){
+     procedencia=anterior;
+     for(const a of document.querySelectorAll('a[href*="informe-"]')){
+       const url=new URL(a.href);
+       url.searchParams.set("origen",procedencia);
+       a.href=url.href;
+     }
+   }
+   actualizarRetornos();
+   const encabezado=document.querySelector('[data-vista="'+vista+'"] h1');
+   document.title=encabezado.textContent+" · Inference Lab";
+   let objetivo;
+   if(vista==="metodo"&&procedencia)objetivo=$(rutas[procedencia][1]);
+   if(anterior==="metodo"&&vista===procedencia){
+     objetivo=vista==="modelos"?(foco?.isConnected?foco:$("matrix").querySelector('[aria-pressed="true"]')):
+       vista==="empate"?$("differences").querySelector('[aria-pressed="true"]'):$("switch");
+   }
+   if(objetivo){
+     objetivo.focus({preventScroll:true});
+     objetivo.scrollIntoView({block:vista==="metodo"?"start":"center"});
+   }
+ }
+ if(params.get("factura")==="5")diagrama(true);
+ $("switch").addEventListener("click",()=>{
+   guardar("factura",params.get("factura")==="5"?null:"5");
+   actualizarRetornos();
+ });
+ mostrar(params.get("vuelta")==="2"?1:0);
+ window.addEventListener("hashchange",navegar);
+ navegar();
 });

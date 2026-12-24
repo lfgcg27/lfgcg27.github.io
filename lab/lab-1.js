@@ -7,6 +7,19 @@ const scenario = document.getElementById("scenario");
 const language = document.getElementById("language");
 const alternate = new URL(language.href);
 const query = new URLSearchParams(location.search);
+// Mantener la procedencia al traducir o abrir el otro caso.
+const fromCard=query.get("desde")==="ficha";
+const english=document.documentElement.lang==="en";
+const originLink=document.querySelector(".lab-portfolio");
+originLink.textContent=fromCard?(english?"← Project overview":"← Ficha del proyecto"):
+  (english?"← All cases":"← Todos los casos");
+originLink.href=fromCard?(english?"../en/":"../")+"index.html?volver=casos#proyecto/inference-lab":
+  (english?"en.html":"index.html")+"#menu";
+for(const other of document.querySelectorAll('nav a[href^="lab-"]')){
+  const next=new URL(other.href);
+  next.searchParams.set("desde",fromCard?"ficha":"casos");
+  other.href=next.href;
+}
 const text = (id, value) => { document.getElementById(id).textContent = value; };
 const max = Math.max(...data.vectors.map(([expired, lost, stock]) => expired + data.demand - lost + stock));
 document.querySelector(".meter").style.setProperty("--receipts", `${100 * data.total / max}%`);
@@ -48,6 +61,7 @@ function updateLanguageLink() {
     if (panel.open) alternate.searchParams.set(panel.id, "1");
     else alternate.searchParams.delete(panel.id);
   }
+  alternate.searchParams.set("desde",fromCard?"ficha":"casos");
   alternate.hash = location.hash;
   language.href = alternate.href;
 }

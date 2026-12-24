@@ -117,7 +117,7 @@ const alfred=(()=>{
   }
   const numero=i=>String(i).padStart(2,"0");
   function ficha(p){
-    return `<div class="linea">${volver()}${volver("proyectos","Todos los proyectos")}</div>
+    return `<div class="linea">${vueltaFicha()}</div>
       <div class="af-intro">
         <p class="kicker">${p.categoria} · Arquitectura</p>
         <h1>Alfred</h1><h2>${p.funcion}</h2><p class="bajada">${p.descripcion}</p>
@@ -164,7 +164,7 @@ const alfred=(()=>{
       </div>
       <div class="botones" style="justify-content:center"><a href="${repositorio}" target="_blank" rel="noopener noreferrer">Ver código del asistente y pruebas de Python en GitHub ${flecha}</a></div>
       <div class="columnas"><div><h2>Mi aportación</h2><p>${p.aportacion}</p></div><div><h2>Alcance</h2><p>${p.limite}</p></div></div>
-      <div class="cierre linea"><span>${p.tecnologias.join(" · ")}</span>${volver("proyectos","Todos los proyectos")}</div>`;
+      <div class="cierre linea"><span>${p.tecnologias.join(" · ")}</span></div>`;
   }
   function seleccion(id,componente){
     const ruta=rutas.find(r=>r.id===id)||rutas[0];
@@ -191,11 +191,14 @@ const alfred=(()=>{
       mapa.scrollIntoView({block:"start"});
     };
     let [r,i]=seleccion(...args);
-    let desdeEncargo=Boolean(args[0]);
+
     const tablero=el.querySelector(".af-tablero");
     const entradas=el.querySelectorAll("[data-encargo]");
     const nodos=el.querySelectorAll("[data-pieza]");
-    const irAviso=(paso,general=false)=>`${raiz}/aviso/lost-reply/${paso}/${origen(r,i)}${general?"/general":""}`;
+    const irAviso=paso=>`${raiz}/aviso/lost-reply/${paso}/${origen(r,i)}`;
+    const base=origen(rutas[0],rutas[0].inicial);
+    $("af-atajo").href=`${raiz}/aviso/lost-reply/E1/${base}/general`;
+    $("af-ofertas").href=`${raiz}/presupuestos/${base}/ofertas/original/base/general`;
     function actualizar(cambiaRuta){
       if(cambiaRuta){
         tablero.style.setProperty("--activo",`var(--${r.color})`);
@@ -209,17 +212,21 @@ const alfred=(()=>{
         b.setAttribute("aria-label",`${piezas[k][1]}, ${activo?"participa":"fuera de esta petición"}`);
       });
       const [d,razon]=r.motivos[i];
-      $("af-atajo").href=irAviso("E1",!desdeEncargo);
-      $("af-ofertas").href=`${raiz}/presupuestos/${origen(r,i)}${desdeEncargo?"":"/ofertas/original/base/general"}`;
+      el.querySelectorAll("#af-decisiones details").forEach(panel=>{
+        const vinculado=panel.id==="af-d"+d;
+        panel.classList.toggle("af-vinculada",vinculado);
+        panel.querySelector("[data-volver]").textContent="↑ Volver a "+piezas[i][1];
+      });
+
       tablero.querySelector(".af-respuesta").innerHTML=`
         <span class="kicker">Ejemplo ilustrado</span>
         <p class="af-frase">«${r.pregunta}»</p>
         <h3>${r.resultado}</h3><p>${r.detalle}</p><p><strong>${criterios[rutas.indexOf(r)]}</strong></p>
-        ${r.id==="ofertas"?`<a class="af-link" href="${$("af-ofertas").hash}">Ver los PDF y las pruebas en n8n →</a>`:""}
+        ${r.id==="ofertas"?`<a class="af-link" href="${raiz}/presupuestos/${origen(r,i)}">Ver los PDF y las pruebas en n8n →</a>`:""}
         ${r.id==="plazos"?`<a class="af-link" href="${irAviso("R1")}">Recuperar la página →</a>`:""}
         <div class="af-motivo"><h3>${piezas[i][1]} <small>${r.activas.includes(i)?"Participaría":"Quedaría fuera"}</small></h3>
         <p>${piezas[i][2]} ${razon}</p>
-        <button class="af-link" id="af-explica">Ver decisión ${numero(d)} ↓</button></div>`;
+        <button class="af-link" id="af-explica">Ver decisión ${numero(d)} · ${temas[d-1]} ↓</button></div>`;
       $("af-explica").onclick=()=>{
         const decision=$("af-d"+d);
         decision.open=true;
@@ -228,7 +235,6 @@ const alfred=(()=>{
       };
     }
     function elegir(ruta,pieza){
-      desdeEncargo=true;
       const cambia=ruta!==r;
       r=ruta;
       i=pieza;
@@ -264,7 +270,7 @@ const alfred=(()=>{
 
   const titulos={
     "lost-reply":"Se pierde la respuesta",normal:"El buzón responde al enviar",
-    "blocked-retry":"Se intenta enviar dos veces",unavailable:"El buzón sigue sin responder",
+    "blocked-retry":"Simular un segundo clic",unavailable:"¿Y si falla la consulta?",
     discard:"Se descarta el borrador",edited:"Se cambia el texto aprobado",
     empty:"Dos fuentes vacías","incomplete-empty":"Una fuente no responde"
   };
@@ -298,7 +304,7 @@ const alfred=(()=>{
       D1:[["Aprobar el aviso",c==="discard"?"lost-reply":c,"P1"],["Descartar","discard","X1"]],
       P1:[["Enviar y perder la respuesta",["edited","normal"].includes(c)?"lost-reply":c,"E1"],["Enviar con respuesta","normal","E1"],["Cambiar el texto","edited","M1"]],
       M1:[["Intentar enviar sin aprobar de nuevo","edited","E1"]],
-      E1:s.reason==="reply_lost"?[["Comprobar el aviso","lost-reply","V1"],["Simular un segundo clic","blocked-retry","E1-again"],["¿Y si falla la consulta?","unavailable","V1"]]:[],
+      E1:s.reason==="reply_lost"?[["Comprobar el aviso","lost-reply","V1"]]:[],
       "E1-again":[["Simular un envío nuevo",c,"E2"]],
       E2:[["Comprobar el aviso",c,"V1"]]
     };
@@ -334,11 +340,14 @@ const alfred=(()=>{
     const ruta=(nombre,p)=>`${raiz}/aviso/${nombre}/${p}/${retorno}${general?"/general":""}`;
     const [titulo,explicacion]=mensaje(s);
     const opciones=caminos(c,s);
-    const regreso=general?"Volver al mapa de Alfred":"Retomar en el mapa · "+r.nombre;
+    const destino=general?raiz:`${raiz}/${retorno}`;
+    const regreso=general?"Volver a las pruebas de Alfred":"Volver al mapa de Alfred";
+    const final=i===t.steps.length-1;
     const n=s.notice;
     const pendiente=s.state==="pending"||s.state==="partial";
     const acento=pendiente?"naranja":s.state==="confirmed"?"menta":"violeta";
-    el.innerHTML=`<div class="linea">${volver()}${volver(`proyecto/alfred/${retorno}`,"Mapa de Alfred")}</div>
+    el.innerHTML=`
+        ${final?"":`<a class="af-link af-regreso" href="${destino}">← ${regreso}</a>`}
       <section class="af-aviso" style="--estado:var(--${acento})">
         <p class="kicker">Alfred · Reproducción de una prueba</p>
         <div class="af-caso">
@@ -349,7 +358,7 @@ const alfred=(()=>{
             <h2>${titulo}</h2>
             <p class="bajada">${explicacion}</p>
             <div class="af-opciones">${opciones.map(([label,caso,p])=>`<a href="${ruta(caso,p)}">${label} →</a>`).join("")}
-            ${opciones.length?"":`<a href="${raiz}/${retorno}">${regreso} →</a>`}</div>
+            ${final?`<a href="${destino}">${regreso} →</a>`:""}</div>
             <p class="af-nota">Las opciones reproducen decisiones guardadas de Python con un buzón ficticio.</p>
           </div>
           <div class="af-recibo">
@@ -361,27 +370,40 @@ const alfred=(()=>{
             ${buzon(s)}
           </div>
         </div>
-        <nav class="af-secuencia" aria-label="Pasos de la prueba">
-          ${t.steps.map((e,j)=>`<a href="${ruta(c,e.id)}" ${j===i?'aria-current="step"':""}><small>${numero(j+1)}</small> ${fases[e.action]}</a>`).join("")}
-        </nav>
         <div class="af-paso">
           ${i?`<a class="af-link" href="${ruta(c,t.steps[i-1].id)}">← Paso anterior</a>`:""}
-          <span>${titulos[c]} · Paso ${i+1} de ${t.steps.length}</span>
-          <a class="af-link" href="${ruta("lost-reply","R1")}">Empezar desde la revisión ↺</a>
+          <button type="button" class="af-link" id="af-detalles" aria-expanded="false" aria-controls="af-panel">Detalles y variantes</button>
         </div>
-        <p><a class="af-link" href="${raiz}/${retorno}/decision/6">Permiso de envío →</a> ·
-        <a class="af-link" href="${raiz}/${retorno}/decision/10">Recuperar un justificante →</a></p>
-        ${evidencia(t,s)}
-        <details class="metodo af-variantes"><summary>Explorar las ocho variantes</summary>
+        <div id="af-panel" hidden>
+          <p class="kicker">${titulos[c]}</p>
+          <nav class="af-secuencia" aria-label="Pasos de la prueba">
+            ${t.steps.map((e,j)=>j===i?`<span aria-current="step"><small>${numero(j+1)}</small> ${fases[e.action]}</span>`:`<a href="${ruta(c,e.id)}"><small>${numero(j+1)}</small> ${fases[e.action]}</a>`).join("")}
+          </nav>
+          <a class="af-link" href="${ruta("lost-reply","R1")}">Ver desde el inicio del caso principal ↺</a>
+          <h3>Permiso y justificante</h3>
+          <p>El permiso cubre el texto aprobado y el destinatario previsto. Si cambia el texto, hay que aprobarlo de nuevo. Alfred solo confirma la entrega cuando el justificante coincide con el mensaje, su versión y su destino. Si falta, consulta el buzón antes de plantearse otro envío.</p>
+          ${evidencia(t,s)}
+          <section class="af-variantes"><h3>Ocho variantes</h3>
           <p>Salta al momento en que cambia cada historia. Puedes retroceder para ver cómo se llegó hasta allí.</p>
           <div>${Object.entries(titulos).map(([nombre,texto])=>{
             const h=datosAlfred.casos[nombre];
             const inicio={"lost-reply":"E1","blocked-retry":"E1-again",edited:"M1"}[nombre]||h.steps.at(-1).id;
             return `<a class="af-link" href="${ruta(nombre,inicio)}">${texto} ${flecha}</a>`;
           }).join("")}</div>
-        </details>
-        <a class="af-link af-regreso" href="${raiz}/${retorno}">← ${regreso}</a>
+          </section>
+          <a class="af-link" href="${raiz}/${retorno}">Consultar la arquitectura de Alfred →</a>
+          <button type="button" class="af-link" id="af-cerrar">Cerrar detalles ↑</button>
+        </div>
       </section>`;
+    const boton=$("af-detalles"), panel=$("af-panel");
+    function desplegar(abrir){
+      panel.hidden=!abrir;
+      boton.setAttribute("aria-expanded",abrir);
+      if(!abrir)boton.focus();
+    }
+    boton.onclick=()=>desplegar(panel.hidden);
+    $("af-cerrar").onclick=()=>desplegar(false);
+    panel.onkeydown=boton.onkeydown=e=>{if(e.key==="Escape"&&!panel.hidden)desplegar(false)};
   }
   function mostrar(el,p,args){
     if(args[0]==="aviso")aviso(el,args.slice(1));

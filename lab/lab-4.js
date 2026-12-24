@@ -12,6 +12,19 @@
   const colours = ["#aed5ff","#a0efe2","#c4afff","#d8e1eb"];
   const configs = ["LB","AB","AA"];
   const query = new URLSearchParams(location.search);
+  // Mantener la procedencia al traducir o abrir el otro caso.
+  const fromCard=query.get("desde")==="ficha";
+  const english=document.documentElement.lang==="en";
+  const originLink=document.querySelector(".lab-portfolio");
+  originLink.textContent=fromCard?(english?"← Project overview":"← Ficha del proyecto"):
+    (english?"← All cases":"← Todos los casos");
+  originLink.href=fromCard?(english?"../en/":"../")+"index.html?volver=casos#proyecto/inference-lab":
+    (english?"en.html":"index.html")+"#menu";
+  for(const other of document.querySelectorAll('nav a[href^="lab-"]')){
+    const next=new URL(other.href);
+    next.searchParams.set("desde",fromCard?"ficha":"casos");
+    other.href=next.href;
+  }
   const language = $("language"), target = new URL(language.href);
   const sections = [$("pedidos"),$("muestra"),$("calculo")];
   const active = name => query.get(name) === "1";
@@ -26,6 +39,7 @@
     const state = {day, fit:+added, check:+$("check").checked, repeat:+$("repeat").checked, job};
     for (const d of sections) state[d.id] = +d.open;
     target.search = "";
+    target.searchParams.set("desde",fromCard?"ficha":"casos");
     for(const [k,v] of Object.entries(state)) if(v) target.searchParams.set(k,String(v));
     target.hash = location.hash;
     language.href = target.href;

@@ -260,7 +260,9 @@ function comprobarPartes(f,exigirAmbas=false){
   }
 }
 
+const errorEstudio=$("error13");
 function numerar(){
+  $("study").append(errorEstudio);
   mostrarOrigen();
   const lista=[...$("entries").children];
   $("repeats").replaceChildren();
@@ -524,6 +526,11 @@ const titulos={resumen:"Resumen del estudio",historial:"Historial",nuevo:"Nueva 
   pedidos:"¿Tramitar o revisar?",sql:"Laboratorio SQL"};
 let par=[0,1];
 let filtroPar="cambios";
+let preguntaElegida="", solicitud="", filtroActual="resultados";
+const filtros=["resultados","diferencias","omisiones"];
+for(const b of document.querySelectorAll(".filtersStudy button")){
+  b.onclick=()=>{location.hash=b.dataset.filter};
+}
 function etiqueta(f,i){
   return (i+1)+" · "+f.modelo+(f.esfuerzo==="Sin especificar"?"":" · "+f.esfuerzo)+(f.vuelta>1?" · Intento "+f.vuelta:"");
 }
@@ -828,6 +835,18 @@ function analizarPar(lista){
 function revisar(vista){
   const {filas}=informe;
   const lista=ids.filter(k=>!$("skill").value||preguntas[k][0]===$("skill").value);
+  const blancos=lista.filter(k=>filas.some(f=>omite(f.estados[k]))).length;
+  $("blankCount").textContent=String(blancos);
+  $("verOmisiones").disabled=!blancos;
+  if(!blancos&&vista==="omisiones"){
+    vista="resultados";
+    if(location.hash==="#omisiones"){
+      try{history.replaceState(history.state,"","#resultados")}catch{}
+    }
+  }
+  filtroActual=vista;
+  $("review").dataset.vista=vista;
+  for(const b of document.querySelectorAll(".filtersStudy button"))b.setAttribute("aria-pressed",b.dataset.filter===vista);
   const elegidas=lista.filter(k=>{
     if(vista==="omisiones")return filas.some(f=>omite(f.estados[k]));
     return true;
@@ -836,10 +855,10 @@ function revisar(vista){
     "Resultados · "+lista.length+" preguntas"+($("skill").value?" · "+areas[$("skill").value]:""):titulos[vista];
   $("scope").textContent=vista==="omisiones"?"Aquí aparecen las preguntas que al menos una opción dejó en blanco. Cada omisión suma cero.":
     "Cada acierto vale un punto. Elige un área o una pregunta para saber dónde se equivocó cada modelo.";
-  $("results").hidden=vista!=="resultados";
+  $("results").hidden=vista!=="resultados"||!$("skill").value;
   $("compararPar").hidden=vista!=="diferencias";
-  $("verOmisiones").hidden=vista==="omisiones";
-  $("reglaOmisiones").hidden=vista!=="omisiones";
+
+  $("reglaOmisiones").hidden=blancos>0&&vista!=="omisiones";
   const aviso=$("protocolNotice");
   const mezcla=new Set(filas.map(f=>f.criterio_vacios)).size>1;
   const vacioHistorico=filas.some(f=>f.origen==="archivo" && f.formularios_sin_claves.length);
@@ -868,13 +887,23 @@ function revisar(vista){
   for(const k of visibles){
     const boton=nodo("button",nombrePregunta(k));
     boton.dataset.id=k;
-    boton.onclick=()=>caso(k,seleccion);
+    boton.onclick=()=>{
+      preguntaElegida=k;
+      $("cambioPregunta").textContent="";
+      caso(k,seleccion);
+    };
     $("cases").append(boton);
   }
   $("caseBox").hidden=!visibles.length;
+  const incluida=visibles.includes(preguntaElegida);
+  $("cambioPregunta").textContent="";
+  if(preguntaElegida&&!incluida){
+    $("cambioPregunta").append(preguntaElegida," · ",nodo("span","La pregunta queda fuera del filtro. Retira el filtro para recuperarla."));
+  }
   if(visibles.length){
-    caso(visibles[0],seleccion);
-    $("cases").scrollTop=0;
+    caso(incluida?preguntaElegida:visibles[0],seleccion);
+    const activo=$("cases").querySelector('[aria-pressed="true"]');
+    $("cases").scrollTop=activo.getBoundingClientRect().top-$("cases").getBoundingClientRect().top+$("cases").scrollTop;
   }
 }
 // Estos borradores solo viven en la pestaña, fuera de los JSON y del almacenamiento persistente.
@@ -918,39 +947,49 @@ $("ejemploDesdeAviso").onclick=()=>$("ejemplos").querySelector("button").focus()
 
 function navegar(){
   const hash=location.hash.slice(1);
-  const revision=["resultados","diferencias","omisiones"].includes(hash)&&Boolean(informe);
-  let vista="nuevo";
-  if(documento&&hash==="inicio")vista=hash;
-  if(hash==="historial" || (documento&&hash==="resumen")){
-    vista=hash;
-    cuaderno.mostrar(vista);
-  }
-  if(hash==="pedidos"||hash==="sql")vista=hash;
-  if(informe&&(hash==="metodo"||revision))vista=hash;
-  const editando=vista==="nuevo"&&Boolean(informe);
+  const solicitaEstudio=["inicio","resumen","metodo",...filtros].includes(hash);
+  const mostrarInforme=Boolean(documento)&&solicitaEstudio;
+  const revision=mostrarInforme&&Boolean(informe);
+  const vista=mostrarInforme?"resumen":["historial","pedidos","sql"].includes(hash)?hash:"nuevo";
+  if(!documento&&solicitaEstudio)solicitud=hash;
+  else if(hash!=="historial")solicitud="";
+  const preparado=mostrarInforme||vista==="historial"?cuaderno.mostrar(vista):null;
+  const editando=vista==="nuevo"&&Boolean(documento);
   $("builderTitle").textContent=editando?"Inference Lab · Editar la comparación":"Inference Lab · Crear una comparación";
   $("recalcularEstudio").hidden=!editando;
-  const solicitaEstudio=["inicio","resumen","resultados","diferencias","omisiones","metodo"].includes(hash);
+  $("introEjemplo").hidden=editando;
   $("estudioRequerido").hidden=vista!=="nuevo"||!solicitaEstudio;
-  $("review").dataset.vista=revision?vista:"resultados";
-  $("volverResultados").hidden=vista!=="omisiones";
+  if(hash==="servicios")$("protocol").open=true;
   if(vista==="sql")sqlEstudio.mostrar(documento?.sql??null,Boolean(documento));
   if(vista==="pedidos")pedidosEstudio.mostrar(documento?.pedidos??null,Boolean(documento));
   if(vista==="pedidos"||vista==="sql")restaurarBorrador(vista==="sql"?"SQL":"Pedidos");
   if(vista==="pedidos"||vista==="sql")avanzada.mostrar(vista);
   for(const sec of document.querySelectorAll("main section"))sec.hidden=sec.dataset.vista!==vista;
+  $("review").hidden=!revision;
   if(revision){
-    if(vista==="diferencias")opcionesPar();
-    $("skill").onchange=()=>revisar(vista);
-    revisar(vista);
+    const elegido=filtros.includes(hash)?hash:filtroActual;
+    if(elegido==="diferencias")opcionesPar();
+    $("skill").onchange=()=>revisar(filtroActual);
+    revisar(elegido);
+    if(hash==="metodo")$("metodoEstudio").open=true;
   }
   $("main").focus({preventScroll:true});
-  const destino=document.querySelector('.anterior[data-solicitado="si"]');
-  if(destino && !destino.closest("section").hidden){
-    delete destino.dataset.solicitado;
-    destino.querySelector("summary").focus({preventScroll:true});
-    destino.scrollIntoView({block:"start"});
-  }else window.scrollTo(0,0);
+  if(revision&&(filtros.includes(hash)||hash==="metodo")){
+    const objetivo=hash==="metodo"?$("metodoEstudio").querySelector("summary"):$("pageTitle");
+    const ruta=location.hash;
+    preparado.then(()=>{
+      if($("review").hidden||location.hash!==ruta)return;
+      objetivo.focus({preventScroll:true});
+      objetivo.scrollIntoView({block:"start"});
+    });
+    return;
+  }
+  if(hash==="servicios"){
+    $("protocol").querySelector("summary").focus({preventScroll:true});
+    $("protocol").scrollIntoView({block:"start"});
+    return;
+  }
+  window.scrollTo(0,0);
 }
 // Al editar la comparación general se conservan los módulos de pedidos y SQL.
 const formatoEstudio="inference-lab/estudio-1";
@@ -1030,6 +1069,7 @@ async function generar(datos,abrir=false){
         "Hay respuestas sin evaluar en "+id+". Evalúalas o borra el borrador antes de cambiar de cuestionario.");
     }
   }
+  $("study").append(errorEstudio);
   if(abrir){
     const actuales=[...$("entries").children];
     exigir(!actuales.some(f=>f.hasAttribute("aria-busy")),"Espera a que se carguen las respuestas.");
@@ -1052,8 +1092,13 @@ async function generar(datos,abrir=false){
   filtroPar="cambios";
   $("error13").textContent="";
   portada();
-  if(location.hash==="#inicio")window.dispatchEvent(new Event("hashchange"));
-  else location.hash="inicio";
+  preguntaElegida="";
+  filtroActual="resultados";
+  $("metodoEstudio").open=false;
+  const destino=resultado&&solicitud&&solicitud!=="inicio"?solicitud:"resumen";
+  solicitud="";
+  if(location.hash==="#"+destino)window.dispatchEvent(new Event("hashchange"));
+  else location.hash=destino;
 }
 function serieManual(form,anteriores,formularios,entregas){
   const datos=new FormData(form);
@@ -1085,7 +1130,15 @@ async function guardarBloque(nombre,bloque){
   portada();
 }
 function avisar(err){
-  $("error13").textContent=err.message;
+  if(!$("library").hidden){$("logStatus").textContent=err.message;return}
+  const opcion=/^Opción (\d+)/.exec(err.message);
+  const campo=opcion&&$("entries").children[Number(opcion[1])-1];
+  const aviso=errorEstudio;
+  if(campo){
+    const local=campo.querySelector(".disponible");
+    local.after(aviso);
+  }else $("study").append(aviso);
+  aviso.textContent=err.message;
   const pendiente=$("study").querySelector("textarea[data-pendiente]");
   if(pendiente){delete pendiente.dataset.pendiente;pendiente.focus();}
   else $("error13").focus();
@@ -1098,7 +1151,7 @@ $("study").onsubmit=async e=>{
   }catch(err){avisar(err)}
 };
 $("save").onclick=()=>descargar("estudio.json",JSON.stringify(documento,null,2));
-$("load").onclick=()=>$("studyFile").click();
+$("activarArchivo").onclick=$("load").onclick=()=>$("studyFile").click();
 $("studyFile").onchange=async e=>{
   const file=e.target.files[0];
   e.target.value="";
