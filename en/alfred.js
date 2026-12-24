@@ -142,7 +142,7 @@ const alfred=(()=>{
         </div>
       </section>
       <div class="af-fondo">
-        <section><p class="kicker">Architecture</p><h2>Three entry points</h2>
+        <section class="af-inicios"><p class="kicker">Architecture</p><h2>Three entry points</h2>
           <p>In chat, Codex interprets the request and opens the guides it needs. A schedule can trigger a source review. Mobile requests wait for the computer that holds the authoritative record.</p>
           <details class="metodo"><summary>What is stored, and where?</summary>
           <p>An index points to Markdown records. The conversation loads relevant excerpts. SQLite saves job progress and receipts. The phone sees only records approved for sharing.</p></details>
@@ -172,8 +172,18 @@ const alfred=(()=>{
     return [ruta,index<0?ruta.inicial:index];
   }
   const origen=(r,i)=>`${r.id}/${piezas[i][0]}`;
+  // En una sola columna se pueden leer las dos respuestas a la vez.
+  const dosColumnas=matchMedia("(min-width:941px)");
+  function agruparPreguntas(){
+    for(const pregunta of document.querySelectorAll(".af-inicios > details")){
+      if(dosColumnas.matches)pregunta.setAttribute("name","af-inicios");
+      else pregunta.removeAttribute("name");
+    }
+  }
+  dosColumnas.addEventListener("change",agruparPreguntas);
   function mapa(el,p,args){
     el.innerHTML=ficha(p);
+    agruparPreguntas();
     $("af-ir-mapa").onclick=()=>{
       const mapa=$("af-mapa");
       mapa.tabIndex=-1;

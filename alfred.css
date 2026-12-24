@@ -45,7 +45,21 @@ body:has([data-pagina="alfred"]:not([hidden])){background:radial-gradient(ellips
 .af-titulo h2{margin:0}.af-titulo p{font-size:15px}
 .af-tablero,.af-respuesta{scroll-margin:20px}
 @media(min-width:941px) and (min-height:660px){
-  .af-fondo section:first-child:not(:has(details[open])){position:sticky;top:32px;align-self:start}
+  .af-inicios{
+    position:sticky;
+    top:32px;
+    align-self:start;
+    /* Reservar el espacio de la respuesta evita que el final de la columna empuje el título hacia arriba. */
+    --reserva:38rem;
+    --disponible:calc(100vh - 48px);
+    min-height:min(var(--reserva),var(--disponible));
+    max-height:var(--disponible);
+    overflow-y:auto;
+    overflow-anchor:none;
+  }
+  .af-inicios summary:focus-visible{outline-offset:-2px}
+  @media(max-width:1023px){.af-inicios{--reserva:42rem}}
+  @media(min-width:1360px){.af-inicios{--reserva:34rem}}
 }
 .af-tablero{display:grid;grid-template-columns:1.65fr 1fr;align-items:start;gap:4%}
 .af-red{display:grid;grid-template-columns:30% 42% 28%;height:312px;margin-top:22px;position:relative}
