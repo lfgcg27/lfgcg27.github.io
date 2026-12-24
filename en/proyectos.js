@@ -19,9 +19,9 @@ const proyectos = [
     aportacion: "I chose to compare errors question by question, repeat the test and extend it to orders and billing. I used AI assistance to prepare the cases, develop the code and verify the calculations.",
     limite: "These two runs reuse the same questions at the effort settings requested in Codex. Fresh tasks are needed to see whether the result generalises.",
     enlaces: [
-      ["Watch the 90-second demo", "../lab/en.html?desde=ficha#ejemplo"],
-      ["Inventory · When to review an AI answer", "../lab/lab-1-en.html?desde=ficha"],
-      ["Print shop · How to schedule new orders", "../lab/lab-4-en.html?desde=ficha"],
+      ["Watch the 90-second demo", "../lab/en.html?desde=ficha&v=lab-2412-2#ejemplo"],
+      ["Inventory · When to review an AI answer", "../lab/lab-1-en.html?desde=ficha&v=lab-2412-2"],
+      ["Print shop · How to schedule new orders", "../lab/lab-4-en.html?desde=ficha&v=lab-2412-2"],
       ["View the evaluation code and tests on GitHub", "https://github.com/lfgcg27/inference-lab"]
     ]
   },
