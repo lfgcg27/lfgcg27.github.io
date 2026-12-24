@@ -2,8 +2,8 @@
 main section.opening{min-height:100svh;width:100%;padding:0 6.5% 30px;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
 .openingTop,.begin{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .openingTop{justify-content:space-between;font-size:15px;min-height:100px}
-.openingTop a:not(.menuLink),.begin>a:not(.goLab),#optionsLink{color:#b4d7fa;text-decoration:none}
-.openingTop a:hover,.begin>a:not(.goLab):hover,#optionsLink:hover{text-decoration:underline}
+.openingTop a:not(.menuLink),.begin>a:not(.goLab){color:#b4d7fa;text-decoration:none}
+.openingTop a:hover,.begin>a:not(.goLab):hover{text-decoration:underline}
 .sigil{width:46px;color:white}
 .leadLab{text-align:center;margin:clamp(12px,4svh,125px) auto 0}
 section#portico h1{font-size:clamp(64px,min(10vw,15svh),166px);line-height:1.04;font-weight:510;letter-spacing:-.08em;margin:0 0 24px}
@@ -32,10 +32,8 @@ section#servicios h1{font-size:clamp(38px,5.2vw,80px);letter-spacing:-.06em}
 .choose button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--c);background:linear-gradient(130deg,color-mix(in srgb,var(--c) 13%,#07090e),#0a0c12)}
 .choose button[aria-pressed=true]::after{content:"✓";background:var(--c);color:#05060a;border-color:transparent;font-size:18px}
 .chooser p.choiceNote{font-size:15px;margin-bottom:26px;max-width:none}
-#optionsLink{position:absolute;right:6.5%;top:5%;line-height:42px;font-size:15px}
 .srOnly{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 @media(max-width:900px){
- #optionsLink{top:3.4%;right:6%;font-size:14px}
  .choose{grid-template-columns:1fr;margin:18px 0;gap:12px}
  .choose button{padding:14px 18px;gap:3px}
  .choose button::after{top:15px;right:16px}
@@ -52,7 +50,6 @@ section#servicios h1{font-size:clamp(38px,5.2vw,80px);letter-spacing:-.06em}
  .leadLab p{font-size:17px}
  .welcomeNote{font-size:14px}
  .moreLinks{gap:0 10px}.moreLinks .methodLink{font-size:13px}
- #optionsLink{font-size:13px}
  .openingTop a:not(.menuLink){max-width:15ch;text-align:right}
  section#servicios h1{font-size:35px}
 }
@@ -114,8 +111,6 @@ section.walk h1{font-size:clamp(38px,4.1vw,65px);margin:18px 0 26px;line-height:
  .walk .openingTop a{font-size:13px}
  .orderChoice{gap:8px}
  .tryIt{font-size:15px;padding:11px 12px}
- #scene #cue{flex-wrap:wrap;gap:0 14px;right:60px;font-size:13px}
- #scene #cue a{padding:3px 0}
 }
 @media(max-width:380px){
  .walk .openingTop .menuLink,.openingTop .menuLink{font-size:12px;padding:8px}
@@ -130,4 +125,20 @@ section.walk h1{font-size:clamp(38px,4.1vw,65px);margin:18px 0 26px;line-height:
  section.walk h1{font-size:34px}
  #roundGrid>div:not(.marks){margin:12px 0 4px}
  .walkFoot{padding-top:14px}
+}
+
+#home #optionsLink::after{content:" →"}
+/* Dejar espacio entre las áreas pulsables de los casos y los cuatro enlaces. */
+@media(min-width:901px){
+ #home #tie{--y:min(70%, calc(100% - 274px))}
+}
+@media(max-width:720px){
+ #home #cue{display:grid;grid-template-columns:max-content max-content;gap:0 clamp(12px,4vw,24px);right:calc(5% + 50px);font-size:13px}
+ #home #cue a{padding:7px 0}
+}
+@media(max-width:560px){
+ #home #sql{--y:76.5%}
+}
+@media(max-width:360px){
+ #home #cue{font-size:12px;column-gap:10px}
 }
