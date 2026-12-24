@@ -39,3 +39,5 @@ header.withMenu a:last-child{text-wrap:balance;max-width:22ch}
   .lab-bar{font-size:13px;padding:8px 4%}
   .lab-bar .idioma summary{padding-inline:10px;gap:8px}
 }
+
+html[lang="en"] #glosaPedido[hidden]{display:block}

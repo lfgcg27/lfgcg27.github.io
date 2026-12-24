@@ -2,6 +2,30 @@
 
 (() => {
   const textos = {
+    "Ronda amplia · Comparar los nueve modelos": "Broad round · Compare all nine models",
+    "Regresión · Comprobar conjuntos alternativos de pruebas": "Regression · Check alternative test sets",
+    "Auditoría técnica · Verificar que se reproducen las notas": "Technical audit · Verify that scores can be reproduced",
+    "Doce tipos de tarea × dos versiones = 24 preguntas. Y cambia los datos. Una vuelta repite X e Y. Un ajuste combina modelo y esfuerzo solicitado. Reto puntúa respuestas exactas y Regresión comprueba conjuntos alternativos de pruebas.": "Twelve task types × two versions = 24 questions. Y changes the data. A round repeats X and Y. A setting combines the model and requested effort. Reto scores exact answers and Regression checks alternative test sets.",
+    "Inference Lab · Resultados de la evaluación": "Inference Lab · Evaluation results",
+    "Probé nueve modelos con las mismas 24 preguntas y tres niveles de razonamiento. Aquí puedes verificar cada respuesta.": "I tested nine models on the same 24 questions at three reasoning levels. You can verify each answer here.",
+    "216 preguntas por nivel: 9 modelos × 24. Aquí se comparan medio y alto.": "216 questions per level: 9 models × 24. This compares medium and high effort.",
+    "Comparar dos ajustes de GPT-6.2 Sol": "Compare two GPT-6.2 Sol settings",
+    "Comparé dos ajustes del mismo modelo sobre las mismas 24 preguntas. Cada respuesta exacta vale un punto. En la primera prueba, una respuesta calculó un coste de producción de 90 y el mínimo era 91.": "I compared two settings of the same model on the same 24 questions. Each exact answer earns one point. In the first run, one answer calculated a production cost of 90 when the minimum was 91.",
+    "Puntuaciones de nueve modelos": "Scores for nine models",
+    "Consulta las respuestas guardadas de la primera prueba. Pulsa una cifra para examinar los errores, los blancos y las entregas ausentes.": "Explore saved answers from the first run. Select a score to inspect wrong answers, blanks and missing submissions.",
+    "X e Y plantean las mismas tareas con datos diferentes.": "X and Y use the same tasks with different data.",
+    "Probar el cálculo de las facturas de agua": "Test the water billing calculation",
+    "SQL es la consulta que calcula el importe. Preparé nueve facturas y seis versiones con errores conocidos para comprobar si la IA podía elegir pocas facturas que detectaran todos los errores.": "SQL is the query that calculates the charge. I prepared nine bills and six versions with known faults to see whether AI could pick a small set of bills that catches every fault.",
+    "La factura 6 debería costar 0 €. Una consulta que devuelve 5 € conserva la tarifa antigua.": "Bill 6 should cost €0. A query returning €5 is using the old rate.",
+    "Experimenta con tu propia combinación": "Try your own combination",
+    "Cubre los seis errores con el menor número de facturas y predice bien cada importe. Restablecer recupera la propuesta seleccionada. El botón de la simulación superior solo cambia la factura 6 del ejemplo guardado.": "Cover all six faults with as few bills as possible and predict every amount correctly. Reset reloads the selected proposal. The simulation button above changes only bill 6 in the saved example.",
+    "Más aciertos es mejor. Un cero indica que ninguna respuesta obtuvo un punto.": "More correct answers is better. Zero means no answer earned a point.",
+    "Menos omisiones es mejor. Un cero indica que no se entregó ninguna respuesta en blanco.": "Fewer blanks is better. Zero means no answers were left blank.",
+    "Más aciertos es mejor. Si falta una pregunta en la entrega, el criterio estricto invalida la parte X o Y completa.": "More correct answers is better. Under strict scoring, one missing question invalidates the entire X or Y submission.",
+    "Coinciden todos los campos que exige la solución.": "Every required field matches the answer key.",
+    "La IA incluyó la pregunta y dejó la respuesta en blanco.": "The AI included the question and left the answer blank.",
+    "La entrega no incluye esta pregunta.": "The submission does not include this question.",
+    "La respuesta pierde el punto si falla cualquiera de los campos requeridos.": "An answer loses the point if any required field is wrong.",
     // Explorer overview and navigation
     "Inference Lab · Explorar": "Inference Lab · Explore",
     "Explorar": "Explore",
@@ -311,6 +335,7 @@
       "The numbers show which scenarios catch each fault. You used the minimum of $1 scenarios."],
     [/^Puntuación con formato estricto de (\d+) sobre (\d+)\. Si falta una pregunta en la entrega, se descarta esa parte completa\.$/,
       "Strict-format score of $1 out of $2. A missing question ID invalidates that entire part."],
+    [/^(\d+) preguntas por ajuste$/, "$1 questions per setting"],
     [/^Cada cifra se calcula sobre (\d+) preguntas\. (Menos omisiones es mejor\.|Un tono más oscuro indica más aciertos\.)( El área ocupa posiciones fijas en ambos formularios\.)?$/,
       (_, n, nota, area) => `Each score is based on ${n} questions. ${nota.startsWith("Menos")
         ? "Fewer omissions is better." : "A darker shade indicates more correct answers."}${area

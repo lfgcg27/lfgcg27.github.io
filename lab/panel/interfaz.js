@@ -185,16 +185,24 @@ function comparar() {
     }
     $("matrix").append(tr);
   }
-  $("matrixNote").textContent = "Cada cifra se calcula sobre "+n+" preguntas. "+
-    (medida===1?"Menos omisiones es mejor.":"Un tono más oscuro indica más aciertos.")+
-    (area?" El área ocupa posiciones fijas en ambos formularios.":"");
+  const orientaciones=[
+    "Más aciertos es mejor. Un cero indica que ninguna respuesta obtuvo un punto.",
+    "Menos omisiones es mejor. Un cero indica que no se entregó ninguna respuesta en blanco.",
+    "Más aciertos es mejor. Si falta una pregunta en la entrega, el criterio estricto invalida la parte X o Y completa."
+  ];
+  const etiqueta=area?areas[area]:"Todas las áreas";
+  $("matrixNote").replaceChildren(
+    etiqueta," · ",n+" preguntas por ajuste"," · ",orientaciones[medida]
+  );
   detalle(reto.modelos[elegido][esfuerzo],claves);
 }
 
 function detalle(serie,claves) {
-  const [bien,omisiones,estricto] = contar(serie, claves);
+  const [bien,,estricto] = contar(serie, claves);
+  const ausentes=claves.filter(k=>estado(serie,k)==="missing").length;
+  const blancos=claves.filter(k=>estado(serie,k)==="skip").length;
   $("profile").textContent = elegido+" · "+esfuerzo;
-  $("summary").innerHTML = `<div class="yes"><b>${bien}</b>Aciertos</div><div class="no"><b>${claves.length-bien-omisiones}</b>Errores</div><div class="skip"><b>${omisiones}</b>En blanco</div>`;
+  $("summary").innerHTML = `<div class="yes"><b>${bien}</b>Aciertos</div><div class="no"><b>${claves.length-bien-ausentes-blancos}</b>Errores</div><div class="skip"><b>${blancos}</b>En blanco</div><div class="missing"><b>${ausentes}</b>Sin entregar</div>`;
   $("strictNote").hidden=$("metric").selectedIndex!==2;
   $("strictNote").textContent = "Puntuación con formato estricto de "+estricto+" sobre "+claves.length+". Si falta una pregunta en la entrega, se descarta esa parte completa.";
   $("questions").replaceChildren();
@@ -222,6 +230,12 @@ function pregunta(k,s) {
   $("caseId").textContent = "Reto · "+k+" / "+areas[area];
   $("caseTitle").textContent = tarea(k)[0];
   $("questionIntro").textContent=tarea(k)[1]+(clase==="no"?" "+explicarFallo(k,s.respuestas[k],correcta):"");
+  $("scoringReason").textContent={
+    yes:"Coinciden todos los campos que exige la solución.",
+    no:"La respuesta pierde el punto si falla cualquiera de los campos requeridos.",
+    skip:"La IA incluyó la pregunta y dejó la respuesta en blanco.",
+    missing:"La entrega no incluye esta pregunta."
+  }[clase];
   $("caseModel").textContent = elegido+" · "+esfuerzo+" · "+nombres[clase];
   $("prompt").textContent = enunciado;
   $("comparison").replaceChildren();

@@ -25,9 +25,17 @@ window.idiomaLab=(()=>{
   }
   registrar({"Activar movimiento":"Enable motion","Pausar movimiento":"Pause motion",
     "← Mi estudio":"← My study","← Portada":"← Lab home","← Inicio":"← Home",
+    "← Inicio de Inference Lab":"← Inference Lab home",
+    "Índice de resultados ↗":"Results index ↗",
+    "Volver al paso 1 · Comparar respuestas →":"Back to step 1 · Compare answers →",
+    "Volver al paso 3 · Facturación →":"Back to step 3 · Billing →",
     "Volver al método":"Back to the method","Cerrar":"Close","Otro":"Other"});
   function localizar(url){
     const nombre=url.pathname.split("/").pop();
+    if(/^lab-[14](?:-en)?\.html$/.test(nombre)){
+      url.pathname=url.pathname.slice(0,-nombre.length)+nombre.replace(/(?:-en)?\.html$/,ingles?"-en.html":".html");
+      return url;
+    }
     if(!/^(index|en|parse-or-pause(?:-en)?|comparar|explorar|informe-(ronda|regresion|auditoria))\.html$/.test(nombre))return url;
     if(parejas[nombre]){
       const esIngles=nombre==="en.html"||nombre==="parse-or-pause-en.html";
@@ -115,7 +123,10 @@ window.idiomaLab=(()=>{
     document.documentElement.lang=lang;
     for(const div of document.querySelectorAll(".lab-bar")){
       const volver=div.querySelector(".lab-portfolio");
-      if(volver)volver.href=(ingles?"../en/":"../")+"index.html?v=lab-i18n-1#proyecto/inference-lab";
+      if(volver){
+        volver.textContent=ingles?"← Project overview":"← Ficha del proyecto";
+        volver.href=(ingles?"../en/":"../")+"index.html?v=lab-i18n-1#proyecto/inference-lab";
+      }
       div.querySelector("summary").textContent=ingles?"Select language":"Seleccionar idioma";
       for(const b of div.querySelectorAll("button")){
         if(b.lang===lang)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");

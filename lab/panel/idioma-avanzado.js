@@ -2,6 +2,17 @@
 
 (() => {
   const textos = {
+    "Material complementario · Codex · 22 dic 2026": "Companion material · Codex · 22 Dec 2026",
+    "Los 14 pedidos ficticios incluyen cambios de cantidad, descuentos y portes. Un pedido exacto exige acertar cantidades e importe. La decisión de tramitar se evalúa aparte. Siete pedidos eran aptos y aprobar un pedido con un importe incorrecto es un error crítico.": "The 14 fictional orders include changes in quantities, discounts and shipping costs. An exact order requires correct quantities and totals. The decision to process is graded separately. Seven orders were eligible, and accepting an incorrect total is a critical error.",
+    "Pedido 12 · Comprobar el cobro antes de aprobar": "Order 12 · Check the total before approval",
+    "Decidir si tramitar 18 mensajes": "Decide whether to process 18 messages",
+    "Probar facturas de agua y pagos pendientes": "Test water bills and outstanding payments",
+    "Un cierre es una foto de lo que deben los clientes en una fecha. La IA calcula el saldo, explica incidencias y propone qué cierres repetir para detectar fallos futuros.": "A closing balance records what customers owe on a given date. The AI calculates amounts, investigates discrepancies and suggests which closures to repeat to catch future faults.",
+    "Astra medio eligió los cierres 1, 6 y 9. Dos fallos dan los mismos importes en los tres. Al cambiar el 9 por el 10 aparecen 95 € y 135 €, y ya puedes distinguirlos.": "Astra at medium effort chose closures 1, 6 and 9. Two faults yield the same amounts in all three. Replace 9 with 10 and the amounts become €95 and €135, distinguishing the faults.",
+    "Calcular y revisar 14 pedidos de una distribuidora": "Calculate and review 14 distributor orders",
+    "Revisar la deuda de clientes y localizar errores de cálculo": "Check customer balances and trace calculation errors",
+    "En esta prueba un control puede detectar los 21 fallos y distinguir 230 de 231 pares.": "In this test, a check can detect all 21 faults while distinguishing 230 of 231 pairs.",
+    "Qué significan BC y CF": "What BC and CF mean",
     "Preguntas generales": "General questions",
     "Pedidos": "Orders",
     "Laboratorio SQL": "SQL lab",
@@ -16,7 +27,7 @@
     "Copia retirada. El estudio sigue abierto en esta pestaña.": "Copy removed. The study is still open in this tab.",
     "Estudio retirado del historial.": "Study removed from history.",
     "Sesión temporal. Descarga los estudios que quieras conservar. Puedes volver a añadirlos juntos en otra sesión.": "Temporary session. Download any studies you want to keep. You can import them together in another session.",
-    "Por defecto, los estudios duran hasta que recargues o cierres la pestaña. «Conservar» guarda las respuestas en este navegador y dirección. Usa solo datos ficticios. Descarga una copia para llevarla a otro equipo.": "Studies stay open until you reload or close the tab. “Keep” saves the responses in this browser at this address. Use only synthetic data. Download a copy to use on another device.",
+    "Por defecto, los estudios duran hasta que recargues o cierres la pestaña. «Conservar en este navegador» guarda las respuestas en este navegador y dirección. Usa solo datos ficticios. Descarga una copia para llevarla a otro equipo.": "Studies stay open until you reload or close the tab. “Keep in this browser” saves the responses in this browser at this address. Use only synthetic data. Download a copy to use on another device.",
     "Aún no hay estudios. Genera un informe o añade archivos guardados.": "No studies yet. Generate a report or add saved files.",
     "Actual": "Current",
     "Conservado": "Kept",
@@ -105,8 +116,8 @@
     "BC y CF comparten un fallo al sumar pagos iguales. BC también omite las devoluciones y CF compensa deudas entre facturas.": "BC and CF both add equal payments incorrectly. BC also omits refunds, while CF offsets balances across invoices.",
     "Cambiar el cierre 9 por el 10 →": "Replace close 9 with close 10 →",
     "Volver a la selección del modelo": "Restore the model’s selection",
-    "Otra prueba · 18 pedidos": "Another test · 18 orders",
-    "Otras pruebas · Agua y cobros": "Other tests · Water and payments",
+    "Decidir si tramitar 18 mensajes": "Another test · 18 orders",
+    "Probar facturas de agua y pagos pendientes": "Other tests · Water and payments",
     "Añadir respuestas propias": "Add your own responses",
     "Archivo avanzado · Codex · 22 dic 2026": "Advanced archive · Codex · 22 Dec 2026",
     "Sin prueba avanzada para estas opciones": "No advanced test for these options",
@@ -252,6 +263,7 @@
     [/^(Ambas opciones|Al menos dos opciones) respondieron a (\d+) de (\d+) preguntas\. (?:En esas respuestas, (.+) acertó (\d+) y (.+), (\d+)\. (Consulta abajo las notas y las omisiones\.)|(Consulta «Análisis de errores» para ver el detalle de cada pareja\.))$/, (_, grupo, n, total, a, aciertosA, b, aciertosB, notas, enlace) =>
       (grupo === "Ambas opciones" ? "Both options" : "At least two options") + " answered " + n + " of " + total + " questions. " +
       (enlace ? literal(enlace) : metadatos(a) + " got " + aciertosA + " of those right, and " + metadatos(b) + " got " + aciertosB + " right. " + literal(notas))],
+    [/^Empate entre (.+) y (.+) con (\d+) de (\d+) aciertos\. (?:Los aciertos cambiaron en (\d+) preguntas?\.|(Coincidieron en qué preguntas acertaron\.))$/, (_,a,b,n,total,cambios)=>metadatos(a)+" and "+metadatos(b)+" tied with "+n+" out of "+total+" correct. "+(cambios?"Only one got the answer right on "+cambios+(cambios==="1"?" question.":" questions."):"They got the same questions right.")],
     [/^(?:(.+) obtuvo la mejor nota con|(\d+) configuraciones empataron con) (\d+) de (\d+) aciertos\. (?:Los aciertos cambiaron en (\d+) preguntas?\.|(Coincidieron en qué preguntas acertaron\.))$/, (_, modelo, empatados, nota, total, cambios, mismos) =>
       (modelo ? metadatos(modelo) + " had the highest score with " : empatados + " configurations tied with ") + nota + " of " + total + " correct. " +
       (mismos ? literal(mismos) : "Correctness differed on " + cantidad(cambios, "question.", "questions."))],
@@ -307,7 +319,7 @@
     [/^Falta (\w+) en la respuesta ([PQ])\.$/, "$1 is missing from response $2."],
     [/^Añadido (.+)\. Pulsa «Guardar estudio» para conservar el estudio\.$/, "Added $1. Select “Save study” to keep the study."],
 
-    [/^(Otra prueba · 18 pedidos|Otras pruebas · Agua y cobros) · (.+)$/, (_, titulo, nota) =>
+    [/^(Decidir si tramitar 18 mensajes|Probar facturas de agua y pagos pendientes) · (.+)$/, (_, titulo, nota) =>
       literal(titulo) + " · " + parte(nota)],
     [/^(?:A|B|C|D|E|F) · (?:Ignora|Cobra|Descarta|Elige|Da prioridad|Cuenta|Olvida|Suma|Incluye|Omite) .+$/, metadatos],
     [/^P\d{2} · (?:correcto|cajas|mercancía|portes|decisión|motivos).*$/, metadatos],

@@ -10,17 +10,19 @@ const proyectos = [
     titulo: "Inference Lab",
     categoria: "Evaluación de IA",
     pregunta: "¿Qué esconde un empate a 22/24?",
-    descripcion: "Quería comprobar si subir el esfuerzo de razonamiento de medio a alto corregía los errores del modelo. Le di las mismas 24 preguntas con ambos ajustes y después repetí la prueba.",
+    resumen: "Comparo errores de IA con soluciones verificadas",
+    funcion: "Una herramienta para comparar respuestas de IA y descubrir en qué se equivoca cada modelo.",
+    descripcion: "Quería saber si pedirle a un modelo que razonara más evitaba errores. Le hice las mismas preguntas con dos niveles de razonamiento, comprobé cada respuesta con Python y repetí la prueba. También probé qué ocurre al tramitar pedidos y revisar facturas.",
+    pistaSiguiente: "Comparar errores de IA",
     destacado: true,
     tecnologias: ["Python", "SQLite", "JavaScript"],
     aportacion: "Decidí comparar los errores pregunta a pregunta, repetir la prueba y ampliar la evaluación a pedidos y facturación. Utilicé IA para preparar los casos, desarrollar el código y comprobar los cálculos.",
     limite: "Aquí se muestran dos rondas con las mismas preguntas y los niveles de esfuerzo solicitados en Codex. Hace falta repetir con tareas nuevas para generalizar el resultado.",
     enlaces: [
       ["Abrir Inference Lab", "lab/index.html?v=bi1"],
-      ["Caso de inventario y confianza", "lab/lab-1.html"],
-      ["Caso de la imprenta", "lab/lab-4.html"],
-      ["Examinar las respuestas", "lab/explorar.html?v=bi1#empate"],
-      ["Ver código y pruebas", "https://github.com/lfgcg27/inference-lab"]
+      ["Inventario · Cuándo revisar una respuesta de IA", "lab/lab-1.html"],
+      ["Imprenta · Cómo planificar pedidos nuevos", "lab/lab-4.html"],
+      ["Ver el código de evaluación y las pruebas en GitHub", "https://github.com/lfgcg27/inference-lab"]
     ]
   },
   {
@@ -28,19 +30,25 @@ const proyectos = [
     titulo: "OrderLens",
     categoria: "Automatización y SQL",
     pregunta: "¿Por qué 60 € en ventas aparecen como 100 €?",
-    descripcion: "Una papelería ficticia quiere decidir cuánto invertir en su tienda y en la web. Antes de comparar canales, hay que comprobar por qué el informe suma 40 € más de lo vendido.",
+    resumen: "Compruebo ventas y canales sin duplicar pedidos",
+    funcion: "Una herramienta para comprobar cuánto se ha vendido y por qué canal.",
+    descripcion: "Una papelería ficticia quiere decidir cuánto invertir en la web y en la tienda. Usé Python y SQL para contrastar sus pedidos con los registros de cada canal, contar cada venta una vez y señalar los casos dudosos.",
+    pistaSiguiente: "Cómo evitar ventas duplicadas",
     destacado: true,
     tecnologias: ["Python", "SQLite", "HTTP"],
     aportacion: "Definí cuándo contar una venta y cuándo enviarla a revisión. Separé los conflictos de importe de los de canal. Usé IA para implementar y probar estas reglas en Python y SQL.",
     limite: "Ambos casos usan datos ficticios. Los 40 € de diferencia son un error del informe simulado. La demostración usa resultados guardados de dos pruebas locales con Python y SQLite.",
-    enlaces: [["Ver código y pruebas", "https://github.com/lfgcg27/orderlens"]]
+    enlaces: [["Ver consultas SQL y pruebas en GitHub", "https://github.com/lfgcg27/orderlens"]]
   },
   {
     id: "alfred",
     titulo: "Alfred",
     categoria: "Asistente personal",
     pregunta: "¿Cuándo debe actuar la IA y cuándo parar?",
-    descripcion: "Diseñé un asistente que adapta su forma de trabajar a cada petición. Explora cuándo usa memoria, reparte el trabajo o espera permiso.",
+    resumen: "Diseño permisos y recuperación ante fallos de un asistente",
+    funcion: "Un asistente personal con límites claros sobre qué puede hacer por su cuenta.",
+    descripcion: "Quería delegar tareas y mantener el control sobre los envíos y las compras. Definí qué necesita mi aprobación y probé esas reglas con un buzón simulado y presupuestos ficticios.",
+    pistaSiguiente: "Cómo gestiona permisos un asistente",
     destacado: true,
     tecnologias: ["Codex", "Python", "SQLite", "JavaScript", "n8n"],
     aportacion: "Definí qué podía hacer el asistente por su cuenta y qué requería mi aprobación. Con ayuda de IA preparé una versión didáctica con ejemplos ficticios y pruebas de recuperación tras fallos.",

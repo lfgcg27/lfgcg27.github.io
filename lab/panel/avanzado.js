@@ -84,7 +84,7 @@ const avanzada=(()=>{
     const opciones=lista(), con=opciones.filter(o=>o.perfil);
     if(!con.length)return;
     const div=nodo("div","","avanceResumen");
-    div.append(nodo("h2","Pruebas avanzadas guardadas"),
+    div.append(nodo("h2","Material complementario · Codex · 22 dic 2026"),
       nodo("p",con.length+" de "+opciones.length+" opciones con datos de otra tanda de Codex. Se consultan en esta versión del laboratorio al abrir el estudio. Las notas del archivo se mantienen por separado."));
     for(const {s,perfil:p} of con){
       const r=p.pedidos.resultado, q=p.sql.resultado;
@@ -144,7 +144,7 @@ const avanzada=(()=>{
     const div=nodo("div","","hallazgo");
     const ref=banco.pedidos.P12;
     const v=JSON.parse(banco.perfiles.luna_alto.pedidos.original).P12;
-    div.append(nodo("h2","El pedido que se habría cobrado de menos"),
+    div.append(nodo("h2","Pedido 12 · Comprobar el cobro antes de aprobar"),
       nodo("p","En el pedido 12, Luna calculó bien las cantidades finales y lo aprobó por "+euros(v[3]+v[4])+". El importe correcto era "+euros(ref.total)+". La diferencia de "+euros(ref.total-v[3]-v[4])+" habría pasado sin revisión."),
       nodo("p","Tras los cambios quedan 4, 3 y 5 cajas de cada producto. Con el descuento del 7,5 % y el redondeo por línea, la suma es "+ref.netos.map(euros).join(" + ")+" = "+euros(ref.total)+". El envío es gratis."));
     return div;
@@ -154,8 +154,10 @@ const avanzada=(()=>{
     const v=banco.sql.totales_por_version;
     div.append(nodo("h2","Detectar un fallo y localizarlo son dos pasos distintos"),
       nodo("p","En la incidencia 4 se observaron 140 € en el cierre 9 y 95 € en el 10. Astra con esfuerzo medio admitió otra causa, BC. Esa combinación habría dado "+v.BC[8]+" € en el cierre 9. Solo AC encaja."),
-      nodo("p","En otra pregunta, Astra medio eligió los cierres 1, 6 y 9 para vigilar el sistema. Detectan los 21 programas defectuosos, pero dos dan exactamente los mismos importes. Prueba a cambiar el último cierre."),
-      nodo("p","BC y CF comparten un fallo al sumar pagos iguales. BC también omite las devoluciones y CF compensa deudas entre facturas."));
+      nodo("p","Astra medio eligió los cierres 1, 6 y 9. Dos fallos dan los mismos importes en los tres. Al cambiar el 9 por el 10 aparecen 95 € y 135 €, y ya puedes distinguirlos."),
+      nodo("p","En esta prueba un control puede detectar los 21 fallos y distinguir 230 de 231 pares."));
+    const causas=detalle("Qué significan BC y CF");
+    causas.append(nodo("p","BC y CF comparten un fallo al sumar pagos iguales. BC también omite las devoluciones y CF compensa deudas entre facturas."));
     const valor=nodo("p","","pruebaCierres");
     valor.setAttribute("aria-live","polite");
     const boton=nodo("button","","link13");
@@ -169,7 +171,7 @@ const avanzada=(()=>{
       boton.onclick=()=>pintar(ultimo===9?10:9);
     }
     pintar(9);
-    div.append(valor,boton);
+    div.append(valor,boton,causas);
     return div;
   }
   function mostrar(k){
@@ -179,9 +181,12 @@ const avanzada=(()=>{
     const guardadas=documento?.[k]?.series||[];
     caja.replaceChildren();
     caja.hidden=!opciones.length;
+    $("titulo"+sufijo+"Avanzado").textContent=con.length?
+      (pedidos?"Calcular y revisar 14 pedidos de una distribuidora":"Revisar la deuda de clientes y localizar errores de cálculo"):
+      (pedidos?"Decidir si tramitar 18 mensajes":"Probar facturas de agua y pagos pendientes");
     anterior.open=anterior.dataset.solicitado==="si" || !con.length || guardadas.some(s=>!s.archivo) ||
       [...$("form"+sufijo).querySelectorAll("textarea")].some(t=>t.value.trim());
-    anterior.querySelector("summary").textContent=(pedidos?"Otra prueba · 18 pedidos":"Otras pruebas · Agua y cobros")+
+    anterior.querySelector("summary").textContent=(pedidos?"Decidir si tramitar 18 mensajes":"Probar facturas de agua y pagos pendientes")+
       (guardadas.length?" · "+guardadas.length+(guardadas.length===1?" respuesta guardada":" respuestas guardadas"):" · Añadir respuestas propias");
     if(!opciones.length)return;
     caja.append(nodo("div","Archivo avanzado · Codex · 22 dic 2026","kicker"));
@@ -198,9 +203,8 @@ const avanzada=(()=>{
     }
     if(!con.length)return;
     caja.append(nodo("p",pedidos?
-      "Una distribuidora recibe 14 pedidos con cambios de cantidad, descuentos y portes. ¿Puede la IA calcular el cobro y decidir cuándo hace falta una revisión humana?":
-      "Una empresa quiere saber cuánto le deben sus clientes. Cada cierre indica la deuda en una fecha. La IA calcula 10 cierres, investiga 4 incidencias y elige qué cierres repetir para descubrir futuros fallos."));
-    if(!pedidos)caja.append(nodo("p","Comparamos el programa correcto con 21 versiones defectuosas. Hay 231 parejas posibles entre las 22 versiones. Para localizar un fallo, cada pareja debe dar importes distintos en al menos un cierre elegido."));
+      "Los 14 pedidos ficticios incluyen cambios de cantidad, descuentos y portes. Un pedido exacto exige acertar cantidades e importe. La decisión de tramitar se evalúa aparte. Siete pedidos eran aptos y aprobar un pedido con un importe incorrecto es un error crítico.":
+      "Un cierre es una foto de lo que deben los clientes en una fecha. La IA calcula el saldo, explica incidencias y propone qué cierres repetir para detectar fallos futuros."));
     const rejilla=nodo("div","","comparativa");
     for(const {s,perfil} of con){
       const n=perfil[k], fila=nodo("article","");
@@ -216,6 +220,7 @@ const avanzada=(()=>{
       caja.append(nodo("p","Todas las opciones con datos resolvieron esta prueba. Con esta muestra no podemos saber si subir el esfuerzo mejora el resultado.","acierto"));
     }
     const fuente=detalle("Cómo se hizo la prueba y qué se preguntó");
+    if(!pedidos)fuente.append(nodo("p","Comparamos el programa correcto con 21 versiones defectuosas. Hay 231 parejas posibles entre las 22 versiones. Para localizar un fallo, cada pareja debe dar importes distintos en al menos un cierre elegido."));
     fuente.append(nodo("p","Una respuesta por configuración y tarea, con datos ficticios. El corrector de Python aplicó las mismas reglas a todas. Una respuesta incorrecta cuenta como fallo. Una abstención queda señalada aparte. Un error de conexión no se puntúa."),
       nodo("p","Codex · "+banco.fecha+" · "+banco.version+". Modelo y esfuerzo solicitados, sin confirmación independiente del modelo efectivo. Esta tanda es distinta de la prueba general. Las respuestas avanzadas se leen del archivo local de la aplicación al reabrir el estudio y no se copian al JSON."),
       nodo("pre",banco.preguntas[k]),nodo("small","Cuestionario · SHA-256 "+con[0].perfil[k].cuestionario_sha256));

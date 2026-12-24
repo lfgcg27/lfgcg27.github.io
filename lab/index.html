@@ -26,14 +26,15 @@
  <section id="portico" class="opening" data-vista="bienvenida">
   <div class="openingTop"><span class="sigil"><svg viewBox="0 0 46 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
      <path d="M2 14C12 14 12 3 22 3S34 14 44 14"/><path d="M2 22C12 22 12 11 22 11S34 22 44 22" stroke="#a8d7ff"/><path d="M2 30C12 30 12 19 22 19S34 30 44 30" stroke="#b09af8"/>
-    </svg></span><a class="menuLink" href="comparar.html">Crear mi estudio →</a></div>
+    </svg></span></div>
   <div class="leadLab">
    <h1>Inference <span>Lab</span></h1>
    <p>Compara respuestas de IA con soluciones comprobadas en Python. Descubre qué errores oculta la nota y cuándo conviene pedir una revisión humana.</p>
+   <p>El recorrido compara dos ajustes de IA, revisa un pedido y comprueba una factura.</p>
    <div class="entry"><a class="goLab" href="#ejemplo">Ver la demo en tres pasos <span>→</span></a>
-    <a class="setup" href="#servicios">Traer respuestas de mis chats <span>→</span></a></div>
+    </div>
    <p class="aporta">Me propuse averiguar qué errores oculta una nota y elegí llevar la comparación a pedidos y facturación. Usé IA para preparar los casos, desarrollar el código y comprobar los cálculos.</p>
-   <div class="moreLinks"><a class="methodLink" href="lab-1.html">Caso de inventario y confianza →</a><a class="methodLink" href="lab-4.html">Caso de la imprenta →</a><a class="methodLink" href="#menu">Explorar ejemplos →</a><a class="methodLink" href="explorar.html#metodo">Cómo medimos ↗</a></div>
+   <div class="moreLinks"><a class="methodLink" href="#menu">Explorar casos guardados →</a><a class="methodLink" href="comparar.html">Crear una comparación →</a><a class="methodLink" href="#servicios">Traer respuestas de mis chats →</a></div>
   </div>
   <svg id="ribbons" viewBox="0 0 1440 410" preserveAspectRatio="none" aria-hidden="true">
    <defs>
@@ -42,15 +43,15 @@
    </defs>
    <g id="trazos" fill="none" stroke="url(#tinta)"></g>
   </svg>
-  <p class="welcomeNote">Demostración con respuestas guardadas. Acceso libre, sin cuenta.</p>
+  <p class="welcomeNote">Respuestas guardadas. Puedes ver la demo sin cuenta y sin aportar datos.</p>
  </section>
  <section class="walk" id="ejemplo" data-vista="ejemplo" hidden>
-  <div class="openingTop"><a class="menuLink" href="#portico">← Portada</a><a href="#menu">Explorar ejemplos →</a></div>
+  <div class="openingTop"><a class="menuLink" href="#portico">← Inicio de Inference Lab</a><a href="#menu">Explorar ejemplos →</a></div>
   <div class="walkBody">
    <div>
     <p class="step">01 / 03 &nbsp; Evaluación de modelos</p>
-    <h1>Misma nota. ¿Mismos errores?</h1>
-    <p>GPT-6.2 Sol respondió a las mismas 24 preguntas con dos niveles de esfuerzo. Una pedía asociar pagos a facturas. Python comprobó cada respuesta.</p>
+    <h1>Inference Lab · Comparar respuestas de IA</h1>
+    <p>Probé dos niveles de razonamiento del mismo modelo para ver si evitaba errores. Le hice las mismas preguntas a GPT-6.2 Sol y comprobé cada respuesta con Python. Aquí puedes ver las respuestas guardadas.</p>
     <p id="roundStory" role="status"></p>
    </div>
    <div class="evidence">
@@ -60,16 +61,15 @@
     <button class="tryIt" id="roundToggle"></button>
    </div>
   </div>
-  <div class="walkFoot"><a id="roundDetails" href="explorar.html#empate">Inspeccionar las respuestas ↗</a><a class="goLab" href="#reserva">Decidir sobre un pedido <span>→</span></a></div>
+  <div class="walkFoot"><a id="roundDetails" href="explorar.html#empate">Inspeccionar las respuestas ↗</a><a class="goLab" href="#reserva">Ver qué pasa si un error confirma un pedido <span>→</span></a></div>
  </section>
  <section class="walk" id="reserva" data-vista="reserva" hidden>
-  <div class="openingTop"><a class="menuLink" href="#portico">← Portada</a><a href="#ejemplo">← Anterior</a></div>
+  <div class="openingTop"><a class="menuLink" href="#portico">← Inicio de Inference Lab</a><a href="#ejemplo">← Paso 1 · Comparar respuestas</a></div>
   <div class="walkBody">
    <div>
     <p class="step">02 / 03 &nbsp; Automatización de pedidos</p>
-    <h1>¿Confirmarías esta reserva?</h1>
-    <p>Un proveedor de bebidas recibe este mensaje. Tiene el código de producto, la cantidad y el precio por caja.</p>
-    <p id="orderStory" role="status">Si aceptáramos cada mensaje en que Sol rellenó esos tres campos, confirmaríamos <strong>3 pedidos por error</strong> entre los 18 mensajes ficticios.</p>
+    <h1>Pedidos · Distinguir una solicitud condicional de un pedido firme</h1>
+    <p>En otra prueba de Inference Lab comprobé con 18 mensajes ficticios si una IA sabía pedir revisión aunque pudiera rellenar producto, cantidad y precio. Lee la reserva y decide qué harías.</p>
    </div>
    <div class="evidence">
     <p class="source">Mensaje de cliente · O06</p>
@@ -78,18 +78,20 @@
      <button class="tryIt" data-choice="aceptar" aria-pressed="false">Reservar ya</button>
      <button class="tryIt" data-choice="revisar" aria-pressed="false">Revisar primero</button>
     </div>
+    <p id="orderStory" role="status"></p>
+    <details><summary>Ver el resultado sin elegir</summary><p>«Si queda stock» exige comprobar existencias. La simulación que solo comprueba campos aceptaría 13 mensajes y 3 serían incorrectos. Luna y Sol tramitaron los 10 pedidos firmes y enviaron 8 a revisión.</p></details>
     <p class="key">En esta prueba, Luna y Sol identificaron los 10 pedidos firmes y dejaron 8 mensajes para revisión. Hace falta probar con mensajes nuevos para estimar el riesgo.</p>
    </div>
   </div>
   <div class="walkFoot"><a href="parse-or-pause.html">Comparar las decisiones ↗</a><a class="goLab" href="#factura">Comprobar una factura <span>→</span></a></div>
  </section>
  <section class="walk" id="factura" data-vista="factura" hidden>
-  <div class="openingTop"><a class="menuLink" href="#portico">← Portada</a><a href="#reserva">← Anterior</a></div>
+  <div class="openingTop"><a class="menuLink" href="#portico">← Inicio de Inference Lab</a><a href="#reserva">← Paso 2 · Revisar un pedido</a></div>
   <div class="walkBody">
    <div>
     <p class="step">03 / 03 &nbsp; Control de calidad SQL</p>
-    <h1>¿Cómo detectar un cobro indebido?</h1>
-    <p>Una tarifa de agua bajó de 5 € a 0 €. Sol eligió tres facturas para probar el cálculo. Una de ellas comprueba que se aplique la nueva tarifa.</p>
+    <h1>Facturación · Comprobar si una prueba descubre un cobro incorrecto</h1>
+    <p>Preparé seis versiones con errores conocidos (A–F) del cálculo de una factura de agua. Sol eligió tres facturas y predijo sus importes. Python comprobó cada predicción y qué errores encontraría cada factura.</p>
     <p id="billStory" role="status"></p>
     <details class="contribution">
      <summary>Mi aportación al proyecto</summary>
@@ -105,13 +107,14 @@
     <p class="key">Python ejecutó seis consultas defectuosas en SQLite. Comparamos las predicciones con los resultados guardados.</p>
    </div>
   </div>
-  <div class="walkFoot"><a href="explorar.html#laboratorio">Examinar la prueba SQL ↗</a><a class="goLab" href="comparar.html">Crear mi estudio <span>→</span></a></div>
+  <p>Antes de automatizar, reviso qué errores cambian una decisión y qué comprobación puede detectarlos.</p>
+  <div class="walkFoot"><a href="../index.html#proyecto/inference-lab">Volver al proyecto →</a><a href="explorar.html#laboratorio">Examinar la prueba SQL ↗</a><a class="goLab" href="comparar.html">Probar otra comparación <span>→</span></a></div>
  </section>
  <section id="servicios" class="opening" data-vista="servicios" hidden>
-  <div class="openingTop"><a class="menuLink" href="#portico">← Portada</a><a href="#menu">Explorar ejemplos →</a></div>
+  <div class="openingTop"><a class="menuLink" href="#portico">← Inicio de Inference Lab</a><a href="#menu">Explorar ejemplos →</a></div>
   <div class="chooser">
-   <h1>¿Qué servicios usas?</h1>
-   <p>Elige uno o varios para tenerlos a mano en «Crear mi estudio». Copia las mismas preguntas en cada chat y pega aquí sus respuestas para compararlas.</p>
+   <h1>Preparar una comparación con mis chats</h1>
+   <p>Tú copias las preguntas y pegas las respuestas. Esta página prepara accesos para los chats que elijas. También puedes continuar con ejemplos guardados.</p>
    <div class="choose" role="group" aria-label="Elige uno, varios o ninguno">
     <button type="button" aria-pressed="false" data-app="chatgpt"><b>ChatGPT</b><span>Añadir un acceso para pegar respuestas de ChatGPT.</span></button>
     <button type="button" aria-pressed="false" data-app="gemini"><b>Gemini</b><span>Añadir un acceso para pegar respuestas de Gemini.</span></button>
@@ -126,11 +129,11 @@
   <span id="menu"></span>
   <div id="scene">
    <canvas id="waves" aria-hidden="true"></canvas>
-   <a class="menuLink" href="#portico">← Portada</a>
+   <a class="menuLink" href="#portico">← Inicio de Inference Lab</a>
    <a id="optionsLink" href="#servicios">Elegir servicios</a>
    <div id="intro">
-    <h1>¿En qué falla<br>cada IA?</h1>
-    <p>En la primera ronda de Codex, <b>7 de 9 modelos</b> sumaron más aciertos con esfuerzo alto que con medio. Parte de la mejora vino de dejar menos preguntas en blanco.</p>
+    <h1>Casos de Inference Lab</h1>
+    <p>Elige una tarea para ver qué hizo la IA y cómo comprobé sus respuestas.</p>
    </div>
    <a class="place" id="findings" href="explorar.html#empate">
     <span class="pin"></span><span class="copy">
@@ -163,6 +166,7 @@
    <div id="cue"><a href="#ejemplo">Ejemplo en 90 s →</a><a href="comparar.html">Abrir estudio ↗</a><a href="explorar.html#metodo">Cómo medimos ↗</a></div>
    <button id="still" aria-label="Pausar movimiento"></button>
   </div>
+ <div class="moreLinks caseLinks"><a class="methodLink" href="lab-1.html">Inventario · Revisar el balance de un almacén →</a><a class="methodLink" href="lab-4.html">Imprenta · Planificar con una sola máquina →</a><a class="methodLink" href="explorar.html#inicio">Resultados y método de la evaluación →</a></div>
  </section>
 </main>
 </body>

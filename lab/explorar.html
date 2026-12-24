@@ -135,16 +135,16 @@ dialog{background:#11151e}
  <section id="home" data-vista="inicio">
   <div id="scene">
    <canvas id="waves" aria-hidden="true"></canvas>
-   <a class="menuLink" href="index.html">← Portada</a>
+   <a class="menuLink" href="index.html">← Inicio de Inference Lab</a>
    <div id="intro">
-    <h1>¿Ayuda pedir<br>más esfuerzo?</h1>
-    <p>En la primera ronda de Codex, <b>7 de 9 modelos</b> sumaron más aciertos con esfuerzo alto que con medio. Dos empataron.</p>
+    <h1>Inference Lab · Resultados de la evaluación</h1>
+    <p>Probé nueve modelos con las mismas 24 preguntas y tres niveles de razonamiento. Aquí puedes verificar cada respuesta.</p>
    </div>
    <a class="place" id="findings" href="#modelos">
     <span class="pin"></span><span class="copy">
      <span class="label">Resultados <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
      <strong><span id="med"></span><i>→</i><span id="high"></span></strong>
-     <span class="explain">Aciertos sobre 216 al pasar de medio a alto.</span>
+     <span class="explain">216 preguntas por nivel: 9 modelos × 24. Aquí se comparan medio y alto.</span>
     </span>
    </a>
    <a class="place" id="how" href="#metodo">
@@ -173,14 +173,15 @@ dialog{background:#11151e}
   </div>
  </section>
  <section data-vista="empate" id="pairing" hidden>
-    <div class="backline"><a class="menuLink" href="index.html">← Portada</a><a id="returnRound" href="index.html#ejemplo">Volver al recorrido →</a></div>
+    <div class="backline"><a class="menuLink" href="index.html">← Inicio de Inference Lab</a><a id="returnRound" href="index.html#ejemplo">Volver al paso 1 · Comparar respuestas →</a></div>
    <div class="over">GPT-6.2 Sol · Prueba en Codex</div>
-   <h1>La misma nota, distintos errores</h1>
-   <p class="sub">¿Merece la pena pedirle a la IA que razone más? Probamos el mismo modelo con esfuerzo medio y alto. Le dimos 24 preguntas, desde planificar la producción de una fábrica hasta predecir qué hará un programa.</p>
+   <h1>Comparar dos ajustes de GPT-6.2 Sol</h1>
+   <p class="sub">Comparé dos ajustes del mismo modelo sobre las mismas 24 preguntas. Cada respuesta exacta vale un punto. En la primera prueba, una respuesta calculó un coste de producción de 90 y el mínimo era 91.</p>
    <div class="turns" role="group" aria-label="Vuelta del estudio">
     <button aria-pressed="true" id="firstTurn">Primera prueba</button>
     <button aria-pressed="false" id="secondTurn">Segunda prueba · mismas preguntas</button>
    </div>
+   <h2 id="turnTitle">La misma nota, distintos errores</h2>
    <div class="readout">
     <div id="traces" aria-label="Aciertos por nivel de esfuerzo"></div>
     <p id="turnSummary" aria-live="polite"></p>
@@ -202,27 +203,28 @@ dialog{background:#11151e}
    <div class="jumps"><a class="link" href="#metodo">Cómo se puntúa →</a><a class="link" href="#modelos">Ver los nueve modelos →</a><a class="link" href="comparar.html">Crear mi estudio →</a></div>
  </section>
   <section data-vista="modelos" hidden>
-    <div class="backline"><a class="menuLink" href="index.html">← Portada</a><a href="#inicio">Resumen del ejemplo ↗</a></div>
+    <div class="backline"><a class="menuLink" href="index.html">← Inicio de Inference Lab</a><a href="#inicio">Índice de resultados ↗</a></div>
     <div class="over">24 preguntas · Primera prueba en Codex</div>
-    <h1>¿Qué cambia al pedir más razonamiento?</h1>
-    <p class="sub">La tabla reúne las primeras respuestas guardadas a 24 preguntas sintéticas por ajuste de Codex. <strong>Siete de los nueve modelos sumaron más aciertos en alto que en medio.</strong> Pulsa una cifra para examinar los errores y las omisiones. <a href="#metodo">Cómo hicimos la prueba</a></p>
+    <h1>Puntuaciones de nueve modelos</h1>
+    <p class="sub">Consulta las respuestas guardadas de la primera prueba. Pulsa una cifra para examinar los errores, los blancos y las entregas ausentes. <a href="#metodo">Cómo hicimos la prueba</a></p>
     <div class="filters">
       <label>Área <select id="area"><option value="">Todas las áreas</option></select></label>
       <label>Mostrar <select id="metric"><option>Aciertos</option><option>Preguntas en blanco</option><option>Aciertos con formato estricto</option></select></label>
       <button class="link" id="resetFilters">Restablecer</button>
     </div>
+    <p id="matrixNote" role="status"></p>
     <div class="columns">
       <article class="card">
         <table class="matrix">
           <thead><tr><th>Modelo solicitado</th><th>Bajo</th><th>Medio</th><th>Alto</th></tr></thead>
           <tbody id="matrix"></tbody>
         </table>
-        <p class="note" id="matrixNote"></p>
       </article>
       <article class="card" id="selection">
         <div class="over">Elige una pregunta para ver la corrección</div>
         <h2 id="profile" aria-live="polite"></h2>
         <div class="summary" id="summary"></div>
+        <p class="note">X e Y plantean las mismas tareas con datos diferentes.</p>
         <div id="questions"></div>
         <div class="legend"><span class="yes">Acierto</span><span class="no">Error</span><span class="skip">En blanco</span><span class="missing">Sin entregar</span></div>
         <p class="note" id="strictNote"></p>
@@ -240,14 +242,14 @@ dialog{background:#11151e}
   </section>
 
   <section data-vista="laboratorio" hidden>
-    <div class="backline"><a class="menuLink" href="index.html">← Portada</a><a href="index.html#factura">Volver al recorrido →</a></div>
+    <div class="backline"><a class="menuLink" href="index.html">← Inicio de Inference Lab</a><a href="index.html#factura">Volver al paso 3 · Facturación →</a></div>
     <div class="over">Laboratorio SQL · Facturación</div>
-    <p><a class="link" href="comparar.html#sql">Probar facturación y cobros con mi modelo ↗</a></p>
-    <h1>¿Cómo detectar un cobro indebido?</h1>
-    <p class="sub">Una compañía de agua calcula las facturas con una consulta SQL. Preparamos nueve ejemplos de facturas y seis versiones defectuosas de esa consulta. ¿Cuántas facturas tendría que revisar la IA para detectar los seis fallos?</p>
+    <h1>Probar el cálculo de las facturas de agua</h1>
+    <p class="sub">SQL es la consulta que calcula el importe. Preparé nueve facturas y seis versiones con errores conocidos para comprobar si la IA podía elegir pocas facturas que detectaran todos los errores.</p>
     <div class="sqlStory">
      <div>
       <h2>¿Cobrarías 5 € o nada?</h2>
+      <p>La factura 6 debería costar 0 €. Una consulta que devuelve 5 € conserva la tarifa antigua.</p>
       <p>El día 10 hay que facturar dos contadores. El primero acaba de darse de baja. En el segundo, una nueva tarifa de 0 € sustituye a la de 5 €. <strong>Ese día no hay nada que cobrar.</strong></p>
       <p><strong>A Sol le bastaron tres facturas.</strong> En la nº 6 predijo 0 €. Si el programa cobra 5 €, sabemos que está aplicando la tarifa antigua.</p>
       <button id="switch">Simular que Sol espera cobrar 5 €</button>
@@ -259,6 +261,7 @@ dialog{background:#11151e}
       <div class="figurebottom">Izquierda · Factura e importe previsto en euros. Cada línea señala un fallo que descubriría esa factura.</div>
      </article>
     </div>
+    <p><a class="link" href="comparar.html#sql">Probar facturación y cobros con mi modelo ↗</a></p>
     <p class="takeaway"><strong>Una buena prueba admite varias soluciones.</strong> Hay 15 tríos de facturas que descubren los seis fallos. En los dos ejercicios SQL, aceptar solo la primera combinación mínima por orden numérico habría descartado <strong>4 de 14</strong> soluciones válidas. Al incluir también Python, automatización y negocio, habríamos rechazado <strong id="rejected"></strong>.</p>
     <details class="details-extra">
      <summary>¿Cómo sabemos qué fallos detecta cada prueba?</summary>
@@ -266,8 +269,8 @@ dialog{background:#11151e}
      <p>El fallo B cobra también la tarifa que termina justo ese día. El F ignora las cuotas de cero y recupera una antigua. Si descartamos la prueba 6, las otras dos no detectan B ni F.</p>
     </details>
     <details class="details-extra" id="sqlEditor">
-     <summary>Experimentar con otras soluciones y editar las pruebas</summary>
-     <p>Este editor es independiente del ejemplo anterior. Elige una propuesta de la IA y cambia un importe. Intenta detectar los seis fallos con solo tres pruebas. Puedes recuperar la propuesta original con «Restablecer».</p>
+     <summary>Experimenta con tu propia combinación</summary>
+     <p>Cubre los seis errores con el menor número de facturas y predice bien cada importe. Restablecer recupera la propuesta seleccionada. El botón de la simulación superior solo cambia la factura 6 del ejemplo guardado.</p>
     <div class="columns">
       <article class="card">
         <div class="row"><label for="preset">Propuesta de la IA</label><button class="link" id="restore">Restablecer</button></div>
@@ -295,11 +298,12 @@ dialog{background:#11151e}
   </section>
 
   <section data-vista="metodo" hidden>
-    <div class="backline"><a class="menuLink" href="index.html">← Portada</a><a href="#inicio">Resumen del ejemplo ↗</a></div>
+    <div class="backline"><a class="menuLink" href="index.html">← Inicio de Inference Lab</a><a href="#inicio">Índice de resultados ↗</a></div>
     <div class="over">Método · Reto</div>
     <h1>¿De dónde sale cada puntuación?</h1>
     <p class="sub">Usamos las mismas preguntas en cada ajuste y calculamos las soluciones con Python. El informe muestra la nota, qué preguntas falló cada ajuste y cuáles quedaron sin respuesta.</p>
-    <p class="files"><a href="informe-ronda.html">Datos de la ronda</a> · <a href="informe-regresion.html">Pruebas con soluciones alternativas</a> · <a href="informe-auditoria.html">Auditoría técnica</a></p>
+    <p>Doce tipos de tarea × dos versiones = 24 preguntas. Y cambia los datos. Una vuelta repite X e Y. Un ajuste combina modelo y esfuerzo solicitado. Reto puntúa respuestas exactas y Regresión comprueba conjuntos alternativos de pruebas.</p>
+    <p class="files"><a href="informe-ronda.html">Ronda amplia · Comparar los nueve modelos</a> · <a href="informe-regresion.html">Regresión · Comprobar conjuntos alternativos de pruebas</a> · <a href="informe-auditoria.html">Auditoría técnica · Verificar que se reproducen las notas</a></p>
     <details class="below"><summary>Qué decidí evaluar y cómo utilicé la IA</summary>
       <p>Quería saber cuándo merece la pena aumentar el esfuerzo de un modelo. Decidí conservar los errores por pregunta y añadir casos de pedidos y facturación para ver qué consecuencias tenían. Usé IA para desarrollar el código, preparar los casos y verificar los cálculos.</p>
     </details>
@@ -374,7 +378,7 @@ python -m unittest -q</pre>
   <form method="dialog"><button class="remove" aria-label="Cerrar">×</button></form>
   <div class="over" id="caseId"></div><h2 id="caseTitle"></h2>
   <p id="caseModel"></p>
-  <p id="questionIntro"></p><div id="comparison"></div>
+  <p id="scoringReason"></p><p id="questionIntro"></p><div id="comparison"></div>
   <details><summary>Enunciado original</summary><pre id="prompt"></pre></details>
 </dialog>
 

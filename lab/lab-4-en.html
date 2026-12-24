@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A three-minute print job changes how two schedules compare. Explore twelve simulated days and see what happens when one set of plans is repeated.">
-<title>Three minutes to spare · Inference Lab</title>
+<title>Schedule jobs in a print shop · Inference Lab</title>
 <link rel="alternate" hreflang="es" href="lab-4.html">
 <link rel="stylesheet" href="panel/bienvenida.css">
 <link rel="stylesheet" href="lab-1.css">
@@ -17,17 +17,17 @@
 <body class="portada">
 <a class="skip" href="#main">Skip to the case study</a>
 <main id="main">
-<header class="lab-bar"><a class="lab-portfolio" href="en.html?v=bi1#portico">← Inference Lab</a>
+<header class="lab-bar"><a class="lab-portfolio" href="en.html?v=bi1#portico">← Inference Lab home</a>
 <details class="idioma"><summary>Select language</summary><div class="opciones-idioma"><a id="language" href="lab-4.html" lang="es" hreflang="es">Español</a><span lang="en" aria-current="true">English</span></div></details></header>
 <div class="case-intro split">
 <div class="opening-copy">
 <p class="kicker">Print scheduling</p>
-<h1><span>Three minutes</span> to spare.</h1>
+<h1>Inference Lab · Schedule jobs in a print shop</h1><p class="lead">I compared AI schedules with the best schedule computed by a program for 12 fictional days. I wanted to see whether switching models or asking for more reasoning helped finish higher-value jobs on time.</p><h2>Day 12 · Three minutes to spare</h2>
 <p class="lead">A print shop has one press and four jobs. An AI model suggests stopping at minute 7. Is there time to print one more job?</p>
 <p>Each on-time job earns points. The model chose to print B and D. By the time D finishes, job C is ready. It uses the same paper, takes three minutes and earns 40 points if it finishes by minute 10.</p>
 </div>
 <div class="card proof" id="proof">
-<div class="pair"><span class="kicker">AI schedule · Day 12 of 12</span><b class="ticks" aria-hidden="true"><i></i><i></i><i></i></b></div>
+<div class="pair"><span class="kicker" id="proof-label">Saved Astra plan · low effort</span><b class="ticks" aria-hidden="true"><i></i><i></i><i></i></b></div>
 <div class="scoreline"><strong id="earned">103</strong> <span>of 143 possible points</span></div>
 <div class="sample" aria-hidden="true">
 <div class="time"><span>0</span><span>2</span><span>5</span><span>7</span><span>10</span></div>
@@ -54,7 +54,7 @@
 </div>
 </section>
 <section id="comparar" aria-labelledby="compare">
-<h2 id="compare">How much value did each plan capture?</h2>
+<h2 id="compare">How much value did each plan capture?</h2><p>Read the results in three steps. Compare Luna and Astra at the same effort, then both Astra settings, then apply the correction. Day 12 illustrates the calculation: 103 points out of 143 is 72.03% of the maximum. A positive difference favours the second schedule.</p>
 <p>We computed the highest possible score for each day. On day 12 the original plan earned 103 out of 143 points, or 72.03%. The chart averages these percentages across all twelve days, giving each day equal weight.</p>
 <div class="panelgrid">
 <div class="card aggregate">

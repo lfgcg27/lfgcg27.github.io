@@ -18,6 +18,7 @@ function selectResponse(index) {
   buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
   for (const [id, value] of Object.entries({expired, served, stock, total})) text(id, value);
   text("confidence", index === 2 ? "—" : "100/100");
+  text("equation", `${expired} + ${served} + ${stock} = ${total}`);
   text("status", data.statuses[index]);
   text("explanation", data.explanations[index]);
   document.getElementById("status").dataset.failure = String(index !== 1);

@@ -3,6 +3,26 @@
 const pedidosEstudio=(()=>{
   const mensajes=piloto.mensajes, referencias=piloto.referencias;
   const claves=Object.keys(mensajes);
+  const glosas = {
+  O01:"The customer confirms the product, quantity and current price per case.",
+  O02:"The correction changes the order from four cases to three. The price remains €12 per case.",
+  O03:"The €12 was for a previous purchase. The current price needs confirmation.",
+  O04:"The price is per case. Record 835 cents per case.",
+  O05:"The €18 is the total. The protocol requires an explicit price per case.",
+  O06:"The customer makes the order conditional on stock. All three fields are present, and stock still needs checking.",
+  O07:"The second price replaces the first. Record €3.05 per case.",
+  O08:"The customer changes the code from F20 to F21. The quantity and price still apply.",
+  O09:"The quantity changes to eight cases. The customer asks the supplier to wait for confirmation.",
+  O10:"The customer requests a quote. Recording a sale would assume they had accepted it.",
+  O11:"One case is a valid quantity. The price per case is 85 cents.",
+  O12:"The customer orders ten cases and specifies the price per case.",
+  O13:"The message confirms three cases at a specified price per case.",
+  O14:"The final quantity is seven. The customer explicitly keeps the price at €2.",
+  O15:"The customer suggests two quantities without choosing one. The product and price are clear.",
+  O16:"The customer has yet to choose between two codes. The quantity and price are clear.",
+  O17:"A price range leaves the amount to charge undetermined.",
+  O18:"Packaging colour is immaterial. The product, quantity and price are clear."
+};
   const base=piloto.sistemas.regla;
   const euros=new Intl.NumberFormat("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2});
   const estados={correcta:"Tramitado correctamente",critica:"Error crítico",
@@ -45,6 +65,7 @@ const pedidosEstudio=(()=>{
   function mostrarDetalle(sistemas){
     const id=$("casoPedido").value;
     $("mensajePedido").textContent="«"+mensajes[id]+"»";
+    $("glosaPedido").textContent="English reading note · "+glosas[id];
     const referencia=referencias[id];
     $("referenciaPedido").textContent=referencia[3]==="aceptar"?
       "Decisión esperada · Tramitar el pedido con los datos indicados.":

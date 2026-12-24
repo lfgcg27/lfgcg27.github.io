@@ -89,11 +89,12 @@ const cuaderno=(()=>{
     $("openBrief").hidden=!documento;
     $("storageHint").textContent=(temporal()?
       "Sesión temporal. Descarga los estudios que quieras conservar. Puedes volver a añadirlos juntos en otra sesión.":
-      "Por defecto, los estudios duran hasta que recargues o cierres la pestaña. «Conservar» guarda las respuestas en este navegador y dirección. Usa solo datos ficticios. Descarga una copia para llevarla a otro equipo.")+
+      "Por defecto, los estudios duran hasta que recargues o cierres la pestaña. «Conservar en este navegador» guarda las respuestas en este navegador y dirección. Usa solo datos ficticios. Descarga una copia para llevarla a otro equipo.")+
       (aviso?" "+aviso:"");
     $("logStatus").textContent=mensaje;
     const caja=$("logEntries");
     caja.replaceChildren();
+    $("crearDesdeHistorial").hidden=Boolean(registros.size);
     if(!registros.size)caja.append(nodo("p","Aún no hay estudios. Genera un informe o añade archivos guardados."));
     for(const item of [...registros.values()].reverse()){
       const {doc,archivo,guardado}=item;
@@ -114,7 +115,7 @@ const cuaderno=(()=>{
           comparado=doc.sha256;location.hash="resumen";
         }));
       }
-      if(!guardado&&!temporal())botones.append(accion("Conservar",()=>guardar(item)));
+      if(!guardado&&!temporal())botones.append(accion("Conservar en este navegador",()=>guardar(item)));
       botones.append(accion("Descargar",()=>descargar("estudio-"+doc.sha256.slice(0,8)+".json",JSON.stringify(doc,null,2))));
       if(!actual||guardado)botones.append(accion("Quitar",()=>quitar(item)));
       linea.append(texto,botones);caja.append(linea);
@@ -171,6 +172,7 @@ const cuaderno=(()=>{
     const primeros=fs.filter(f=>f.aciertos===mejor);
     const nota=mejor+" de "+ids.length;
     const inicio=primeros.length===1?nombre(primeros[0])+" obtuvo la mejor nota con "+nota+" aciertos.":
+      primeros.length===2?"Empate entre "+nombre(primeros[0])+" y "+nombre(primeros[1])+" con "+nota+" aciertos.":
       primeros.length+" configuraciones empataron con "+nota+" aciertos.";
     return inicio+" "+(r.cambiosContestados.length?"Los aciertos cambiaron en "+cantidad(r.cambiosContestados.length,"pregunta.","preguntas."):
       "Coincidieron en qué preguntas acertaron.");
@@ -316,8 +318,7 @@ const cuaderno=(()=>{
     $("takeaway").textContent=otro?"Se comparan el estudio actual y el elegido. Los cuestionarios distintos se presentan por separado.":introduccion;
     if(otro)caja.append(nodo("p","Actual · "+titulo(documento)+" · Ref. "+documento.sha256.slice(0,8),"currentStudy"));
     caja.append(nodo("p","La muestra es pequeña. Los resultados describen estas tareas y pueden cambiar al repetirlas."));
-    if(!otro)avanzada.resumen(caja);
-    else if([documento,otro].some(avanzada.hayReferencia))caja.append(nodo("p",
+    if(otro&&[documento,otro].some(avanzada.hayReferencia))caja.append(nodo("p",
       "Aquí se comparan los datos de los dos estudios guardados. Las pruebas avanzadas se consultan en el resumen de cada estudio.","briefWarning"));
     if(avisos.length)caja.append(nodo("p",avisos.join(" "),"briefWarning"));
     for(const k of modulos){
@@ -325,7 +326,7 @@ const cuaderno=(()=>{
       if(!a&&!b)continue;
       const bloqueVista=nodo("article","","briefBlock");
       const cab=nodo("div","","blockHeading");
-      cab.append(nodo("h2",k==="general"?nombres[k]:nombres[k]+" · Otras pruebas"));
+      cab.append(nodo("h2",({general:"General · 24 preguntas",pedidos:"Pedidos por mensaje · 18 mensajes",sql:"SQL · Agua y pagos pendientes"})[k]));
       if(a){
         const enlace=nodo("a",otro?"Ver estudio actual →":"Ver detalle →");
         enlace.href=k==="general"?"#resultados":"#"+k;
@@ -361,6 +362,7 @@ const cuaderno=(()=>{
       }
       caja.append(bloqueVista);
     }
+    if(!otro)avanzada.resumen(caja);
   }
 
   function resumenActual(){
@@ -391,5 +393,5 @@ const cuaderno=(()=>{
     if(vista==="historial")lista();
     else resumenActual();
   }
-  return {registrar,mostrar};
+  return {registrar,mostrar,lecturaGeneral};
 })();

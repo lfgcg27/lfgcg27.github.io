@@ -82,7 +82,7 @@ window.addEventListener("DOMContentLoaded",()=>{
  function mostrar(i){
    const serie=vueltas[i];
    $("returnRound").href=menuLab.destino(i===1?"index.html?vuelta=2#ejemplo":"index.html#ejemplo");
-   $("pairing").querySelector("h1").textContent=i===0?"La misma nota, distintos errores":"El empate no se repitió";
+   $("turnTitle").textContent=i===0?"La misma nota, distintos errores":"El empate no se repitió";
    $("firstTurn").setAttribute("aria-pressed",i===0);
    $("secondTurn").setAttribute("aria-pressed",i===1);
    $("traces").replaceChildren(traza(serie,"Medio"),traza(serie,"Alto"));

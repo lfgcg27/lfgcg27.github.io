@@ -30,7 +30,7 @@
 /* El mapa usa botones HTML. El dibujo de fondo solo representa las conexiones. */
 .pagina[data-pagina="alfred"]{--tinta:var(--violeta);padding-top:clamp(107px,12vh,155px)}
 body:has([data-pagina="alfred"]:not([hidden])){background:radial-gradient(ellipse at 75% 4%,#30205054,transparent 58%),var(--fondo);background-attachment:fixed}
-.af-intro{display:grid;grid-template-columns:1.75fr 1fr;gap:7%;align-items:center;margin:clamp(22px,3.8vh,56px) 0 42px}
+.af-intro{margin:clamp(22px,3.8vh,56px) 0 42px}
 .af-intro h1,.af-aviso h1{font-size:clamp(64px,6.1vw,100px);letter-spacing:-.07em;margin:4px 0 12px}
 .af-intro .bajada{max-width:56ch}
 .af-atajo{display:grid;gap:8px;align-content:center;position:relative;padding:16px 0 16px 32px;border-left:1px solid #bc9aff66;font-size:16px;line-height:1.48;color:#c5c6db;text-wrap:pretty}
@@ -98,7 +98,6 @@ body:has([data-pagina="alfred"]:not([hidden])){background:radial-gradient(ellips
 @media(max-width:940px){
   .af-tablero{grid-template-columns:100%;gap:16px}
   .af-red{margin-top:0;grid-template-columns:31% 39% 30%}
-  .af-intro{grid-template-columns:1.4fr 1fr;gap:5%}
   .af-atajo{padding-left:20px}
   .af-fondo{grid-template-columns:100%;gap:32px}
   .af-titulo{display:block}.af-titulo h2{margin-bottom:5px}
@@ -108,7 +107,7 @@ body:has([data-pagina="alfred"]:not([hidden])){background:radial-gradient(ellips
 }
 @media(max-width:720px){
   .pagina[data-pagina="alfred"]{padding-top:88px}
-  .af-intro{grid-template-columns:100%;gap:24px;margin:17px 0 24px}
+  .af-intro{margin:17px 0 24px}
   .af-intro h1{font-size:57px;margin:5px 0 8px}
   .af-atajo{padding-block:3px;gap:4px;font-size:15px}
   .af-atajo svg{width:20px}
@@ -206,3 +205,7 @@ body:has([data-pagina="alfred"]:not([hidden])){background:radial-gradient(ellips
   .af-variantes>div{gap:0}
   .af-aviso pre{padding:12px;font-size:13px}
 }
+
+.af-intro .af-pruebas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.af-intro button.af-atajo{text-align:left;font:inherit;cursor:pointer}
+@media(max-width:760px){.af-intro .af-pruebas{grid-template-columns:1fr}}

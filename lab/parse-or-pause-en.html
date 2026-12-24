@@ -16,13 +16,12 @@
 </head>
 <body>
 <main>
- <header class="withMenu"><a class="menuLink" href="en.html">← Lab home</a><a href="en.html#reserva">Back to the walkthrough →</a></header>
+ <header class="withMenu"><a class="menuLink" href="en.html">← Inference Lab home</a><a href="en.html#reserva">Back to step 2 · Orders →</a></header>
  <noscript>Enable JavaScript to explore the archived orders.</noscript>
  <section class="hero">
   <div>
    <div class="eyebrow">Parse or Pause &nbsp; / &nbsp; Orders by message</div>
-   <h1>Would you process this order?</h1>
-   <p>Imagine you supply drinks by the case. Each drink has a product code. A customer sends a reservation request.</p>
+   <h1>Parse or Pause · Decide which orders need review</h1><p>Using 18 fictional messages to a drinks supplier, I tested whether extracting product, quantity and price was enough, or whether AI needed to understand each customer’s conditions.</p>
   </div>
   <article class="example">
    <div class="eyebrow">Synthetic customer message · O06 · original Spanish input</div>
@@ -32,18 +31,19 @@
     <div><dt>Quantity</dt><dd>5 cases</dd></div>
     <div><dt>Price per case</dt><dd>€9</dd></div>
    </dl>
+   <p>Would you process this fictional reservation?</p>
    <div id="choice" role="group" aria-label="What would you do with this reservation?">
     <button data-action="aceptar" aria-pressed="false">Reserve now</button>
-    <button data-action="revisar" aria-pressed="false">Check stock</button>
+    <button data-action="revisar" aria-pressed="false">Review first</button>
    </div>
    <div id="feedback" role="status" aria-atomic="true"></div>
   </article>
  </section>
  <section class="results">
   <div class="eyebrow">Test results</div>
-  <h2>Each AI profile processed 10 orders correctly. The fixed rule processed 5.</h2>
+  <h2>Ten messages can be processed and eight need review</h2>
   <p>Each profile sent 8 of 18 synthetic messages to review. The fixed rule sent 13. The Python rule was tuned to the development messages.</p>
-  <p class="risk">The fields-only simulation accepts every message where Sol filled product code, quantity and price. It would have confirmed three orders incorrectly.</p>
+  <p class="risk">Fields only simulates accepting 13 messages, three incorrectly. It uses the fields Sol extracted and ignores its recommendation. The fixed rule looks for preset phrases. Luna and Sol show saved responses.</p>
   <div class="comparison">
    <div>
     <h3>Choose how to handle all 18 messages</h3>

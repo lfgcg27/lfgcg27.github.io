@@ -26,14 +26,15 @@
  <section id="portico" class="opening" data-vista="bienvenida">
   <div class="openingTop"><span class="sigil"><svg viewBox="0 0 46 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
      <path d="M2 14C12 14 12 3 22 3S34 14 44 14"/><path d="M2 22C12 22 12 11 22 11S34 22 44 22" stroke="#a8d7ff"/><path d="M2 30C12 30 12 19 22 19S34 30 44 30" stroke="#b09af8"/>
-    </svg></span><a class="menuLink" href="comparar.html?lang=en">Open study builder →</a></div>
+    </svg></span></div>
   <div class="leadLab">
    <h1>Inference <span>Lab</span></h1>
    <p>Compare AI answers against Python-checked solutions. See which errors a score hides and when a task needs human review.</p>
+   <p>The walkthrough compares two AI settings, reviews an order and checks a bill.</p>
    <div class="entry"><a class="goLab" href="#ejemplo">Start the three-step demo <span>→</span></a>
-    <a class="setup" href="#servicios">Use answers from my chats <span>→</span></a></div>
+    </div>
    <p class="aporta">I wanted to understand which errors a score hides and extended the comparison to orders and billing. I used AI assistance to prepare the cases, develop the code and verify the calculations.</p>
-   <div class="moreLinks"><a class="methodLink" href="lab-1-en.html">Inventory and confidence case study →</a><a class="methodLink" href="lab-4-en.html">Print scheduling case study →</a><a class="methodLink" href="#menu">Explore examples →</a><a class="methodLink" href="explorar.html?lang=en#metodo">Scoring method ↗</a></div>
+   <div class="moreLinks"><a class="methodLink" href="#menu">Explore saved cases →</a><a class="methodLink" href="comparar.html?lang=en">Create a comparison →</a><a class="methodLink" href="#servicios">Bring answers from my chats →</a></div>
   </div>
   <svg id="ribbons" viewBox="0 0 1440 410" preserveAspectRatio="none" aria-hidden="true">
    <defs>
@@ -42,15 +43,15 @@
    </defs>
    <g id="trazos" fill="none" stroke="url(#tinta)"></g>
   </svg>
-  <p class="welcomeNote">Demo with archived responses. No account required.</p>
+  <p class="welcomeNote">Saved answers. The demo requires no account or input.</p>
  </section>
  <section class="walk" id="ejemplo" data-vista="ejemplo" hidden>
-  <div class="openingTop"><a class="menuLink" href="#portico">← Lab home</a><a href="#menu">Explore examples →</a></div>
+  <div class="openingTop"><a class="menuLink" href="#portico">← Inference Lab home</a><a href="#menu">Explore examples →</a></div>
   <div class="walkBody">
    <div>
     <p class="step">01 / 03 &nbsp; Model evaluation</p>
-    <h1>Same score. Same mistakes?</h1>
-    <p>GPT-6.2 Sol answered the same 24 questions with two effort settings. One asked the model to match payments to invoices. Python checked each answer.</p>
+    <h1>Inference Lab · Compare AI responses</h1>
+    <p>I tested two reasoning levels on the same model to see whether more reasoning prevented errors. I asked GPT-6.2 Sol the same questions and checked each answer with Python. Explore the saved responses below.</p>
     <p id="roundStory" role="status"></p>
    </div>
    <div class="evidence">
@@ -60,16 +61,15 @@
     <button class="tryIt" id="roundToggle"></button>
    </div>
   </div>
-  <div class="walkFoot"><a id="roundDetails" href="explorar.html?lang=en#empate">Inspect original answers ↗</a><a class="goLab" href="#reserva">Decide whether to accept an order <span>→</span></a></div>
+  <div class="walkFoot"><a id="roundDetails" href="explorar.html?lang=en#empate">Inspect original answers ↗</a><a class="goLab" href="#reserva">See what happens when an AI mistake confirms an order <span>→</span></a></div>
  </section>
  <section class="walk" id="reserva" data-vista="reserva" hidden>
-  <div class="openingTop"><a class="menuLink" href="#portico">← Lab home</a><a href="#ejemplo">← Previous</a></div>
+  <div class="openingTop"><a class="menuLink" href="#portico">← Inference Lab home</a><a href="#ejemplo">← Step 1 · Compare AI responses</a></div>
   <div class="walkBody">
    <div>
     <p class="step">02 / 03 &nbsp; Order automation</p>
-    <h1>Would you confirm this reservation?</h1>
-    <p>A drinks supplier receives a message with a product code, quantity and unit price.</p>
-    <p id="orderStory" role="status">Accepting every message where Sol filled all three fields would <strong>incorrectly confirm three orders</strong> across 18 synthetic messages.</p>
+    <h1>Orders · Tell a conditional request from a firm order</h1>
+    <p>In a separate Inference Lab test, I used 18 fictional messages to check whether AI would ask for review even when it could fill in product, quantity and price. Read the reservation request and choose what you would do.</p>
    </div>
    <div class="evidence">
     <p class="source">Customer message · O06 · original Spanish input</p>
@@ -78,18 +78,20 @@
      <button class="tryIt" data-choice="aceptar" aria-pressed="false">Reserve now</button>
      <button class="tryIt" data-choice="revisar" aria-pressed="false">Review first</button>
     </div>
+    <p id="orderStory" role="status"></p>
+    <details><summary>See the result without choosing</summary><p>The stock condition calls for review. The fields-only simulation would accept 13 messages, three incorrectly. The saved Luna and Sol answers accepted the 10 firm orders and sent eight to review.</p></details>
     <p class="key">In this test, Luna and Sol both identified all ten firm orders and sent eight messages to review. Fresh messages are needed to estimate future risk.</p>
    </div>
   </div>
   <div class="walkFoot"><a href="parse-or-pause-en.html">Compare all policies ↗</a><a class="goLab" href="#factura">Check a bill <span>→</span></a></div>
  </section>
  <section class="walk" id="factura" data-vista="factura" hidden>
-  <div class="openingTop"><a class="menuLink" href="#portico">← Lab home</a><a href="#reserva">← Previous</a></div>
+  <div class="openingTop"><a class="menuLink" href="#portico">← Inference Lab home</a><a href="#reserva">← Step 2 · Review an order</a></div>
   <div class="walkBody">
    <div>
     <p class="step">03 / 03 &nbsp; SQL quality checks</p>
-    <h1>How would you catch an overcharge?</h1>
-    <p>A water charge dropped from €5 to €0. Sol selected three bills to test the calculation. One tests whether the new rate is applied.</p>
+    <h1>Billing · Check whether a test catches an incorrect charge</h1>
+    <p>I prepared six versions of a water billing calculation with known faults (A–F). Sol chose three bills and predicted their amounts. Python checked each prediction and which faults each bill would catch.</p>
     <p id="billStory" role="status"></p>
     <details class="contribution">
      <summary>My contribution</summary>
@@ -105,13 +107,14 @@
     <p class="key">Python ran six deliberately faulty queries in SQLite. This demo compares predictions with those saved results.</p>
    </div>
   </div>
-  <div class="walkFoot"><a href="explorar.html?lang=en#laboratorio">Inspect the SQL test ↗</a><a class="goLab" href="comparar.html?lang=en">Open study builder <span>→</span></a></div>
+  <p>Before automating a task, I check which mistakes affect a decision and which tests can catch them.</p>
+  <div class="walkFoot"><a href="../en/index.html#proyecto/inference-lab">Back to the project →</a><a href="explorar.html?lang=en#laboratorio">Inspect the SQL test ↗</a><a class="goLab" href="comparar.html?lang=en">Try another comparison <span>→</span></a></div>
  </section>
  <section id="servicios" class="opening" data-vista="servicios" hidden>
-  <div class="openingTop"><a class="menuLink" href="#portico">← Lab home</a><a href="#menu">Explore examples →</a></div>
+  <div class="openingTop"><a class="menuLink" href="#portico">← Inference Lab home</a><a href="#menu">Explore examples →</a></div>
   <div class="chooser">
-   <h1>Which services do you use?</h1>
-   <p>Choose any services you want to add to the study builder. In the builder, select configurations or use the shortcuts to paste answers. Use the same original questions in each chat, then paste the answers and generate a report.</p>
+   <h1>Set up a comparison with my chats</h1>
+   <p>Copy the questions into your chats and paste the answers back here. This page sets up shortcuts for the chats you choose. You can also continue with saved examples.</p>
    <div class="choose" role="group" aria-label="Choose any number of services">
     <button type="button" aria-pressed="false" data-app="chatgpt"><b>ChatGPT</b><span>Add a shortcut for pasting ChatGPT answers.</span></button>
     <button type="button" aria-pressed="false" data-app="gemini"><b>Gemini</b><span>Add a shortcut for pasting Gemini answers.</span></button>
@@ -126,11 +129,11 @@
   <span id="menu"></span>
   <div id="scene">
    <canvas id="waves" aria-hidden="true"></canvas>
-   <a class="menuLink" href="#portico">← Lab home</a>
+   <a class="menuLink" href="#portico">← Inference Lab home</a>
    <a id="optionsLink" href="#servicios">Choose services</a>
    <div id="intro">
-    <h1>Where does each<br>model fail?</h1>
-    <p>In the first Codex run, <b>seven of nine models</b> scored higher at high effort than at medium. Fewer unanswered questions accounted for part of the improvement.</p>
+    <h1>Inference Lab cases</h1>
+    <p>Choose a task to see what the AI did and how I checked its answers.</p>
    </div>
    <a class="place" id="findings" href="explorar.html?lang=en#empate">
     <span class="pin"></span><span class="copy">
@@ -163,6 +166,7 @@
    <div id="cue"><a href="#ejemplo">90-second demo →</a><a href="comparar.html?lang=en">Open study builder ↗</a><a href="explorar.html?lang=en#metodo">Scoring method ↗</a></div>
    <button id="still" aria-label="Pause animation"></button>
   </div>
+ <div class="moreLinks caseLinks"><a class="methodLink" href="lab-1-en.html">Inventory · Check a stock balance →</a><a class="methodLink" href="lab-4-en.html">Print shop · Schedule jobs on one press →</a><a class="methodLink" href="explorar.html?lang=en#inicio">Evaluation results and method →</a></div>
  </section>
 </main>
 </body>

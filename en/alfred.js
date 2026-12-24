@@ -6,11 +6,11 @@ const alfred=(()=>{
   const repositorio="https://github.com/lfgcg27/alfred-assistant-design";
   const piezas=[
     ["memoria","Memory","Retrieves the current information the request needs."],
-    ["guias","Skills","Reusable guides for carrying out a task."],
-    ["agentes","Subagents","They receive a bounded assignment and return evidence."],
+    ["guias","Work guides (skills)","Reusable guides for carrying out a task."],
+    ["agentes","Task-specific helpers (subagents)","They receive a bounded assignment and return evidence."],
     ["herramientas","Tools","They perform specific operations and return verifiable results."],
     ["rutinas","Automations","A local process saves progress between runs."],
-    ["movil","Mobile bridge","Connects the phone to the computer that holds the authoritative record."]
+    ["movil","Requests from your phone","Connects the phone to the computer that holds the authoritative record."]
   ];
   // Cada fila de motivos corresponde a una pieza. Las conexiones indican participación.
   const rutas=[
@@ -67,6 +67,9 @@ const alfred=(()=>{
       ]
     }
   ];
+  const criterios=["Alfred can recommend a quote. A person must approve any purchase.", "Alfred gives the level of help requested and keeps the exercise open.", "Alfred retrieves only the missing page before preparing the notice.", "A version identifies the state of the record. A repeated request does not update the task again."];
+  const temas=["Guides", "Current information", "Delegation", "Tutoring", "Data separation", "Permission to send", "Missing source", "Approving changes", "Repeated requests", "Missing receipt", "Missing report", "Monitoring success", "Diagnosing failures", "Privacy"];
+  const grupos=["Context and delegation", "Controls and permissions", "Failures and retries", "Oversight"];
   const decisiones=[
     ["How can a request avoid loading an entire manual?","Shared instructions grew with every feature. I kept common rules at the entry point and used an index to lead to the relevant guide.","A guide can be available and still be overlooked. Test whether it is chosen when nobody mentions it."],
     ["What information is current?","A lesson plan and actual progress could be confused. Each topic has a record of the last confirmed attempt. The session reads the relevant portion.","Saving a note accurately does not guarantee its truth. Conflicts need review."],
@@ -115,13 +118,17 @@ const alfred=(()=>{
   const numero=i=>String(i).padStart(2,"0");
   function ficha(p){
     return `<div class="linea">${volver()}${volver("proyectos","All projects")}</div>
-      <div class="af-intro"><div><p class="kicker">${p.categoria} · Architecture</p>
-        <h1>Alfred</h1><p class="bajada">${p.descripcion}</p></div>
+      <div class="af-intro">
+        <p class="kicker">${p.categoria} · Architecture</p>
+        <h1>Alfred</h1><h2>${p.funcion}</h2><p class="bajada">${p.descripcion}</p>
         <div class="af-pruebas">
-        <a id="af-atajo" class="af-atajo"><span class="kicker">${icono("aviso")} Interactive exercise</span>
-        <strong>Did the notice arrive? ${flecha}</strong><span>The receipt is missing. Decide whether to send the notice again.</span></a>
-        <a id="af-ofertas" class="af-atajo"><span class="kicker">${icono("ofertas")} PDFs and n8n</span>
-        <strong>Which quote fits? ${flecha}</strong><span>Check both quotes and see what happens if a price changes.</span></a></div>
+          <a id="af-ofertas" class="af-atajo"><span class="kicker">${icono("ofertas")} Local n8n run</span>
+          <strong>Compare two quotes ${flecha}</strong><span>Check the PDFs and see what happens if a price changes.</span></a>
+          <a id="af-atajo" class="af-atajo"><span class="kicker">${icono("aviso")} Python replay</span>
+          <strong>Avoid sending a notice twice ${flecha}</strong><span>Alfred had permission to send a notice and received no delivery receipt. Check whether it arrived.</span></a>
+          <button type="button" class="af-atajo" id="af-ir-mapa"><span class="kicker">Illustrated map</span>
+          <strong>How Alfred decides ${flecha}</strong><span>Explore which components handle each request.</span></button>
+        </div>
       </div>
       <section id="af-mapa" aria-label="Illustrated architecture walkthrough">
         <div class="af-titulo"><h2>What would you ask Alfred?</h2><p>Choose a request, then select a component to see whether it is involved and why.</p></div>
@@ -145,11 +152,17 @@ const alfred=(()=>{
         </section>
         <section id="af-decisiones"><p class="kicker">14 design decisions</p><h2>Design problems and decisions</h2>
           <p>These decisions draw on my experience with the original assistant. The notice exercise demonstrates some of them with fictional data.</p>
-          ${decisiones.map(([titulo,razon,limite],i)=>`<details class="metodo" id="af-d${i+1}"><summary><span><small>${numero(i+1)}</small>${titulo}</span></summary>
-          <p>${razon}</p><p><strong>Limit.</strong> ${limite}</p><button class="af-link" data-volver>↑ Back to the request</button></details>`).join("")}
+          ${[[1,2,3,4],[5,6,8,14],[7,9,10],[11,12,13]].map((grupo,j)=>`
+          <h3>${grupos[j]}</h3>
+          ${grupo.map(d=>{
+            const [titulo,razon,limite]=decisiones[d-1];
+            return `<details class="metodo" id="af-d${d}"><summary><span><small>${numero(d)}</small>${temas[d-1]}</span></summary>
+            <h4>${titulo}</h4><p>${razon}</p><p><strong>Limit.</strong> ${limite}</p>
+            <button class="af-link" data-volver>↑ Back to the request</button></details>`;
+          }).join("")}`).join("")}
         </section>
       </div>
-      <div class="botones" style="justify-content:center"><a href="${repositorio}" target="_blank" rel="noopener noreferrer">View code and tests ${flecha}</a></div>
+      <div class="botones" style="justify-content:center"><a href="${repositorio}" target="_blank" rel="noopener noreferrer">View the assistant code and Python tests on GitHub ${flecha}</a></div>
       <div class="columnas"><div><h2>My contribution</h2><p>${p.aportacion}</p></div><div><h2>Scope</h2><p>${p.limite}</p></div></div>
       <div class="cierre linea"><span>${p.tecnologias.join(" · ")}</span>${volver("proyectos","All projects")}</div>`;
   }
@@ -161,11 +174,18 @@ const alfred=(()=>{
   const origen=(r,i)=>`${r.id}/${piezas[i][0]}`;
   function mapa(el,p,args){
     el.innerHTML=ficha(p);
+    $("af-ir-mapa").onclick=()=>{
+      const mapa=$("af-mapa");
+      mapa.tabIndex=-1;
+      mapa.focus();
+      mapa.scrollIntoView({block:"start"});
+    };
     let [r,i]=seleccion(...args);
+    let desdeEncargo=Boolean(args[0]);
     const tablero=el.querySelector(".af-tablero");
     const entradas=el.querySelectorAll("[data-encargo]");
     const nodos=el.querySelectorAll("[data-pieza]");
-    const irAviso=paso=>`${raiz}/aviso/lost-reply/${paso}/${origen(r,i)}`;
+    const irAviso=(paso,general=false)=>`${raiz}/aviso/lost-reply/${paso}/${origen(r,i)}${general?"/general":""}`;
     function actualizar(cambiaRuta){
       if(cambiaRuta){
         tablero.style.setProperty("--activo",`var(--${r.color})`);
@@ -179,15 +199,15 @@ const alfred=(()=>{
         b.setAttribute("aria-label",`${piezas[k][1]}, ${activo?"in use":"outside this request"}`);
       });
       const [d,razon]=r.motivos[i];
-      $("af-atajo").href=irAviso("E1");
-      $("af-ofertas").href=`${raiz}/presupuestos/${origen(r,i)}`;
+      $("af-atajo").href=irAviso("E1",!desdeEncargo);
+      $("af-ofertas").href=`${raiz}/presupuestos/${origen(r,i)}${desdeEncargo?"":"/ofertas/original/base/general"}`;
       tablero.querySelector(".af-respuesta").innerHTML=`
         <span class="kicker">Illustrated example</span>
         <p class="af-frase">«${r.pregunta}»</p>
-        <h3>${r.resultado}</h3><p>${r.detalle}</p>
+        <h3>${r.resultado}</h3><p>${r.detalle}</p><p><strong>${criterios[rutas.indexOf(r)]}</strong></p>
         ${r.id==="ofertas"?`<a class="af-link" href="${$("af-ofertas").hash}">See the PDFs and the n8n runs →</a>`:""}
         ${r.id==="plazos"?`<a class="af-link" href="${irAviso("R1")}">Recover the missing page →</a>`:""}
-        <div class="af-motivo"><h3>${piezas[i][1]} <small>${r.activas.includes(i)?"In use":"Outside this request"}</small></h3>
+        <div class="af-motivo"><h3>${piezas[i][1]} <small>${r.activas.includes(i)?"Would take part":"Would stay out"}</small></h3>
         <p>${piezas[i][2]} ${razon}</p>
         <button class="af-link" id="af-explica">See decision ${numero(d)} ↓</button></div>`;
       $("af-explica").onclick=()=>{
@@ -198,6 +218,7 @@ const alfred=(()=>{
       };
     }
     function elegir(ruta,pieza){
+      desdeEncargo=true;
       const cambia=ruta!==r;
       r=ruta;
       i=pieza;
@@ -224,6 +245,11 @@ const alfred=(()=>{
       $("af-mapa").scrollIntoView({block:"start"});
     });
     actualizar(true);
+    const decision=$("af-d"+args[3]);
+    if(args[2]==="decision"&&decision){
+      decision.open=true;
+      requestAnimationFrame(()=>decision.scrollIntoView({block:"start"}));
+    }
   }
 
   const titulos={
@@ -263,7 +289,7 @@ const alfred=(()=>{
       P1:[["Send and simulate a lost reply",["edited","normal"].includes(c)?"lost-reply":c,"E1"],["Send with a reply","normal","E1"],["Edit the text","edited","M1"]],
       M1:[["Try sending before reapproval","edited","E1"]],
       E1:s.reason==="reply_lost"?[["Check delivery","lost-reply","V1"],["Click Send again","blocked-retry","E1-again"],["What if the lookup fails?","unavailable","V1"]]:[],
-      "E1-again":[["Try a new send",c,"E2"]],
+      "E1-again":[["Simulate a new send",c,"E2"]],
       E2:[["Check delivery",c,"V1"]]
     };
     return opciones[s.id]||[];
@@ -271,7 +297,7 @@ const alfred=(()=>{
   function evidencia(t,s){
     const prueba=datosAlfred.pruebas[s.check];
     const {observer,...datos}=s;
-    return `<details class="metodo af-evidencia"><summary>Related Python test · ${s.check}</summary>
+    return `<details class="metodo af-evidencia"><summary>Related Python test ID · ${s.check}</summary>
       <p>This excerpt shows the rule tested in <a class="af-link" href="${repositorio}/blob/main/${prueba.archivo}" target="_blank" rel="noopener noreferrer">${prueba.archivo} ${flecha}</a>. This step's log comes from <code>${t.case}.json</code>.</p>
       <pre tabindex="0" aria-label="Test excerpt">${escapar(prueba.codigo)}</pre>
       <p class="kicker">Sender log · ${t.case} · ${s.id}</p>
@@ -282,21 +308,23 @@ const alfred=(()=>{
       </details>`;
   }
   function buzon(s){
-    return `<details class="af-buzon"><summary>Look inside the inbox <span aria-hidden="true">＋</span></summary>
+    return `<details class="af-buzon"><summary>What you can see as an observer <span aria-hidden="true">＋</span></summary>
       <p>Observer view. The sender can confirm delivery only after receiving a valid receipt.</p>
       <dl>${["Attempts that reached the inbox","Messages stored","Deliveries confirmed to the sender"].map((n,i)=>`<div><dt>${n}</dt><dd>${s.observer[["calls","received","confirmed"][i]]}</dd></div>`).join("")}</dl>
       </details>`;
   }
-  function aviso(el,[c,paso,id,pieza]){
+  function aviso(el,[c,paso,id,pieza,contexto]){
     const [r,k]=seleccion(id,pieza);
     const retorno=origen(r,k);
     if(!Object.hasOwn(titulos,c))c="lost-reply";
     const t=datosAlfred.casos[c];
     const i=Math.max(0,t.steps.findIndex(s=>s.id===paso));
     const s=t.steps[i];
-    const ruta=(nombre,p)=>`${raiz}/aviso/${nombre}/${p}/${retorno}`;
+    const general=contexto==="general"||!id;
+    const ruta=(nombre,p)=>`${raiz}/aviso/${nombre}/${p}/${retorno}${general?"/general":""}`;
     const [titulo,explicacion]=mensaje(s);
     const opciones=caminos(c,s);
+    const regreso=general?"Back to the Alfred map":"Resume in the map · "+r.nombre;
     const n=s.notice;
     const pendiente=s.state==="pending"||s.state==="partial";
     const acento=pendiente?"naranja":s.state==="confirmed"?"menta":"violeta";
@@ -305,17 +333,20 @@ const alfred=(()=>{
         <p class="kicker">Alfred · Test replay</p>
         <div class="af-caso">
           <div class="af-duda">
-            <h1>${titulo}</h1>
+            <h1>Avoid duplicate notices</h1>
+            <p class="kicker">Step ${i+1} of ${t.steps.length} · Saved test</p>
+            ${s.reason==="reply_lost"?`<p>The notice had already been approved. The test inbox did not return a delivery receipt.</p>`:""}
+            <h2>${titulo}</h2>
             <p class="bajada">${explicacion}</p>
             <div class="af-opciones">${opciones.map(([label,caso,p])=>`<a href="${ruta(caso,p)}">${label} →</a>`).join("")}
-            ${opciones.length?"":`<a href="${raiz}/${retorno}">Back to the map →</a>`}</div>
-            <p class="af-nota">Saved Python results from a simulated inbox.</p>
+            ${opciones.length?"":`<a href="${raiz}/${retorno}">${regreso} →</a>`}</div>
+            <p class="af-nota">Saved Python results from a simulated inbox. The choices replay decisions from the test.</p>
           </div>
           <div class="af-recibo">
-            <p class="kicker">${n?"What the sender knows":"Sources checked"}</p>
+            <p class="kicker">${n?"What Alfred knows":"Sources checked"}</p>
             <h2>${estados[s.state]}</h2>
             ${n?`<div class="af-sobre">${icono("aviso")}<div><span lang="en">${escapar(n.recipient)}</span> · Version ${n.version}<p lang="en">${escapar(n.body)}</p></div></div>`:
-              `<p>${s.references} references · ${s.codes.length} calls</p>`}
+              `<p>${s.references} ${s.references===1?"reference":"references"} · ${s.codes.length} ${s.codes.length===1?"call":"calls"} ${s.codes.join(", ")}</p>`}
             <div class="af-cobertura"><span>Bulletin ${s.coverage.bulletin?"complete":"incomplete"}</span><span>Calendar ${s.coverage.calendar?"complete":"incomplete"}</span></div>
             ${buzon(s)}
           </div>
@@ -328,6 +359,8 @@ const alfred=(()=>{
           <span>${titulos[c]} · Step ${i+1} of ${t.steps.length}</span>
           <a class="af-link" href="${ruta("lost-reply","R1")}">Start from the source review ↺</a>
         </div>
+        <p><a class="af-link" href="${raiz}/${retorno}/decision/6">Permission to send →</a> ·
+        <a class="af-link" href="${raiz}/${retorno}/decision/10">Recover a missing receipt →</a></p>
         ${evidencia(t,s)}
         <details class="metodo af-variantes"><summary>Explore all eight variants</summary>
           <p>Jump to where each scenario changes. Use the earlier steps to see how it got there.</p>
@@ -337,14 +370,14 @@ const alfred=(()=>{
             return `<a class="af-link" href="${ruta(nombre,inicio)}">${texto} ${flecha}</a>`;
           }).join("")}</div>
         </details>
-        <a class="af-link af-regreso" href="${raiz}/${retorno}">← Back to the map · ${r.nombre}</a>
+        <a class="af-link af-regreso" href="${raiz}/${retorno}">← ${regreso}</a>
       </section>`;
   }
   function mostrar(el,p,args){
     if(args[0]==="aviso")aviso(el,args.slice(1));
     else if(args[0]==="presupuestos"){
       const [r,i]=seleccion(args[1],args[2]);
-      presupuestos(el,origen(r,i),r.nombre,args.slice(3));
+      presupuestos(el,origen(r,i),r.nombre,args.slice(3),!args[1]);
     }else mapa(el,p,args);
   }
   return {mostrar};

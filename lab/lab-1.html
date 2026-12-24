@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Dos respuestas al mismo problema de inventario declaran la máxima confianza. Solo una concuerda con las entradas del almacén.">
-<title>100 % de confianza. Cuatro unidades de más. · Inference Lab</title>
+<title>Revisar un inventario con IA · Inference Lab</title>
 <link rel="alternate" hreflang="en" href="lab-1-en.html">
 <link rel="stylesheet" href="panel/bienvenida.css">
 <link rel="stylesheet" href="lab-1.css">
@@ -15,16 +15,11 @@
 <body class="portada">
 <a class="skip" href="#main">Saltar al caso</a>
 <main id="main">
-<header class="lab-bar"><a class="lab-portfolio" href="index.html?v=bi1#portico">← Inference Lab</a>
+<header class="lab-bar"><a class="lab-portfolio" href="index.html?v=bi1#portico">← Inicio de Inference Lab</a>
 <details class="idioma"><summary>Seleccionar idioma</summary><div class="opciones-idioma"><span lang="es" aria-current="true">Español</span><a id="language" href="lab-1-en.html" lang="en" hreflang="en">English</a></div></details></header>
 <div class="case-intro">
-<h1><span>100 % de confianza.</span> Cuatro unidades de más.</h1>
-<p class="lead">Dos respuestas al mismo problema de inventario declaran la máxima confianza. Solo una concuerda con las entradas del almacén.</p>
+<h1>Inference Lab · Revisar un inventario con IA</h1><p class="lead">Quería saber cuándo pedir una segunda opinión. Comparé dos respuestas del mismo modelo con los movimientos de un almacén ficticio.</p><p>Las dos se dieron 100 sobre 100 de confianza. ¿Cuadran las existencias?</p>
 </div>
-<section class="context" aria-labelledby="context-heading">
-<h2 id="context-heading">Qué investigamos y por qué</h2>
-<div class="context-copy"><p>Si usas IA para revisar un pedido o conciliar inventario, ¿puedes fiarte de su confianza para decidir cuándo pedir una revisión? Pedir otra respuesta consume una llamada adicional, y cuando las dos discrepan todavía hay que elegir.</p><p>Probamos cinco formas de tomar esa decisión en ejercicios ficticios inspirados en tareas de operaciones, como cuadrar un inventario o planificar turnos. Una de esas pruebas es el caso del almacén que verás aquí.</p><p>En este caso la segunda opinión encontró la solución, pero el empate de confianza dejó elegida la respuesta errónea. La demo muestra cómo una regla de inventario puede detectar ese fallo con los datos del enunciado y qué errores todavía podrían pasar el control.</p></div>
-</section>
 <section class="context" aria-labelledby="warehouse-heading">
 <h2 id="warehouse-heading">El ejercicio del almacén</h2>
 <div class="context-copy"><p>Imagina un almacén que parte vacío. A lo largo de ocho días recibe 31 unidades repartidas en lotes con distintas fechas de caducidad. Los clientes piden 24 unidades en total. Cada día se retiran los lotes que caducan, se reciben los nuevos y se sirven los pedidos empezando por los lotes que llegaron antes. Si falta producto, la demanda de ese día queda sin atender.</p><p>Al finalizar el octavo día había que dar tres cifras: las unidades que habían caducado sin entregarse, las que los clientes habían pedido y no recibieron, y las que quedaban en el almacén. Enviamos el mismo enunciado al mismo modelo con dos ajustes de razonamiento, medio y alto.</p></div>
@@ -32,8 +27,8 @@
 <nav class="contents" aria-label="Secciones del caso"><a class="goLab" href="#balance">Comprueba el balance <span aria-hidden="true">↓</span></a><a class="methodLink" href="#estudio">Compara las cinco estrategias</a><a class="methodLink" href="#metodo">Método y límites</a></nav>
 <section id="balance" aria-labelledby="balance-heading">
 <h2 id="balance-heading">Comprueba el balance</h2>
-<p>Selecciona una respuesta y suma las unidades caducadas, las entregadas y las que quedaron en stock. El total debe coincidir con las 31 unidades recibidas. Para calcular las entregadas, resta de las 24 solicitadas las que la respuesta dice que quedaron sin atender.</p>
-<div class="choices" role="group" aria-labelledby="balance-heading"><button type="button" data-choice="0" aria-pressed="true">Esfuerzo medio</button><button type="button" data-choice="1" aria-pressed="false">Esfuerzo alto</button><button type="button" data-choice="2" aria-pressed="false">Contraejemplo</button></div>
+<p>Toda unidad recibida debe aparecer como entregada, caducada o aún en stock. Entraron 31. Para obtener las unidades entregadas, resta de las 24 solicitadas las que la respuesta dejó sin atender.</p>
+<div class="choices" role="group" aria-labelledby="balance-heading"><button type="button" data-choice="0" aria-pressed="true">Esfuerzo medio</button><button type="button" data-choice="1" aria-pressed="false">Esfuerzo alto</button><button type="button" data-choice="2" aria-pressed="false">Ejemplo construido</button></div>
 <div class="card" aria-live="polite" aria-atomic="true">
 <p class="eyebrow">Confianza declarada <strong id="confidence">100/100</strong></p>
 <div class="terms">
@@ -43,7 +38,7 @@
 <div><strong id="total">35</strong><span>Total</span></div>
 </div>
 <div class="meter" aria-hidden="true"><div class="received"></div><div id="over"></div></div>
-<p class="marker">Unidades recibidas · 31</p>
+<p id="equation" class="marker"></p><p class="marker">Unidades recibidas · 31</p>
 <p id="status" class="verdict" data-failure="true">35 unidades asignadas. Solo entraron 31.</p>
 <p id="explanation">Si se perdieron 3 unidades de demanda, se sirvieron 21. Al sumar 13 caducadas y 1 al cierre, aparecen 4 unidades de más.</p>
 </div>
@@ -53,6 +48,7 @@
 </section>
 <section id="estudio" aria-labelledby="study-heading">
 <h2 id="study-heading">Compara las cinco estrategias</h2>
+<p>Comparamos cinco reglas para elegir qué respuesta usar. Con 24 problemas y 2 vueltas hay 48 decisiones por regla. Cada decisión dispone de dos respuestas, 96 en total.</p>
 <h3>Qué problemas incluimos</h3>
 <p>Creamos 12 tipos de ejercicio. Cada tipo tenía dos problemas con las mismas reglas y datos distintos. Por ejemplo, el tipo «Inventario» tenía dos almacenes ficticios con diferentes lotes y pedidos.</p>
 <ul class="task-groups"><li><strong>Registros y cálculos.</strong> Inventario, incidencias, facturación por tramos, asistencia a talleres, cupos y recuentos de aforo.</li><li><strong>Búsqueda y planificación.</strong> Rutas, turnos de guardia, reparto de equipos, secuencias de señales, horarios de grabación y colocación de sensores.</li></ul>
@@ -63,7 +59,7 @@
 <p>La tabla empieza con todos los problemas y sus criterios de corrección originales. Prueba a retirar los dos ejercicios de inventario para ver si el resultado depende de ellos. El selector también permite revisar qué ocurre con dos ejercicios de sensores cuyo enunciado admite otra lectura.</p>
 <details id="sensores" class="scoring-note"><summary>¿Por qué hay dos maneras de puntuar los ejercicios de sensores?</summary><p>Había que elegir sensores para cubrir varias zonas. El criterio original exigía un sensor por zona como mínimo y dos para la zona especial. La frase también admite que todas las zonas necesiten dos sensores. Puedes aplicar ese criterio alternativo o retirar los dos ejercicios para ver si cambia la comparación.</p></details>
 <div class="scenario"><label for="scenario">Qué comparar</label><select id="scenario"><option value="0">Todos los problemas, con la puntuación original</option><option value="1">Quitar los dos problemas de inventario</option><option value="2">Puntuar sensores con dos por zona</option><option value="3">Quitar los dos problemas de sensores</option></select></div>
-<p id="interpretation" aria-live="polite">Alto acertó el problema del almacén de esta página en las dos vueltas. Fue el único problema en el que las dos respuestas difirieron. La regla de duda no pidió revisión y la segunda opinión conservó el error al empatar la confianza.</p>
+<p class="note">El filtro solo modifica la puntuación. Las llamadas y el tiempo estimado corresponden al estudio completo.</p><p id="interpretation" aria-live="polite">Alto acertó el problema del almacén de esta página en las dos vueltas. Fue el único problema en el que las dos respuestas difirieron. La regla de duda no pidió revisión y la segunda opinión conservó el error al empatar la confianza.</p>
 <table><thead><tr><th scope="col">Estrategia</th><th scope="col">Aciertos</th><th scope="col">Respuestas pedidas (medio + alto)</th><th scope="col">Tiempo estimado (s)</th></tr></thead><tbody><tr><th scope="row">Usar medio</th><td><span data-score>46/48</span></td><td>48 + 0</td><td>780</td></tr><tr><th scope="row">Usar alto</th><td><span data-score>48/48</span></td><td>0 + 48</td><td>840</td></tr><tr><th scope="row">Elegir según la tarea</th><td><span data-score>46/48</span></td><td>24 + 24</td><td>828</td></tr><tr><th scope="row">Revisar si hay dudas</th><td><span data-score>46/48</span></td><td>48 + 0</td><td>780</td></tr><tr><th scope="row">Pedir siempre dos respuestas</th><td><span data-score>46/48</span></td><td>48 + 48</td><td>1 620</td></tr></tbody></table>
 <p class="note">Las dos últimas columnas corresponden al estudio completo, aunque elijas otra puntuación. El tiempo estimado suma los intervalos observados de las solicitudes que usaría cada estrategia, incluida la coordinación. El canal no mostró tokens ni coste facturado.</p>
 </section>

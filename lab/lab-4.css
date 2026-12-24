@@ -130,3 +130,5 @@ summary{line-height:1.36}
 }
 @media(prefers-reduced-motion:reduce){.goLab:hover{transform:none}}
 @media(forced-colors:active){.toggle input{appearance:auto}.toggle input:before{display:none}.track button{border:1px solid}.bar #slot{outline-color:ButtonText}.compare-grid td[aria-current]{outline-color:CanvasText}}
+
+.timeline b small{display:block;font-weight:400;line-height:1.2}

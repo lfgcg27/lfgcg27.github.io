@@ -16,13 +16,12 @@
 </head>
 <body>
 <main>
- <header class="withMenu"><a class="menuLink" href="index.html">← Portada</a><a href="index.html#reserva">Volver al recorrido →</a></header>
+ <header class="withMenu"><a class="menuLink" href="index.html">← Inicio de Inference Lab</a><a href="index.html#reserva">Volver al paso 2 · Pedidos →</a></header>
  <noscript>Activa JavaScript para explorar los pedidos guardados.</noscript>
  <section class="hero">
   <div>
    <div class="eyebrow">Parse or Pause &nbsp; / &nbsp; Pedidos por mensaje</div>
-   <h1>¿Tramitarías este pedido?</h1>
-   <p>Imagina que trabajas para un proveedor de bebidas. Vendes por cajas y cada bebida tiene un código en tu catálogo. Un cliente te escribe para hacer una reserva.</p>
+   <h1>Parse or Pause · Decidir qué pedidos requieren revisión</h1><p>Con 18 mensajes ficticios de un proveedor de bebidas, comprobé si bastaba con extraer producto, cantidad y precio o si la IA tenía que entender las condiciones del cliente.</p>
   </div>
   <article class="example">
    <div class="eyebrow">Mensaje ficticio de un cliente · O06</div>
@@ -32,26 +31,27 @@
     <div><dt>Cantidad</dt><dd>5 cajas</dd></div>
     <div><dt>Precio por caja</dt><dd>9 €</dd></div>
    </dl>
+   <p>¿Tramitarías esta reserva ficticia?</p>
    <div id="choice" role="group" aria-label="¿Qué harías con la reserva?">
     <button data-action="aceptar" aria-pressed="false">Reservar ya</button>
-    <button data-action="revisar" aria-pressed="false">Comprobar existencias</button>
+    <button data-action="revisar" aria-pressed="false">Revisar primero</button>
    </div>
    <div id="feedback" role="status" aria-atomic="true"></div>
   </article>
  </section>
  <section class="results">
   <div class="eyebrow">Resultados de la prueba</div>
-  <h2>Cada perfil de IA tramitó bien 10 pedidos y la regla, 5</h2>
+  <h2>Diez mensajes permiten tramitar y ocho necesitan revisión</h2>
   <p>En los 18 mensajes ficticios, cada perfil dejó 8 para revisión y la regla dejó 13. La regla de Python se ajustó al estilo de los mensajes de desarrollo.</p>
-  <p class="risk">La simulación «Solo datos» acepta cada mensaje en que Sol rellenó código, cantidad y precio. Eso habría confirmado tres pedidos por error.</p>
+  <p class="risk">Solo campos simula aceptar 13 mensajes, 3 de ellos por error. Usa los campos que extrajo Sol e ignora su recomendación. La regla fija busca frases predefinidas. Luna y Sol son respuestas guardadas.</p>
   <div class="comparison">
    <div>
     <h3>Elige cómo procesar los 18 mensajes</h3>
     <div id="options" role="group" aria-label="Estrategia que se aplica a los 18 mensajes">
-     <button data-key="campos">Solo datos <em>Simulación</em></button>
+     <button data-key="campos">Solo campos <em>Simulación</em></button>
      <button data-key="regla">Regla fija <small>Frases predefinidas</small></button>
-     <button data-key="A">Perfil Luna <small>IA · Respuestas guardadas</small></button>
-     <button data-key="B">Perfil Sol <small>IA · Respuestas guardadas</small></button>
+     <button data-key="A">Luna <small>IA · Respuestas guardadas</small></button>
+     <button data-key="B">Sol <small>IA · Respuestas guardadas</small></button>
     </div>
     <p id="balance" aria-live="polite"></p>
    </div>
@@ -102,7 +102,7 @@
   <p>Una regla de Python reconoce un conjunto limitado de frases directas. Comparamos su salida con dos ejecuciones archivadas del mismo cuestionario de 30 casos. Aquí puntuamos únicamente los 18 de pedidos. Este ejercicio es independiente del comparador de 24 preguntas.</p>
   <ul id="profiles"></ul>
   <p>Los perfiles solicitados tenían instrucciones de rol distintas. No se verificó la identidad efectiva de los modelos. El corrector admitió respuestas agrupadas y planas, aunque se había solicitado el formato plano.</p>
-  <p>En «Solo datos» conservamos los datos extraídos por Sol y sustituimos su decisión por una comprobación de campos completos. Es una simulación local. No se pidió otra respuesta al modelo.</p>
+  <p>En «Solo campos» conservamos los datos extraídos por Sol y sustituimos su decisión por una comprobación de campos completos. Es una simulación local. No se pidió otra respuesta al modelo.</p>
   <p>Tramitar un pedido con algún dato incorrecto o que debía revisarse cuenta como error crítico. El riesgo observado se calcula sobre los trámites. Una revisión es evitable si la referencia permitía tramitar. Un formato inválido obliga a revisar.</p>
   <p>Los seis ejemplos reservados quedan fuera de esta página. Tampoco se midieron tiempo ni coste por pedido. Las cifras se calcularon con Python a partir de las respuestas guardadas. Esta demo permite examinarlas sin enviar nuevas consultas.</p>
   <small>Huella SHA-256 del cuestionario</small><code id="fingerprint"></code>

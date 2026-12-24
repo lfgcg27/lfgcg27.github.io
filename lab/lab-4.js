@@ -50,10 +50,12 @@
     $("proof").dataset.full=String(added);
     $("fit").setAttribute("aria-pressed",String(added));
     $("fit").textContent=added?t("Volver al plan original","Restore original plan"):t("Añadir el pedido C","Add job C");
+    $("proof-label").textContent=added?t("Tu ajuste sobre el plan guardado","Your change to the saved plan"):
+      t("Plan guardado de Astra · esfuerzo bajo","Saved Astra plan · low effort");
     $("earned").textContent=added?"143":"103";
     $("bonus").textContent=added?"40":"+40";
     $("proof-result").textContent=added?
-      t("C termina justo en el minuto 10. Con esos 40 puntos extra, el plan alcanza el máximo del día.","C finishes exactly at minute 10. Those 40 extra points bring the plan to the daily maximum."):
+      t("Después de B y D quedan los minutos 7 a 10. C usa el mismo papel, cabe en esos tres minutos y aporta 40 puntos. Tu ajuste solo cambia este ejemplo. Abajo puedes comparar las doce jornadas.","After B and D, minutes 7 to 10 are free. C uses the same paper, fits in those three minutes and earns 40 points. Your change applies to this example. The controls below compare all twelve days."):
       t("El plan original deja fuera C y suma 103 puntos. Prueba a añadirlo al final de la cola.","The original plan skips C and earns 103 points. Try adding it to the end of the queue.");
     languageLink();
   }
@@ -156,7 +158,7 @@
         const start=s.start+s.setup,txt=explain(s,i);
         return gap+`<button type="button" class="${s.late?"late":s.extra?"extra":""}" data-job="${i+s.key}" aria-label="${txt}" title="${txt}" style="left:${at(start)};width:${at(s.end-start)}">${s.key}</button>`;
       }).join("");
-      return `<div class="timeline"><b>${names[i]}</b><div class="track" style="--fill:${colours[i]};--division:${at(interval)}">${pieces}</div><b class="score">${v.points} / ${c.max}</b></div>`;
+      return `<div class="timeline"><b>${names[i]}<small>${i===3?t("Referencia óptima","Optimal reference"):v.steps.some(p=>p.extra)?t("Plan modificado","Modified plan"):i===1&&$("repeat").checked&&c.repeat?t("Segunda respuesta guardada","Saved repeat answer"):t("Plan guardado","Saved plan")}</small></b><div class="track" style="--fill:${colours[i]};--division:${at(interval)}">${pieces}</div><b class="score">${v.points} / ${c.max}</b></div>`;
     }).join("")+`<div class="timeline ticks-row"><div></div><div class="axis">${ticks.join("")}</div></div>`;
     const story=$("story");
     if(day===12){

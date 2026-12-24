@@ -4,11 +4,12 @@
 <title>Inference Lab · ¿Qué pasa cuando hay más de una respuesta correcta?</title><link rel="icon" href="data:,"><link rel="stylesheet" href="panel/informes.css"><link rel="stylesheet" href="../cabecera.css?v=cd740d2">
 <link rel="stylesheet" href="panel/idioma.css">
 <body>
-<nav><a href="index.html">← Portada</a><a href="explorar.html#metodo">Volver al método</a></nav>
+<nav><a href="index.html">← Inicio de Inference Lab</a><a href="explorar.html#metodo">Volver al método</a></nav>
 <main><small>Inference Lab · Informe histórico</small>
 <h1>Inference Lab · ¿Qué pasa cuando hay más de una respuesta correcta?</h1>
 <p><strong>17 de diciembre de 2026 · Diseño de pruebas de regresión en Codex</strong></p>
 <aside>Este informe describe la revisión del 17 de diciembre. Las rutas, los archivos y los comandos citados corresponden al proyecto de Python y no se incluyen en esta demo web. En las tablas anchas puedes desplazarte a los lados.</aside>
+<p>El objetivo era elegir el menor conjunto de facturas de prueba que detectara todos los fallos y acertar cada importe esperado. En tarifas de agua, Sol medio eligió las facturas 2, 4 y 6. Sol alto eligió 1, 2 y 5. Ambos tríos detectaron los mismos seis fallos. P y Q son dos formularios de cuatro ejercicios. El número final de cada serie indica la vuelta.</p>
 <p>Las siete configuraciones consiguieron <strong>8/8 en la primera vuelta</strong>. Todas construyeron conjuntos mínimos de pruebas capaces de detectar los 48 defectos previstos. GPT-6.2 Sol medio y alto repitieron el 8/8 en la segunda vuelta. Ningún esfuerzo cumplió el criterio de ventaja. Con estas tareas la prueba alcanzó su máximo y dejó de distinguir a los participantes.</p>
 <p><strong>Decisión.</strong> Mantendría Sol medio como punto de partida para este tipo concreto de trabajo verificable. No se observó una mejora al subir a alto. El empate deja abiertas las diferencias en problemas más difíciles y en coste. Doy por cerrada esta calibración, sin alterar los casos para provocar fallos. El <a href="informe-ronda.html">estudio de 27 configuraciones</a> permite estudiar diferencias amplias. Este módulo sirve para comprobar cómo evaluar soluciones alternativas.</p>
 <h2>Resultados</h2>

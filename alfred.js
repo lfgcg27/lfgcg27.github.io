@@ -6,11 +6,11 @@ const alfred=(()=>{
   const repositorio="https://github.com/lfgcg27/alfred-assistant-design";
   const piezas=[
     ["memoria","Memoria","Busca el dato vigente que necesita la petición."],
-    ["guias","Skills","Son guías reutilizables para abordar una tarea."],
-    ["agentes","Subagentes","Son ayudantes que reciben un encargo acotado y devuelven evidencias."],
+    ["guias","Guías de trabajo (skills)","Son guías reutilizables para abordar una tarea."],
+    ["agentes","Ayudantes con una tarea concreta (subagentes)","Son ayudantes que reciben un encargo acotado y devuelven evidencias."],
     ["herramientas","Herramientas","Realizan operaciones concretas y devuelven un resultado comprobable."],
     ["rutinas","Automatizaciones","Un proceso local conserva el avance entre ejecuciones."],
-    ["movil","Puente móvil","Comunica el teléfono con el equipo que guarda la versión válida."]
+    ["movil","Peticiones desde el móvil","Comunica el teléfono con el equipo que guarda la versión válida."]
   ];
   // Cada fila de motivos corresponde a una pieza. Las conexiones indican participación.
   const rutas=[
@@ -67,6 +67,9 @@ const alfred=(()=>{
       ]
     }
   ];
+  const criterios=["Alfred puede recomendar una oferta. Una persona debe aprobar la compra.", "Alfred respeta el nivel de ayuda solicitado y conserva el intento abierto.", "Alfred recupera solo la página pendiente antes de preparar el aviso.", "La versión identifica el estado del registro. Repetir la solicitud no vuelve a actualizar la tarea."];
+  const temas=["Guías", "Datos vigentes", "Reparto", "Tutoría", "Separación de datos", "Permiso de envío", "Fuente incompleta", "Aprobación de cambios", "Peticiones repetidas", "Justificante perdido", "Informe ausente", "Seguimiento", "Diagnóstico de fallos", "Privacidad"];
+  const grupos=["Contexto y reparto", "Control y permisos", "Fallos y reintentos", "Supervisión"];
   const decisiones=[
     ["¿Cómo evitar que cada petición cargue un manual entero?","Las instrucciones comunes crecían con cada función. Dejé en la entrada las reglas compartidas y un índice que lleva a la guía adecuada.","Una guía puede estar disponible y pasar inadvertida. Hay que comprobar que se elige también cuando nadie la menciona."],
     ["¿Qué dato se puede dar por vigente?","El plan de una clase y el progreso real podían confundirse. Una ficha por tema conserva el último intento confirmado. La sesión consulta solo el fragmento útil.","Guardar una nota correctamente no garantiza que sea cierta. Las contradicciones requieren revisión."],
@@ -115,13 +118,17 @@ const alfred=(()=>{
   const numero=i=>String(i).padStart(2,"0");
   function ficha(p){
     return `<div class="linea">${volver()}${volver("proyectos","Todos los proyectos")}</div>
-      <div class="af-intro"><div><p class="kicker">${p.categoria} · Arquitectura</p>
-        <h1>Alfred</h1><p class="bajada">${p.descripcion}</p></div>
+      <div class="af-intro">
+        <p class="kicker">${p.categoria} · Arquitectura</p>
+        <h1>Alfred</h1><h2>${p.funcion}</h2><p class="bajada">${p.descripcion}</p>
         <div class="af-pruebas">
-        <a id="af-atajo" class="af-atajo"><span class="kicker">${icono("aviso")} Prueba interactiva</span>
-        <strong>¿Llegó el aviso? ${flecha}</strong><span>Falta el justificante. Decide si volverías a enviar el mensaje.</span></a>
-        <a id="af-ofertas" class="af-atajo"><span class="kicker">${icono("ofertas")} Presupuestos y n8n</span>
-        <strong>¿Qué oferta encaja? ${flecha}</strong><span>Comprueba los dos PDF y descubre qué pasa si cambia un precio.</span></a></div>
+          <a id="af-ofertas" class="af-atajo"><span class="kicker">${icono("ofertas")} Prueba local de n8n</span>
+          <strong>Comparar dos presupuestos ${flecha}</strong><span>Comprueba los PDF y descubre qué pasa si cambia un precio.</span></a>
+          <a id="af-atajo" class="af-atajo"><span class="kicker">${icono("aviso")} Reproducción de Python</span>
+          <strong>Evitar un segundo envío ${flecha}</strong><span>Alfred tenía permiso para enviar un aviso y no recibió el justificante. Comprueba si llegó.</span></a>
+          <button type="button" class="af-atajo" id="af-ir-mapa"><span class="kicker">Mapa ilustrado</span>
+          <strong>Cómo decide Alfred ${flecha}</strong><span>Explora qué componentes intervienen en cada petición.</span></button>
+        </div>
       </div>
       <section id="af-mapa" aria-label="Ejemplo ilustrado de la arquitectura">
         <div class="af-titulo"><h2>¿Qué le pedirías?</h2><p>Elige una petición y toca una pieza para ver por qué interviene o se queda fuera.</p></div>
@@ -145,11 +152,17 @@ const alfred=(()=>{
         </section>
         <section id="af-decisiones"><p class="kicker">14 decisiones de diseño</p><h2>Problemas y soluciones</h2>
           <p>Estas decisiones recogen mi experiencia con el asistente original. En la prueba del aviso puedes comprobar cómo se aplican algunas de ellas con datos ficticios.</p>
-          ${decisiones.map(([titulo,razon,limite],i)=>`<details class="metodo" id="af-d${i+1}"><summary><span><small>${numero(i+1)}</small>${titulo}</span></summary>
-          <p>${razon}</p><p><strong>Límite.</strong> ${limite}</p><button class="af-link" data-volver>↑ Volver a la petición</button></details>`).join("")}
+          ${[[1,2,3,4],[5,6,8,14],[7,9,10],[11,12,13]].map((grupo,j)=>`
+          <h3>${grupos[j]}</h3>
+          ${grupo.map(d=>{
+            const [titulo,razon,limite]=decisiones[d-1];
+            return `<details class="metodo" id="af-d${d}"><summary><span><small>${numero(d)}</small>${temas[d-1]}</span></summary>
+            <h4>${titulo}</h4><p>${razon}</p><p><strong>Límite.</strong> ${limite}</p>
+            <button class="af-link" data-volver>↑ Volver a la petición</button></details>`;
+          }).join("")}`).join("")}
         </section>
       </div>
-      <div class="botones" style="justify-content:center"><a href="${repositorio}" target="_blank" rel="noopener noreferrer">Ver código y pruebas ${flecha}</a></div>
+      <div class="botones" style="justify-content:center"><a href="${repositorio}" target="_blank" rel="noopener noreferrer">Ver código del asistente y pruebas de Python en GitHub ${flecha}</a></div>
       <div class="columnas"><div><h2>Mi aportación</h2><p>${p.aportacion}</p></div><div><h2>Alcance</h2><p>${p.limite}</p></div></div>
       <div class="cierre linea"><span>${p.tecnologias.join(" · ")}</span>${volver("proyectos","Todos los proyectos")}</div>`;
   }
@@ -161,11 +174,18 @@ const alfred=(()=>{
   const origen=(r,i)=>`${r.id}/${piezas[i][0]}`;
   function mapa(el,p,args){
     el.innerHTML=ficha(p);
+    $("af-ir-mapa").onclick=()=>{
+      const mapa=$("af-mapa");
+      mapa.tabIndex=-1;
+      mapa.focus();
+      mapa.scrollIntoView({block:"start"});
+    };
     let [r,i]=seleccion(...args);
+    let desdeEncargo=Boolean(args[0]);
     const tablero=el.querySelector(".af-tablero");
     const entradas=el.querySelectorAll("[data-encargo]");
     const nodos=el.querySelectorAll("[data-pieza]");
-    const irAviso=paso=>`${raiz}/aviso/lost-reply/${paso}/${origen(r,i)}`;
+    const irAviso=(paso,general=false)=>`${raiz}/aviso/lost-reply/${paso}/${origen(r,i)}${general?"/general":""}`;
     function actualizar(cambiaRuta){
       if(cambiaRuta){
         tablero.style.setProperty("--activo",`var(--${r.color})`);
@@ -179,15 +199,15 @@ const alfred=(()=>{
         b.setAttribute("aria-label",`${piezas[k][1]}, ${activo?"participa":"fuera de esta petición"}`);
       });
       const [d,razon]=r.motivos[i];
-      $("af-atajo").href=irAviso("E1");
-      $("af-ofertas").href=`${raiz}/presupuestos/${origen(r,i)}`;
+      $("af-atajo").href=irAviso("E1",!desdeEncargo);
+      $("af-ofertas").href=`${raiz}/presupuestos/${origen(r,i)}${desdeEncargo?"":"/ofertas/original/base/general"}`;
       tablero.querySelector(".af-respuesta").innerHTML=`
         <span class="kicker">Ejemplo ilustrado</span>
         <p class="af-frase">«${r.pregunta}»</p>
-        <h3>${r.resultado}</h3><p>${r.detalle}</p>
+        <h3>${r.resultado}</h3><p>${r.detalle}</p><p><strong>${criterios[rutas.indexOf(r)]}</strong></p>
         ${r.id==="ofertas"?`<a class="af-link" href="${$("af-ofertas").hash}">Ver los PDF y las pruebas en n8n →</a>`:""}
         ${r.id==="plazos"?`<a class="af-link" href="${irAviso("R1")}">Recuperar la página →</a>`:""}
-        <div class="af-motivo"><h3>${piezas[i][1]} <small>${r.activas.includes(i)?"En uso":"Fuera de esta petición"}</small></h3>
+        <div class="af-motivo"><h3>${piezas[i][1]} <small>${r.activas.includes(i)?"Participaría":"Quedaría fuera"}</small></h3>
         <p>${piezas[i][2]} ${razon}</p>
         <button class="af-link" id="af-explica">Ver decisión ${numero(d)} ↓</button></div>`;
       $("af-explica").onclick=()=>{
@@ -198,6 +218,7 @@ const alfred=(()=>{
       };
     }
     function elegir(ruta,pieza){
+      desdeEncargo=true;
       const cambia=ruta!==r;
       r=ruta;
       i=pieza;
@@ -224,6 +245,11 @@ const alfred=(()=>{
       $("af-mapa").scrollIntoView({block:"start"});
     });
     actualizar(true);
+    const decision=$("af-d"+args[3]);
+    if(args[2]==="decision"&&decision){
+      decision.open=true;
+      requestAnimationFrame(()=>decision.scrollIntoView({block:"start"}));
+    }
   }
 
   const titulos={
@@ -262,8 +288,8 @@ const alfred=(()=>{
       D1:[["Aprobar el aviso",c==="discard"?"lost-reply":c,"P1"],["Descartar","discard","X1"]],
       P1:[["Enviar y perder la respuesta",["edited","normal"].includes(c)?"lost-reply":c,"E1"],["Enviar con respuesta","normal","E1"],["Cambiar el texto","edited","M1"]],
       M1:[["Intentar enviar sin aprobar de nuevo","edited","E1"]],
-      E1:s.reason==="reply_lost"?[["Comprobar el aviso","lost-reply","V1"],["Pulsar «Enviar» otra vez","blocked-retry","E1-again"],["¿Y si falla la consulta?","unavailable","V1"]]:[],
-      "E1-again":[["Intentar un envío nuevo",c,"E2"]],
+      E1:s.reason==="reply_lost"?[["Comprobar el aviso","lost-reply","V1"],["Simular un segundo clic","blocked-retry","E1-again"],["¿Y si falla la consulta?","unavailable","V1"]]:[],
+      "E1-again":[["Simular un envío nuevo",c,"E2"]],
       E2:[["Comprobar el aviso",c,"V1"]]
     };
     return opciones[s.id]||[];
@@ -271,7 +297,7 @@ const alfred=(()=>{
   function evidencia(t,s){
     const prueba=datosAlfred.pruebas[s.check];
     const {observer,...datos}=s;
-    return `<details class="metodo af-evidencia"><summary>Prueba de Python relacionada · ${s.check}</summary>
+    return `<details class="metodo af-evidencia"><summary>Identificador de prueba de Python · ${s.check}</summary>
       <p>Este extracto ilustra la regla que se prueba en <a class="af-link" href="${repositorio}/blob/main/${prueba.archivo}" target="_blank" rel="noopener noreferrer">${prueba.archivo} ${flecha}</a>. El registro de este paso procede de <code>${t.case}.json</code>.</p>
       <pre tabindex="0" aria-label="Extracto de la prueba">${escapar(prueba.codigo)}</pre>
       <p class="kicker">Registro del remitente · ${t.case} · ${s.id}</p>
@@ -282,21 +308,23 @@ const alfred=(()=>{
       </details>`;
   }
   function buzon(s){
-    return `<details class="af-buzon"><summary>Mirar dentro del buzón <span aria-hidden="true">＋</span></summary>
+    return `<details class="af-buzon"><summary>Lo que puedes ver como observador <span aria-hidden="true">＋</span></summary>
       <p>Vista del observador. El remitente solo puede confirmar la entrega si recibe un justificante válido.</p>
       <dl>${["Intentos que llegaron al buzón","Mensajes guardados","Entregas confirmadas al remitente"].map((n,i)=>`<div><dt>${n}</dt><dd>${s.observer[["calls","received","confirmed"][i]]}</dd></div>`).join("")}</dl>
       </details>`;
   }
-  function aviso(el,[c,paso,id,pieza]){
+  function aviso(el,[c,paso,id,pieza,contexto]){
     const [r,k]=seleccion(id,pieza);
     const retorno=origen(r,k);
     if(!Object.hasOwn(titulos,c))c="lost-reply";
     const t=datosAlfred.casos[c];
     const i=Math.max(0,t.steps.findIndex(s=>s.id===paso));
     const s=t.steps[i];
-    const ruta=(nombre,p)=>`${raiz}/aviso/${nombre}/${p}/${retorno}`;
+    const general=contexto==="general"||!id;
+    const ruta=(nombre,p)=>`${raiz}/aviso/${nombre}/${p}/${retorno}${general?"/general":""}`;
     const [titulo,explicacion]=mensaje(s);
     const opciones=caminos(c,s);
+    const regreso=general?"Volver al mapa de Alfred":"Retomar en el mapa · "+r.nombre;
     const n=s.notice;
     const pendiente=s.state==="pending"||s.state==="partial";
     const acento=pendiente?"naranja":s.state==="confirmed"?"menta":"violeta";
@@ -305,17 +333,20 @@ const alfred=(()=>{
         <p class="kicker">Alfred · Reproducción de una prueba</p>
         <div class="af-caso">
           <div class="af-duda">
-            <h1>${titulo}</h1>
+            <h1>Evitar avisos duplicados</h1>
+            <p class="kicker">Paso ${i+1} de ${t.steps.length} · Prueba guardada</p>
+            ${s.reason==="reply_lost"?`<p>El aviso ya estaba aprobado. Tras el envío al buzón de prueba faltó el justificante.</p>`:""}
+            <h2>${titulo}</h2>
             <p class="bajada">${explicacion}</p>
             <div class="af-opciones">${opciones.map(([label,caso,p])=>`<a href="${ruta(caso,p)}">${label} →</a>`).join("")}
-            ${opciones.length?"":`<a href="${raiz}/${retorno}">Volver al mapa →</a>`}</div>
-            <p class="af-nota">Resultados guardados de Python. El buzón es ficticio y no se envía nada.</p>
+            ${opciones.length?"":`<a href="${raiz}/${retorno}">${regreso} →</a>`}</div>
+            <p class="af-nota">Las opciones reproducen decisiones guardadas de Python con un buzón ficticio.</p>
           </div>
           <div class="af-recibo">
-            <p class="kicker">${n?"Lo que sabe el remitente":"Fuentes consultadas"}</p>
+            <p class="kicker">${n?"Lo que sabe Alfred":"Fuentes consultadas"}</p>
             <h2>${estados[s.state]}</h2>
-            ${n?`<div class="af-sobre">${icono("aviso")}<div><span lang="en">${escapar(n.recipient)}</span> · Versión ${n.version}<p lang="en">${escapar(n.body)}</p></div></div>`:
-              `<p>${s.references} referencias · ${s.codes.length} convocatorias</p>`}
+            ${n?`<div class="af-sobre">${icono("aviso")}<div><span lang="en">${escapar(n.recipient)}</span> · Versión ${n.version}<p>La convocatoria C-24 cierra a las 14:00 UTC.${n.version>1?" Esta versión añade una petición de revisión.":""}</p><details><summary>Mensaje original en inglés</summary><p lang="en">${escapar(n.body)}</p></details></div></div>`:
+              `<p>${s.references} ${s.references===1?"referencia":"referencias"} · ${s.codes.length} ${s.codes.length===1?"convocatoria":"convocatorias"} ${s.codes.join(", ")}</p>`}
             <div class="af-cobertura"><span>Boletín ${s.coverage.bulletin?"completo":"incompleto"}</span><span>Calendario ${s.coverage.calendar?"completo":"incompleto"}</span></div>
             ${buzon(s)}
           </div>
@@ -328,6 +359,8 @@ const alfred=(()=>{
           <span>${titulos[c]} · Paso ${i+1} de ${t.steps.length}</span>
           <a class="af-link" href="${ruta("lost-reply","R1")}">Empezar desde la revisión ↺</a>
         </div>
+        <p><a class="af-link" href="${raiz}/${retorno}/decision/6">Permiso de envío →</a> ·
+        <a class="af-link" href="${raiz}/${retorno}/decision/10">Recuperar un justificante →</a></p>
         ${evidencia(t,s)}
         <details class="metodo af-variantes"><summary>Explorar las ocho variantes</summary>
           <p>Salta al momento en que cambia cada historia. Puedes retroceder para ver cómo se llegó hasta allí.</p>
@@ -337,14 +370,14 @@ const alfred=(()=>{
             return `<a class="af-link" href="${ruta(nombre,inicio)}">${texto} ${flecha}</a>`;
           }).join("")}</div>
         </details>
-        <a class="af-link af-regreso" href="${raiz}/${retorno}">← Volver al mapa · ${r.nombre}</a>
+        <a class="af-link af-regreso" href="${raiz}/${retorno}">← ${regreso}</a>
       </section>`;
   }
   function mostrar(el,p,args){
     if(args[0]==="aviso")aviso(el,args.slice(1));
     else if(args[0]==="presupuestos"){
       const [r,i]=seleccion(args[1],args[2]);
-      presupuestos(el,origen(r,i),r.nombre,args.slice(3));
+      presupuestos(el,origen(r,i),r.nombre,args.slice(3),!args[1]);
     }else mapa(el,p,args);
   }
   return {mostrar};

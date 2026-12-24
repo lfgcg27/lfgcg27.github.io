@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 const {mensajes, referencias, sistemas} = piloto;
 const ids = Object.keys(mensajes);
-const nombres = {regla:"Regla fija", A:"Luna", B:"Sol", campos:"Solo datos"};
+const nombres = {regla:"Regla fija", A:"Luna", B:"Sol", campos:"Solo campos"};
 const etiquetas = {correcta:"Tramitado correctamente", revision:"Revisión necesaria",
   evitable:"Revisión evitable", critica:"Pedido erróneo"};
 const marcas = {correcta:"✓", revision:"Ⅱ", evitable:"↺", critica:"!"};

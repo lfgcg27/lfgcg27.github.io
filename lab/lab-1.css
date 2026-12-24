@@ -31,6 +31,7 @@ p { margin: .55rem 0; max-width: 74ch }
 .contents { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.3rem; padding: 1rem 0 .85rem }
 .contents .methodLink { margin: 0 }
 section { margin: 2.4rem 0; scroll-margin-top: 1rem }
+.choices [data-choice="2"] { margin-inline-start: .55rem }
 .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 1rem 0 .65rem }
 button, select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid #52657b; border-radius: 7px; min-height: 44px; padding: .42rem .7rem }
 button, summary { cursor: pointer }

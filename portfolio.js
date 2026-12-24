@@ -115,14 +115,14 @@ function perfil(){
       </section>
     </div>
     <section class="practica">
-      <h2>En qué trabajo</h2>
+      <h2>En qué trabajo</h2><p>Cada área enlaza a un ejemplo de mis proyectos personales.</p>
       <div class="tareas">
         <div><h3>Evaluación de IA</h3><p>Diseño pruebas para modelos de lenguaje, comparo sus errores y reviso qué respuesta sirve para cada tarea.</p>
-        <a href="#proyecto/inference-lab" class="enlace">Ver Inference Lab ${flecha}</a></div>
+        <a href="#proyecto/inference-lab" class="enlace">Comparar errores de IA en Inference Lab ${flecha}</a></div>
         <div><h3>Automatización</h3><p>Conecto servicios con n8n, APIs y webhooks. He integrado búsquedas en Supabase con modelos de lenguaje.</p>
-        <a href="#proyecto/alfred" class="enlace">Ver Alfred ${flecha}</a></div>
+        <a href="#proyecto/alfred/presupuestos" class="enlace">Ver cómo reviso presupuestos con n8n en Alfred ${flecha}</a></div>
         <div><h3>Análisis de datos</h3><p>Reviso datos con Python y SQL. Uso Power BI y Looker Studio para explicar los resultados a los equipos.</p>
-        <a href="#proyecto/orderlens" class="enlace">Ver OrderLens ${flecha}</a></div>
+        <a href="#proyecto/orderlens" class="enlace">Ver cómo compruebo las ventas en OrderLens ${flecha}</a></div>
       </div>
     </section>
     <div class="botones">${accion(["Descargar CV",cv])}${accion(["LinkedIn",linkedin])}${accion(["GitHub",github])}<a href="#contacto">Contacto ${flecha}</a></div>`;
@@ -147,21 +147,21 @@ function filtrar(){
   const normalizar=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   const palabras=normalizar(busqueda).trim().split(/\s+/);
   const lista=proyectos.filter(p=>{
-    const contenido=normalizar([p.titulo,p.tituloCorto,p.categoria,p.pregunta,p.descripcion,...(p.tecnologias||[])].join(" "));
+    const contenido=normalizar([p.titulo,p.tituloCorto,p.categoria,p.resumen,p.funcion,p.descripcion,...(p.tecnologias||[])].join(" "));
     return palabras.every(palabra=>contenido.includes(palabra));
   });
   $("cantidad").textContent=lista.length+" de "+proyectos.length;
   $("listado").innerHTML=lista.map(p=>`<a class="fila" href="#proyecto/${p.id}">
     <div><span class="kicker">${p.categoria}</span><h2>${p.titulo}</h2></div>
-    <p>${p.pregunta}</p>${flecha}</a>`).join("")||'<p class="vacio">Prueba con otro nombre o tecnología.</p>';
+    <p>${p.resumen}</p>${flecha}</a>`).join("")||'<p class="vacio">Prueba con otro nombre o tecnología.</p>';
 }
 
 function ejemploModelos(){
-  return `<div class="linea"><h2>Sol 6.2 · 24 preguntas</h2>
+  return `<div class="linea"><h2>Primer ejemplo · Comparar dos ajustes</h2>
       <div class="selector"><button>Primera prueba</button><button>Repetición</button></div></div>
-    <p>Compara el mismo modelo con dos niveles de esfuerzo. Cada símbolo corresponde a una pregunta, siempre en el mismo orden.</p>
-    <div class="comparacion" id="notas"></div>
+    <p>Estas son respuestas guardadas de GPT-6.2 Sol. Cada posición representa la misma pregunta en las dos filas.</p>
     <p class="leyenda"><span>✓ Acierto</span><span>× Error</span></p>
+    <div class="comparacion" id="notas"></div>
     <p role="status" id="conclusion"></p>
     <a id="detalle" class="enlace" target="_blank" rel="noopener">Ver respuestas y soluciones ${flecha}</a>
     <div class="criterio">
@@ -187,31 +187,29 @@ function verRonda(i){
       <strong>${24-errores.length} / 24</strong>
     </div>`).join("");
   $("conclusion").textContent=i===0?
-    "Ambos acertaron 22 de 24. En cuatro preguntas el resultado fue distinto. Cada ajuste acertó dos que el otro falló.":
-    "El empate desapareció al repetir las mismas preguntas. El esfuerzo alto acertó las 24 y el medio falló cuatro.";
+    "Ambos acertaron 22 de 24. Coincidieron en 20 aciertos. En las otras cuatro preguntas, cada ajuste acertó dos que el otro falló. En una pregunta, el coste de producción propuesto fue 90, por debajo del mínimo de 91.":
+    "Volví a pasar las mismas preguntas. Esta vez el ajuste alto acertó cuatro más: 24 frente a 20 del ajuste medio.";
   $("detalle").href=i===0?"lab/explorar.html?v=bi1#empate":"lab/explorar.html?v=bi1&vuelta=2#empate";
 }
 function ejemploVentas(){
-  return `<div class="linea"><h2>Ventas por canal</h2><div class="selector"><button>Cruce directo</button><button>Agrupar por pedido</button></div></div>
-    <p>Compara las dos consultas con los mismos datos. Fíjate en los pedidos P01 y P02.</p>
+  return `<div class="linea"><h2>Ventas por canal</h2><div class="selector"><button>Al unir los registros</button><button>Una vez por pedido</button></div></div>
+    <p>Partimos de cinco pedidos confirmados que suman 60 € en un ejercicio ficticio. Un pedido puede tener más de un registro de canal. Al unir las tablas, el informe muestra 100 €. ¿Qué pedidos se han contado dos veces?</p>
     <div class="ventas">
       <table><thead><tr><th>Pedido</th><th>Canal</th><th>Importe</th></tr></thead><tbody id="filas"></tbody></table>
       <div role="status"><span id="recuento"></span><strong id="importe"></strong><p id="lectura"></p></div>
     </div>
     <div class="criterio">
       <h3>¿Qué cifra usaría para decidir la inversión?</h3>
-      <p>Confirmaría 60 € en ventas. Solo 25 € tienen un canal claro. Antes de comparar la web con la tienda, revisaría los 20 € de P02, que figura en ambos canales, y los 15 € de P03, que no tiene canal.</p>
+      <p>Las ventas confirmadas suman 60 €. Tienen un canal claro 25 € (20 web y 5 tienda). Quedan 35 € por asignar a un canal (20 de P02, con dos canales, y 15 de P03, sin canal). P05 es un pedido válido de 0 €. Aclararía P02 y P03 antes de repartir el presupuesto.</p>
     </div>
     <details class="metodo">
       <summary>Por qué agrupar antes de unir las tablas</summary>
-      <p>Partimos de cinco pedidos confirmados. Antes del cruce ya hemos contado una sola vez la venta repetida de P01 y apartado P06 por tener importes contradictorios y P07 por no tener importe.</p>
-      <p>Al unir cada venta con todas sus coincidencias, SQL repite el importe por cada fila de canal. P01 tiene dos filas idénticas. P02 tiene dos canales diferentes. El cruce directo cuenta dos veces cada uno de esos pedidos.</p>
-      <p>En la consulta de conciliación, <code>GROUP BY id</code> deja una fila por pedido y <code>COUNT(DISTINCT canal)</code> distingue una repetición de un conflicto. Después, <code>LEFT JOIN</code> conserva incluso las ventas sin canal.</p>
+      <ol><li>Valida los importes. Cuenta una vez la venta repetida P01 y aparta P06 por importes contradictorios y P07 por importe ausente. Quedan cinco ventas. La consulta agrupa por identificador con <code>GROUP BY id</code>.</li><li>Revisa por separado los registros de canal por pedido. <code>COUNT(DISTINCT canal)</code> cuenta canales distintos. Los dos registros web idénticos de P01 cuentan como un canal y P02 sigue en revisión.</li><li>Conserva las cinco ventas, incluidas las que no tienen canal. Un <code>LEFT JOIN</code> mantiene esos pedidos en el informe.</li></ol>
       <p>Puedes comprobar la diferencia alternando las dos vistas de la tabla. El cálculo original contrasta los importes de Python y SQLite por pedido y comprueba que el reparto conserva las cinco ventas y los 60 €.</p>
     </details>
     <details class="metodo" id="conexion">
-      <summary>Otro caso · ¿Y si falla la conexión con la tienda?</summary>
-      <p>Esta simulación usa otro lote. La primera página da un subtotal provisional de 55 €. La segunda devuelve un error HTTP 503. Python conserva la primera página y vuelve a pedir la segunda una sola vez.</p>
+      <summary>Otro lote · Evitar publicar un informe incompleto</summary>
+      <p>En esta prueba local guardada, A–D son pedidos de otro lote. La tienda entrega los datos en dos partes. En la segunda, el servidor no está disponible temporalmente (HTTP 503). Python conserva la primera, con un subtotal provisional de 55 €, y vuelve a pedir solo la que falta.</p>
       <div class="selector red" role="group" aria-label="Resultado del reintento">
         <button type="button" aria-pressed="true">Se recupera</button>
         <button type="button" aria-pressed="false">Vuelve a fallar</button>
@@ -224,17 +222,19 @@ function ejemploVentas(){
 function iniciarConexion(){
   const botones=document.querySelectorAll("#conexion button");
   const resultados=[
-    `<strong>20 € confirmados</strong>
-    <p>El pedido A aparece dos veces con 20 € y se cuenta una vez. B llega con dos importes, 35 € y 38 €, y queda en revisión. C vale 0 €. D llega sin importe y también requiere revisión.</p>`,
+    `<strong>Llegaron ambas partes</strong>
+    <p>Se confirman 20 € de A y 0 € de C. A aparece dos veces y se cuenta una. B tiene dos importes, 35 € y 38 €, y D llega sin importe. Ambos quedan en revisión.</p>`,
     `<strong>Informe detenido</strong>
-    <p>Falta la segunda página. Los 55 € de la primera son provisionales. El programa termina con un aviso y evita publicar un total incompleto.</p>`
+    <p>Sigue faltando una parte. El programa detiene el informe y conserva el subtotal provisional de 55 € de la primera parte.</p>`
   ];
   function mostrar(i){
+    $("conexion").dataset.opcion=i;
     botones.forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
     $("respuesta-red").innerHTML=resultados[i];
   }
   botones.forEach((b,i)=>b.onclick=()=>mostrar(i));
-  mostrar(0);
+  $("conexion").open=leerOpcionDemo("lote");
+  mostrar(Number(leerOpcionDemo("reintento")));
 }
 function verVentas(i){
   const ventas=ejemplos.ventas[i];
@@ -242,10 +242,10 @@ function verVentas(i){
     <tr class="${["P01","P02"].includes(id)?"relevante":""}">
       <td>${id}</td><td>${canal}</td><td>${centimos/100} €</td>
     </tr>`).join("");
-  $("recuento").textContent=ventas.length+" filas · "+(i===0?"Cruce directo":"Agrupación por pedido");
+  $("recuento").textContent=ventas.length+" filas · "+(i===0?"Registros unidos":"Una fila por pedido");
   $("importe").textContent=ventas.reduce((n,f)=>n+f[2],0)/100+" €";
   $("lectura").textContent=i===0?
-    "Los pedidos P01 y P02 suman 20 € cada uno y ambos aparecen dos veces. P01 repite el canal web. P02 tiene dos canales distintos.":
+    "P01 repite el canal web. P02 aparece en dos canales distintos. Cada uno añade 20 € de más al informe. Eliminar filas idénticas aún dejaría P02 contado dos veces.":
     "Ahora cada venta cuenta una vez. P02 sigue en conflicto y P03 está sin asignar. Quedan 35 € por atribuir a un canal.";
 }
 const demos=Object.assign(Object.create(null),{
@@ -255,23 +255,26 @@ const demos=Object.assign(Object.create(null),{
 function detalleProyecto(p){
   const ejemplo=demos[p.id];
   const siguiente=proyectos[(proyectos.indexOf(p)+1)%proyectos.length];
-  const externas=(p.enlaces||[]).map(accion).join("");
+  const [principal,...resto]=p.enlaces||[];
+  const casos=p.id==="inference-lab"?resto.slice(0,-1):[];
+  const externas=principal?accion(principal)+(casos.length?accion(resto.at(-1)):""):"";
   return `<div class="linea">${volver()} ${volver("proyectos","Todos los proyectos")}</div>
     <div class="cabecera">
       <p class="kicker">${p.categoria}</p>
       <h1>${p.titulo}</h1>
-      <h2>${p.pregunta}</h2>
+      <h2>${p.funcion}</h2>
       <p class="bajada">${p.descripcion||""}</p>
     </div>
     ${ejemplo?`<div id="demo">${ejemplo.plantilla()}</div>`:""}
     ${externas?`<div class="botones">${externas}</div>`:""}
+    ${casos.length?`<details class="metodo"><summary>Otros casos</summary><div class="botones">${casos.map(accion).join("")}</div></details>`:""}
     <div class="columnas">
       ${p.aportacion?`<div><h2>Mi aportación</h2><p>${p.aportacion}</p></div>`:""}
       ${p.limite?`<div><h2>Alcance</h2><p>${p.limite}</p></div>`:""}
     </div>
     <div class="cierre linea">
       <span>${(p.tecnologias||[]).join(" · ")}</span>
-      ${siguiente!==p?`<a class="enlace" href="#proyecto/${siguiente.id}">Siguiente · ${siguiente.titulo} ${flecha}</a>`:""}
+      ${siguiente!==p?`<a class="enlace" href="#proyecto/${siguiente.id}">Siguiente · ${siguiente.titulo} · ${siguiente.pistaSiguiente} ${flecha}</a>`:""}
     </div>`;
 }
 function iniciarDemo(demo){
@@ -283,7 +286,12 @@ function iniciarDemo(demo){
     demo.mostrar(i);
   }
   botones.forEach((b,i)=>b.onclick=()=>elegir(i));
-  elegir(0);
+  const clave=location.hash==="#proyecto/inference-lab"?"ronda":"ventas";
+  elegir(Number(leerOpcionDemo(clave)));
+}
+
+function leerOpcionDemo(clave){
+  return new URLSearchParams(location.search).get(clave)==="1";
 }
 
 function navegar(){

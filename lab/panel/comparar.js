@@ -253,7 +253,11 @@ function comprobarPartes(f,exigirAmbas=false){
       info.textContent=(unidas?"Ambas partes en un solo texto. ":"")+n+" de 12 preguntas identificadas."+(n<12?" Las que falten suman cero.":"");
     }else if(exigirAmbas){info.textContent=mensaje;info.className="check incident";error||=mensaje}
   });
-  if(exigirAmbas)exigir(!error,error);
+  if(exigirAmbas&&error){
+    const paso=pasos.find(p=>p.querySelector(".check").textContent===error);
+    if(paso)paso.querySelector("textarea").dataset.pendiente="si";
+    throw new Error(error);
+  }
 }
 
 function numerar(){
@@ -680,6 +684,7 @@ function portada(){
       cantidad(filas.length,"ejecución","ejecuciones")+" en la prueba general de 24 preguntas."):
     "Este estudio incluye "+aplicaciones+". Puedes añadir la comparación general cuando quieras.")+
     (muestras?" Incluye respuestas simuladas.":"");
+  if(informe)$("narrative").textContent=cuaderno.lecturaGeneral(informe);
   general.href=filas.length?"#resultados":"#nuevo";
   general.querySelector("strong").textContent=filas.length&&!conRespuestas?"Sin respuestas":
     completas.length&&!pendientes?
@@ -697,7 +702,6 @@ function portada(){
   diferencias.querySelector(".explain").textContent=!filas.length?"Añade una comparación general.":
     !comunes?"No hay preguntas contestadas por "+(filas.length>2?"al menos dos opciones.":"ambas opciones."):
     (filas.length>2?"Entre las "+filas.length+" opciones · ":"")+alcance+(comunes<puntuadas?" Se puntuaron "+puntuadas+(filas.length>2?" en al menos dos.":" en ambas."):"");
-  $("alcanceGuardado").hidden=!avanzada.hayReferencia(documento);
   pedidos.querySelector(".explain").textContent=avanzada.textoMenu("pedidos");
   sql.querySelector("strong").textContent="Facturación y cobros";
   sql.querySelector(".explain").textContent=avanzada.textoMenu("sql");
@@ -705,10 +709,6 @@ function portada(){
   $("editarEstudio").textContent=filas.length?"Editar selección":"Añadir comparación";
   $("sources").replaceChildren();
   if(!informe)return;
-  if(documento.formato===formatoEstudio){
-    const otros=[documento.pedidos&&"pedidos",documento.sql&&"SQL"].filter(Boolean);
-    if(otros.length)$("sources").append(nodo("p","Aquí ves la prueba general. Al guardar conservarás también los datos de "+otros.join(" y ")+"."));
-  }
   filas.forEach((f,i)=>{
     const row=identificar(f,i);
     row.className="dataLine";
@@ -793,7 +793,7 @@ function analizarPar(lista){
   const cambios=grupos.soloA.length+grupos.soloB.length;
   $("pageTitle").textContent=comun===0?"Sin respuestas que comparar":
     cambios===0?"Coinciden los aciertos":aciertosA===aciertosB?"Misma nota, distintos errores":"Dónde cambian los aciertos";
-  $("scope").textContent="Elige dos opciones y pulsa una pregunta para comparar sus respuestas con la solución.";
+  $("scope").textContent="Una opción acierta y la otra falla entre las preguntas que ambas respondieron. «Solo A» y «Solo B» desglosan el total «Solo acertó una».";
   const balance=comun?"Ambas opciones respondieron a "+comun+" de "+lista.length+
     " preguntas. En esas respuestas, A acertó "+aciertosA+" y B, "+aciertosB+".":
     "Ninguna pregunta de esta selección tiene respuesta de ambas opciones.";
@@ -832,12 +832,14 @@ function revisar(vista){
     if(vista==="omisiones")return filas.some(f=>omite(f.estados[k]));
     return true;
   });
-  $("pageTitle").textContent=titulos[vista];
+  $("pageTitle").textContent=vista==="resultados"?
+    "Resultados · "+lista.length+" preguntas"+($("skill").value?" · "+areas[$("skill").value]:""):titulos[vista];
   $("scope").textContent=vista==="omisiones"?"Aquí aparecen las preguntas que al menos una opción dejó en blanco. Cada omisión suma cero.":
     "Cada acierto vale un punto. Elige un área o una pregunta para saber dónde se equivocó cada modelo.";
   $("results").hidden=vista!=="resultados";
   $("compararPar").hidden=vista!=="diferencias";
   $("verOmisiones").hidden=vista==="omisiones";
+  $("reglaOmisiones").hidden=vista!=="omisiones";
   const aviso=$("protocolNotice");
   const mezcla=new Set(filas.map(f=>f.criterio_vacios)).size>1;
   const vacioHistorico=filas.some(f=>f.origen==="archivo" && f.formularios_sin_claves.length);
@@ -911,6 +913,9 @@ function restaurarBorrador(id){
   $("nuevaPrueba"+id).open=pendiente.abierto;
   delete porRestaurar[id];
 }
+$("abrirDesdeAviso").onclick=()=>$("load").click();
+$("ejemploDesdeAviso").onclick=()=>$("ejemplos").querySelector("button").focus();
+
 function navegar(){
   const hash=location.hash.slice(1);
   const revision=["resultados","diferencias","omisiones"].includes(hash)&&Boolean(informe);
@@ -922,6 +927,11 @@ function navegar(){
   }
   if(hash==="pedidos"||hash==="sql")vista=hash;
   if(informe&&(hash==="metodo"||revision))vista=hash;
+  const editando=vista==="nuevo"&&Boolean(informe);
+  $("builderTitle").textContent=editando?"Inference Lab · Editar la comparación":"Inference Lab · Crear una comparación";
+  $("recalcularEstudio").hidden=!editando;
+  const solicitaEstudio=["inicio","resumen","resultados","diferencias","omisiones","metodo"].includes(hash);
+  $("estudioRequerido").hidden=vista!=="nuevo"||!solicitaEstudio;
   $("review").dataset.vista=revision?vista:"resultados";
   $("volverResultados").hidden=vista!=="omisiones";
   if(vista==="sql")sqlEstudio.mostrar(documento?.sql??null,Boolean(documento));
@@ -1076,7 +1086,9 @@ async function guardarBloque(nombre,bloque){
 }
 function avisar(err){
   $("error13").textContent=err.message;
-  $("error13").focus();
+  const pendiente=$("study").querySelector("textarea[data-pendiente]");
+  if(pendiente){delete pendiente.dataset.pendiente;pendiente.focus();}
+  else $("error13").focus();
 }
 $("study").onsubmit=async e=>{
   e.preventDefault();

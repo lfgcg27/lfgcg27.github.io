@@ -115,14 +115,14 @@ function perfil(){
       </section>
     </div>
     <section class="practica">
-      <h2>What I work on</h2>
+      <h2>What I work on</h2><p>Each area links to a related personal project.</p>
       <div class="tareas">
         <div><h3>AI evaluation</h3><p>I design tests for language models, compare errors and assess which answers are usable for each task.</p>
-        <a href="#proyecto/inference-lab" class="enlace">Explore Inference Lab ${flecha}</a></div>
+        <a href="#proyecto/inference-lab" class="enlace">Compare AI errors in Inference Lab ${flecha}</a></div>
         <div><h3>Automation</h3><p>I connect services using n8n, APIs and webhooks. I have integrated Supabase search with language model APIs.</p>
-        <a href="#proyecto/alfred" class="enlace">Explore Alfred ${flecha}</a></div>
+        <a href="#proyecto/alfred/presupuestos" class="enlace">See how I review quotes with n8n in Alfred ${flecha}</a></div>
         <div><h3>Data analysis</h3><p>I check data with Python and SQL and use Power BI and Looker Studio to explain results to teams.</p>
-        <a href="#proyecto/orderlens" class="enlace">Explore OrderLens ${flecha}</a></div>
+        <a href="#proyecto/orderlens" class="enlace">See how OrderLens checks sales totals ${flecha}</a></div>
       </div>
     </section>
     <div class="botones">${accion(["Download CV",cv])}${accion(["LinkedIn",linkedin])}${accion(["GitHub",github])}<a href="#contacto">Contact ${flecha}</a></div>`;
@@ -147,21 +147,21 @@ function filtrar(){
   const normalizar=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   const palabras=normalizar(busqueda).trim().split(/\s+/);
   const lista=proyectos.filter(p=>{
-    const contenido=normalizar([p.titulo,p.tituloCorto,p.categoria,p.pregunta,p.descripcion,...(p.tecnologias||[])].join(" "));
+    const contenido=normalizar([p.titulo,p.tituloCorto,p.categoria,p.resumen,p.funcion,p.descripcion,...(p.tecnologias||[])].join(" "));
     return palabras.every(palabra=>contenido.includes(palabra));
   });
   $("cantidad").textContent=lista.length+" of "+proyectos.length;
   $("listado").innerHTML=lista.map(p=>`<a class="fila" href="#proyecto/${p.id}">
     <div><span class="kicker">${p.categoria}</span><h2>${p.titulo}</h2></div>
-    <p>${p.pregunta}</p>${flecha}</a>`).join("")||'<p class="vacio">Try another name or technology.</p>';
+    <p>${p.resumen}</p>${flecha}</a>`).join("")||'<p class="vacio">Try another name or technology.</p>';
 }
 
 function ejemploModelos(){
-  return `<div class="linea"><h2>Sol 6.2 · 24 questions</h2>
+  return `<div class="linea"><h2>First example · Comparing two settings</h2>
       <div class="selector"><button>First run</button><button>Repeat run</button></div></div>
-    <p>Compare the same model at two effort levels. Each mark represents one question, in the same order for both settings.</p>
-    <div class="comparacion" id="notas"></div>
+    <p>These are saved GPT-6.2 Sol responses. Each position represents the same question in both rows.</p>
     <p class="leyenda"><span>✓ Correct</span><span>× Incorrect</span></p>
+    <div class="comparacion" id="notas"></div>
     <p role="status" id="conclusion"></p>
     <a id="detalle" class="enlace" target="_blank" rel="noopener" hreflang="en">View original answers and answer keys ${flecha}</a>
     <div class="criterio">
@@ -187,31 +187,29 @@ function verRonda(i){
       <strong>${24-errores.length} / 24</strong>
     </div>`).join("");
   $("conclusion").textContent=i===0?
-    "Both scored 22 out of 24. They differed on four questions. Each got two right that the other missed.":
-    "The tie disappeared on the same questions. High effort got all 24 right and medium effort missed four.";
+    "Both got 22 out of 24 right. They agreed on 20 correct answers. On the other four questions, each setting got two right that the other missed. In one question, the proposed production cost was 90, one below the minimum of 91.":
+    "I ran the same questions again. This time, high effort got four more right, with 24 correct compared with 20 at medium effort.";
   $("detalle").href=i===0?"../lab/explorar.html?lang=en&v=bi1#empate":"../lab/explorar.html?lang=en&v=bi1&vuelta=2#empate";
 }
 function ejemploVentas(){
-  return `<div class="linea"><h2>Sales by channel</h2><div class="selector"><button>Direct join</button><button>Group by order</button></div></div>
-    <p>Compare the two queries on the same data. Look at orders P01 and P02.</p>
+  return `<div class="linea"><h2>Sales by channel</h2><div class="selector"><button>Join the records</button><button>Count each order once</button></div></div>
+    <p>Five confirmed orders in this fictional exercise total €60. An order can have several channel records. The joined report shows €100. Which orders were counted twice?</p>
     <div class="ventas">
       <table><thead><tr><th>Order</th><th>Channel</th><th>Amount</th></tr></thead><tbody id="filas"></tbody></table>
       <div role="status"><span id="recuento"></span><strong id="importe"></strong><p id="lectura"></p></div>
     </div>
     <div class="criterio">
       <h3>Which total would I use to make an investment decision?</h3>
-      <p>I would confirm €60 in sales. Only €25 has a clear channel. Before comparing the website and the shop, I would review P02 (€20), listed under both channels, and P03 (€15), which has no channel.</p>
+      <p>Confirmed sales total €60. The channel is clear for €25 (€20 web and €5 shop). The remaining €35 needs a channel (€20 for P02 with two channels and €15 for P03 with none). P05 is a valid €0 order. I would resolve P02 and P03 before allocating the budget.</p>
     </div>
     <details class="metodo">
       <summary>Why group before joining the tables?</summary>
-      <p>We start with five confirmed orders. Before the join, we count the repeated sale P01 once, set aside P06 for conflicting amounts and set aside P07 for a missing amount.</p>
-      <p>Joining each sale to all its matches repeats the amount for each channel row. P01 has two identical rows and P02 has two different channels. The direct join counts both orders twice.</p>
-      <p>In the reconciliation query, <code>GROUP BY id</code> leaves one row per order and <code>COUNT(DISTINCT canal)</code> distinguishes duplicates from conflicts. A <code>LEFT JOIN</code> then retains sales with no channel.</p>
+      <ol><li>Validate sale amounts. Count the repeated sale P01 once, set aside P06 for conflicting amounts and P07 for the missing amount. Five sales remain. The SQL groups records by order ID with <code>GROUP BY id</code>.</li><li>Check each order’s channel records separately. <code>COUNT(DISTINCT canal)</code> counts different channels, so the two identical web records for P01 count as one channel while P02 stays in review.</li><li>Keep all five sales, including orders with no channel. A <code>LEFT JOIN</code> preserves those orders in the report.</li></ol>
       <p>Switch views to see the difference. The original calculation compares Python and SQLite amounts by order and checks that all five sales and the €60 total are preserved.</p>
     </details>
     <details class="metodo" id="conexion">
-      <summary>What if the shop connection fails?</summary>
-      <p>This simulation uses a different batch. The first page gives a provisional subtotal of €55. The second returns HTTP 503. Python keeps the first page and retries the second once.</p>
+      <summary>Another batch · Prevent an incomplete report</summary>
+      <p>In this saved local test, orders A–D belong to a separate batch. The shop sends records in two parts. At the second part the server is temporarily unavailable (HTTP 503). Python keeps the first part, with a provisional €55 subtotal, and requests only the missing part once more.</p>
       <div class="selector red" role="group" aria-label="Retry outcome">
         <button type="button" aria-pressed="true">Retry succeeds</button>
         <button type="button" aria-pressed="false">Retry fails</button>
@@ -224,17 +222,19 @@ function ejemploVentas(){
 function iniciarConexion(){
   const botones=document.querySelectorAll("#conexion button");
   const resultados=[
-    `<strong>€20 confirmed</strong>
-    <p>Order A appears twice at €20 and counts once. Order B has conflicting amounts (€35 and €38) and goes to review. C is a valid €0 order. D is missing the amount and also goes to review.</p>`,
+    `<strong>Both parts received</strong>
+    <p>€20 from A and €0 from C are confirmed. A appears twice and counts once. B has conflicting amounts (€35 and €38) and D has a missing amount. Both need review.</p>`,
     `<strong>Report stopped</strong>
-    <p>The second page is missing. The first page's €55 remains provisional. The program stops with a warning and withholds the incomplete total.</p>`
+    <p>One part is still missing. The program stops the report and keeps the provisional €55 subtotal from the first part.</p>`
   ];
   function mostrar(i){
+    $("conexion").dataset.opcion=i;
     botones.forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
     $("respuesta-red").innerHTML=resultados[i];
   }
   botones.forEach((b,i)=>b.onclick=()=>mostrar(i));
-  mostrar(0);
+  $("conexion").open=leerOpcionDemo("lote");
+  mostrar(Number(leerOpcionDemo("reintento")));
 }
 function verVentas(i){
   const ventas=ejemplos.ventas[i];
@@ -242,10 +242,10 @@ function verVentas(i){
     <tr class="${["P01","P02"].includes(id)?"relevante":""}">
       <td>${id}</td><td>${({"Tienda":"Shop","Sin asignar":"Unassigned","En conflicto":"Conflict"})[canal]||canal}</td><td>€${centimos/100}</td>
     </tr>`).join("");
-  $("recuento").textContent=ventas.length+" rows · "+(i===0?"Direct join":"Grouped by order");
+  $("recuento").textContent=ventas.length+" rows · "+(i===0?"Joined records":"One row per order");
   $("importe").textContent="€"+ventas.reduce((n,f)=>n+f[2],0)/100;
   $("lectura").textContent=i===0?
-    "P01 and P02 are worth €20 each and both appear twice. P01 has a duplicate Web row. P02 has two different channels.":
+    "P01 repeats the web channel. P02 appears under two different channels. Each adds an extra €20 to the report. Removing identical rows would still leave P02 counted twice.":
     "Each sale now counts once. P02 still has a conflict and P03 is unassigned. €35 still needs a channel assignment.";
 }
 const demos=Object.assign(Object.create(null),{
@@ -255,23 +255,26 @@ const demos=Object.assign(Object.create(null),{
 function detalleProyecto(p){
   const ejemplo=demos[p.id];
   const siguiente=proyectos[(proyectos.indexOf(p)+1)%proyectos.length];
-  const externas=(p.enlaces||[]).map(accion).join("");
+  const [principal,...resto]=p.enlaces||[];
+  const casos=p.id==="inference-lab"?resto.slice(0,-1):[];
+  const externas=principal?accion(principal)+(casos.length?accion(resto.at(-1)):""):"";
   return `<div class="linea">${volver()} ${volver("proyectos","All projects")}</div>
     <div class="cabecera">
       <p class="kicker">${p.categoria}</p>
       <h1>${p.titulo}</h1>
-      <h2>${p.pregunta}</h2>
+      <h2>${p.funcion}</h2>
       <p class="bajada">${p.descripcion||""}</p>
     </div>
     ${ejemplo?`<div id="demo">${ejemplo.plantilla()}</div>`:""}
     ${externas?`<div class="botones">${externas}</div>`:""}
+    ${casos.length?`<details class="metodo"><summary>Other cases</summary><div class="botones">${casos.map(accion).join("")}</div></details>`:""}
     <div class="columnas">
       ${p.aportacion?`<div><h2>My contribution</h2><p>${p.aportacion}</p></div>`:""}
       ${p.limite?`<div><h2>Scope</h2><p>${p.limite}</p></div>`:""}
     </div>
     <div class="cierre linea">
       <span>${(p.tecnologias||[]).join(" · ")}</span>
-      ${siguiente!==p?`<a class="enlace" href="#proyecto/${siguiente.id}">Next · ${siguiente.titulo} ${flecha}</a>`:""}
+      ${siguiente!==p?`<a class="enlace" href="#proyecto/${siguiente.id}">Next · ${siguiente.titulo} · ${siguiente.pistaSiguiente} ${flecha}</a>`:""}
     </div>`;
 }
 function iniciarDemo(demo){
@@ -283,7 +286,12 @@ function iniciarDemo(demo){
     demo.mostrar(i);
   }
   botones.forEach((b,i)=>b.onclick=()=>elegir(i));
-  elegir(0);
+  const clave=location.hash==="#proyecto/inference-lab"?"ronda":"ventas";
+  elegir(Number(leerOpcionDemo(clave)));
+}
+
+function leerOpcionDemo(clave){
+  return new URLSearchParams(location.search).get(clave)==="1";
 }
 
 function navegar(){

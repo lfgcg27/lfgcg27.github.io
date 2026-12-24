@@ -36,7 +36,7 @@ const menuLab=(()=>{
   function volver(enlace,hayEstudio){
     const propio=hayEstudio||document.getElementById("estudioLocal");
     enlace.href=propio?"#inicio":destino("index.html");
-    enlace.textContent=propio?"← Mi estudio":"← Portada";
+    enlace.textContent=propio?"← Mi estudio":"← Inicio de Inference Lab";
   }
   return {nombres,leer,destino,volver,elegir};
 })();

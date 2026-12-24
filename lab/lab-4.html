@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Un pedido de tres minutos cambia la comparación entre dos planes de impresión. Explora doce jornadas y comprueba qué ocurre al repetir la prueba.">
-<title>Tres minutos de margen · Inference Lab</title>
+<title>Planificar los pedidos de una imprenta · Inference Lab</title>
 <link rel="alternate" hreflang="en" href="lab-4-en.html">
 <link rel="stylesheet" href="panel/bienvenida.css">
 <link rel="stylesheet" href="lab-1.css">
@@ -17,17 +17,17 @@
 <body class="portada">
 <a class="skip" href="#main">Saltar al caso</a>
 <main id="main">
-<header class="lab-bar"><a class="lab-portfolio" href="index.html?v=bi1#portico">← Inference Lab</a>
+<header class="lab-bar"><a class="lab-portfolio" href="index.html?v=bi1#portico">← Inicio de Inference Lab</a>
 <details class="idioma"><summary>Seleccionar idioma</summary><div class="opciones-idioma"><span lang="es" aria-current="true">Español</span><a id="language" href="lab-4-en.html" lang="en" hreflang="en">English</a></div></details></header>
 <div class="case-intro split">
 <div class="opening-copy">
 <p class="kicker">Planificación de pedidos</p>
-<h1><span>Tres minutos</span> de margen.</h1>
+<h1>Inference Lab · Planificar los pedidos de una imprenta</h1><p class="lead">Comparé planes de IA con el mejor plan que calculó un programa para 12 jornadas ficticias. Quería saber si cambiar de modelo o pedir más razonamiento ayudaba a entregar a tiempo los trabajos de mayor valor.</p><h2>Jornada 12 · Tres minutos de margen</h2>
 <p class="lead">Una imprenta tiene una sola máquina y cuatro pedidos. El modelo de IA propone parar en el minuto 7. ¿Hay tiempo para imprimir uno más?</p>
 <p>Cada entrega puntual suma puntos. La IA eligió imprimir B y D. Al terminar D ya está disponible el pedido C. Usa el mismo papel, tarda tres minutos y vale 40 puntos si se termina antes o justo en el minuto 10.</p>
 </div>
 <div class="card proof" id="proof">
-<div class="pair"><span class="kicker">Plan de la IA · Jornada 12 de 12</span><b class="ticks" aria-hidden="true"><i></i><i></i><i></i></b></div>
+<div class="pair"><span class="kicker" id="proof-label">Plan guardado de Astra · esfuerzo bajo</span><b class="ticks" aria-hidden="true"><i></i><i></i><i></i></b></div>
 <div class="scoreline"><strong id="earned">103</strong> <span>de 143 puntos posibles</span></div>
 <div class="sample" aria-hidden="true">
 <div class="time"><span>0</span><span>2</span><span>5</span><span>7</span><span>10</span></div>
@@ -54,7 +54,7 @@
 </div>
 </section>
 <section id="comparar" aria-labelledby="compare">
-<h2 id="compare">¿Qué porcentaje del máximo consiguió cada modelo?</h2>
+<h2 id="compare">¿Qué porcentaje del máximo consiguió cada modelo?</h2><p>Lee los resultados en tres pasos. Compara Luna y Astra al mismo esfuerzo, después los dos esfuerzos de Astra y, por último, activa la corrección. La jornada 12 ilustra el cálculo: 103 de 143 puntos son el 72,03 % del máximo. Una diferencia positiva favorece al segundo plan.</p>
 <p>Un programa calculó el máximo de puntos que se podía conseguir cada día. En la jornada 12, los 103 puntos del plan original representan el 72,03 % de los 143 posibles. La gráfica promedia los porcentajes de las doce jornadas, dando el mismo peso a cada día.</p>
 <div class="panelgrid">
 <div class="card aggregate">
