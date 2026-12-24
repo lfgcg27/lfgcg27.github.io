@@ -3,3 +3,5 @@ body>nav{align-items:center;z-index:2}
 body>nav select{font:inherit;color:#dcf4fb;background:#101721;border-radius:20px;padding:7px 12px;border:1px solid #587283;max-width:min(100%,19rem);min-width:0}
 main h2{scroll-margin-top:9rem}
 @media(max-width:620px){body>nav{padding:.55rem 0;gap:6px}body>nav select{max-width:100%;width:100%}}
+
+main td a{display:inline-flex;align-items:center;min-height:24px}

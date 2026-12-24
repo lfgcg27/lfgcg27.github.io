@@ -317,7 +317,7 @@
     [/^Respuesta al mensaje ([PQ])$/, "Response to message $1"],
     [/^Revisa el mensaje ([PQ])\. Contiene respuestas de otro cuestionario\.$/, "Check message $1. It contains responses to another questionnaire."],
     [/^Falta (\w+) en la respuesta ([PQ])\.$/, "$1 is missing from response $2."],
-    [/^Añadido (.+)\. Pulsa «Guardar estudio» para conservar el estudio\.$/, "Added $1. Select “Save study” to keep the study."],
+    [/^Añadido (.+)\. Pulsa «Descargar estudio» para guardar una copia en formato JSON\.$/, "Added $1. Select “Download study” to save a JSON copy."],
 
     [/^(Decidir si tramitar 18 mensajes|Probar facturas de agua y pagos pendientes) · (.+)$/, (_, titulo, nota) =>
       literal(titulo) + " · " + parte(nota)],

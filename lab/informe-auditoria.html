@@ -1,9 +1,10 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script defer src="panel/idioma.js?v=lab-2412-2"></script>
+<script defer src="panel/idioma.js?v=web-2412-3"></script>
 <script defer src="panel/idioma-informes.js"></script>
-<title>Auditoría técnica de Inference Lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="panel/informes.css?v=nav-2412-1"><link rel="stylesheet" href="../cabecera.css?v=lang-pair-1">
+<meta name="description" content="Auditoría técnica de Inference Lab. Evidencia, límites y comprobaciones para reproducir los resultados de la evaluación.">
+<title>Auditoría técnica de Inference Lab</title><link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="panel/informes.css?v=web-2412-3"><link rel="stylesheet" href="../cabecera.css?v=lang-pair-1">
 <link rel="stylesheet" href="panel/idioma.css?v=lang-pair-1">
-<link rel="stylesheet" href="panel/continuidad.css?v=lab-2412-2">
+<link rel="stylesheet" href="panel/continuidad.css?v=web-2412-3">
 <body>
 <nav><a href="index.html">← Inicio de Inference Lab</a><a href="explorar.html#metodo">Volver al método</a></nav>
 <main><small>Inference Lab · Informe histórico</small>
@@ -12,8 +13,8 @@
 <aside>Este informe describe la revisión del 17 de diciembre. Las rutas, los archivos y los comandos citados corresponden al proyecto de Python y no se incluyen en esta demo web. En las tablas anchas puedes desplazarte a los lados.</aside>
 <p>Esta revisión del 17 de diciembre comprueba si el código reproduce las notas guardadas. Reto usa 24 preguntas por ajuste y vuelta. Decisiones usa otros 24 problemas. Dos vueltas de Decisiones suman 48 respuestas por ajuste. Dos vueltas de cada uno de los dos estudios dan 96 respuestas sobre 48 problemas distintos. Elegir un modelo para otra tarea exigiría comprobarlo con datos nuevos.</p>
 <p><strong>Dictamen.</strong> El proyecto está preparado para una demostración técnica de portfolio. Permite reproducir la puntuación de entregas guardadas, detectar incoherencias entre originales y copias, y explicar cómo cambia una comparación según el criterio de corrección. La evidencia disponible deja abierta la elección entre los esfuerzos medio y alto de GPT-6.2 Sol. Ninguna de las correcciones de esta auditoría cambió los aciertos registrados.</p>
-<h2>Qué se pudo reproducir</h2>
-<section tabindex="0" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Estudio</th><th scope="col">Evidencia comprobada</th><th scope="col">Lectura</th></tr></thead><tbody>
+<h2 id="apartado-1">Qué se pudo reproducir</h2>
+<section tabindex="0" aria-labelledby="apartado-1"><table><thead><tr><th scope="col">Estudio</th><th scope="col">Evidencia comprobada</th><th scope="col">Lectura</th></tr></thead><tbody>
 <tr><td><a href="informe-ronda.html">Ronda amplia</a></td><td>27 configuraciones × 24 problemas. Bajo 81, medio 119 y alto 148 aciertos sobre 216 por esfuerzo.</td><td>De los 29 aciertos netos de alto frente a medio, 13 corresponden a pares contestados por ambos y 16 a diferencias de cobertura.</td></tr>
 <tr><td><span title="En el paquete de Python · decisiones.md">Decisiones</span></td><td>En dos vueltas, Sol medio 46/48, Sol alto 47/48 y Astra 6.3 alto 42/48.</td><td>En 19 de los 24 problemas acertaron todos en ambas vueltas.</td></tr>
 <tr><td><span title="En el paquete de Python · reto.md">Reto</span> y Decisiones</td><td>Sol medio 88/96 y alto 93/96. En las primeras vueltas empataron a 45/48. En las segundas obtuvieron 43 y 48.</td><td>La diferencia se concentra en la repetición. Los 96 registros por esfuerzo representan 48 problemas.</td></tr>
@@ -22,8 +23,8 @@
 <tr><td><span title="En el paquete de Python · estudio.md">Piloto</span> y <span title="En el paquete de Python · comparacion.md">parejas</span></td><td>Dos perfiles aprobaron correctamente 10 de 18 pedidos cada uno. La regla consiguió cinco. En parejas, los perfiles ligero y equilibrado resolvieron 12 y 18 de 18.</td><td>Las muestras son pequeñas y entre perfiles cambiaron varios factores a la vez.</td></tr>
 </tbody></table></section>
 <p>Los cuatro módulos principales suman 200 ejercicios de desarrollo. La ronda amplia se limita a los 24 de Reto. El banco anterior por parejas aporta 12 anclas reutilizadas. Sumar estudios como si todos fueran independientes inflaría la evidencia.</p>
-<h2>Incidencias y correcciones</h2>
-<section tabindex="0" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Prioridad</th><th scope="col">Prueba del problema</th><th scope="col">Cambio verificado</th></tr></thead><tbody>
+<h2 id="apartado-2">Incidencias y correcciones</h2>
+<section tabindex="0" aria-labelledby="apartado-2"><table><thead><tr><th scope="col">Prioridad</th><th scope="col">Prueba del problema</th><th scope="col">Cambio verificado</th></tr></thead><tbody>
 <tr><td>Alta</td><td>En una copia de GPT-5.6 Luna alto, cambiar X02 de la respuesta normalizada elevaba el total de 8 a 9. Solo la matriz comprobaba la respuesta original.</td><td>El <span title="En el paquete de Python · evaluar.py">corrector común</span> valida el original al puntuar, comparar, resumir y generar la matriz. Rechaza cambios en respuestas presentes y solo admite null para completar ausencias.</td></tr>
 <tr><td>Alta</td><td>Retirar el original incompleto de esa copia elevaba el resultado estricto de 5 a 8.</td><td>Las cinco fichas afectadas registran los ocho originales con SHA-256 del texto UTF-8 normalizado a saltos LF. La falta de un original registrado o una huella distinta bloquea el cálculo.</td></tr>
 <tr><td>Media</td><td>La consola con salida redirigida en CP1252 fallaba al escribir el símbolo ≤.</td><td>Las cinco herramientas imprimen en UTF-8 al redirigir. Se contrastaron los textos generados con los cuestionarios, incluidos 20 formularios de desarrollo.</td></tr>
@@ -32,14 +33,14 @@
 <tr><td>Baja</td><td>En P02-F de SQL se descartaban cuotas negativas además del cero. En Q04-F se eliminaban también los ceros al descartar importes negativos.</td><td>Se ajustaron los predicados al texto y se probó una cuota negativa. Los 72 escenarios y las 432 decisiones de detección conservan sus resultados.</td></tr>
 </tbody></table></section>
 <p>También se rechazan comparaciones de una carpeta consigo misma y números JSON que desbordan a infinito. Las pruebas nuevas están en <span title="En el paquete de Python · test_auditoria.py">test_auditoria.py</span>.</p>
-<h2>Límites que afectan a la interpretación</h2>
+<h2 id="apartado-3">Límites que afectan a la interpretación</h2>
 <ul>
 <li><strong>Interrupciones.</strong> Para GPT-6 Sol alto se recuperaron dos formularios tras un corte antes de recibir respuesta. Las entregas vacías de GPT-6 Luna sí se puntuaron. Si se exigiera éxito a la primera solicitud y se descontaran los 14 aciertos del reintento, la ventaja global de alto bajaría de 29 a 15. Es un análisis de sensibilidad. Se desconoce la causa del corte.</li>
 <li><strong>Posición y dificultad.</strong> Las áreas de Reto ocupan posiciones fijas. Los resultados por área pueden reflejar omisiones por posición. La saturación en Regresión impide ordenar a los siete participantes.</li>
 <li><strong>Procedencia.</strong> Las sesiones se identifican por la configuración solicitada. No se verificaron de forma independiente el modelo efectivo, la latencia, el consumo ni el coste. Las huellas incorporadas ahora sirven para detectar cambios posteriores. No acreditan la transcripción original.</li>
 <li><strong>Alcance de la revisión.</strong> Hubo comprobaciones separadas del método, el código y las claves con asistencia de IA. Se recalcularon por vías alternativas las familias 01, 07, 09 y 11 de Reto y los cinco problemas de Decisiones que registraron errores. El resto de los cotejos con controles existentes no supone una nueva resolución humana de cada pregunta. La reserva externa quedó fuera de la auditoría.</li>
 </ul>
-<h2>Cómo verificarlo</h2>
+<h2 id="apartado-4">Cómo verificarlo</h2>
 <p>Desde la carpeta del proyecto, con Python 3.12 y su biblioteca estándar, ejecuta las siguientes órdenes. No envían solicitudes a modelos.</p>
 <pre tabindex="0"><code>python -m unittest -q
 python matriz.py
@@ -47,5 +48,5 @@ python evaluar.py reto --puntuar ensayos/reto/56_luna_alto
 python evaluar.py decisiones --resumir ensayos/decisiones
 python regresion.py</code></pre>
 <p>En la revisión pasaron 91 pruebas. El ejemplo de Luna devuelve 8 aciertos por caso y 5 con formato estricto. Sus tres identificadores ausentes son X01, X06 y X07. También se recalcularon los 567 valores del panel histórico con la función JavaScript de la página y se cotejaron con las respuestas disponibles. Esa comprobación se hizo sobre la versión histórica. La <a href="explorar.html#modelos">vista actual</a> usa los datos de <code>panel/datos.js</code>. La prueba <code>test_matriz.py</code> contrasta sus 27 configuraciones con los registros de la primera vuelta.</p>
-</main><script defer src="panel/menu.js?v=bi1"></script><script defer src="panel/continuidad.js?v=lab-2412-2"></script>
+</main><script defer src="panel/menu.js?v=bi1"></script><script defer src="panel/continuidad.js?v=web-2412-3"></script>
 </body></html>

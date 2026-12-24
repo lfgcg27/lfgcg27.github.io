@@ -36,6 +36,7 @@ select:hover,.actions13 button:hover,.del:hover{background:#1b2232;border-color:
 .finish{border-top:1px solid var(--line);margin-top:6px;padding-top:21px}
 #error13,.notice{color:#ffb48e;overflow-wrap:anywhere}
 #error13:focus{outline:none}
+main summary{min-height:24px}
 #results{margin:24px 0 36px}
 .resultLine{padding:15px 0;border-block-start:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 1fr;width:100%;text-align:left}
 .resultLine b,.dataLine b{font-size:17px;font-weight:550;overflow-wrap:anywhere}

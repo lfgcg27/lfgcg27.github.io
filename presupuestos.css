@@ -7,7 +7,7 @@
 #af-ofertas:before{box-shadow:0 0 9px 2px var(--menta),0 0 29px 6px #46bba9}
 .pf{--estado:var(--violeta);margin-top:14px}
 .pf .af-secuencia{justify-content:flex-start;gap:clamp(25px,5vw,74px);padding-bottom:0}
-.pf .af-secuencia span{padding:0 2px 12px;font-size:16px}
+.pf .af-secuencia a{padding:0 2px 12px;font-size:16px}
 .pf .af-secuencia small{color:inherit}
 .pf h1{font-size:clamp(46px,4.7vw,78px);line-height:1.04;letter-spacing:-.063em;text-wrap:balance;margin:11px 0 18px}
 .pf h3{font-size:22px;letter-spacing:-.035em;margin:0 0 10px}
@@ -104,8 +104,8 @@
   .af-pruebas .af-atajo{font-size:14px}
 }
 @media(max-width:760px){
-  .pf .af-secuencia{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .pf .af-secuencia span{justify-content:center;text-align:center;font-size:14px;line-height:1.25;height:100%;padding-bottom:9px}
+  .pf .af-secuencia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .pf .af-secuencia a{justify-content:center;text-align:center;font-size:14px;line-height:1.25;height:100%;padding-bottom:9px}
   .pf .af-secuencia small{display:none}
   .pf{margin-top:8px}
   .pf-intro,.pf-documentos,.pf-visor,#pf-respuesta{grid-template-columns:100%;gap:20px}
@@ -140,9 +140,12 @@
   .af-pruebas{gap:14px}
 }
 @media(max-width:380px){
-  .pf .af-secuencia span,.pf-controles button,.pf-elegir :is(button,select){font-size:13px}
+  .pf .af-secuencia a,.pf-controles button,.pf-elegir :is(button,select){font-size:13px}
   .pf .af-secuencia{gap:5px}
   .pf-escala span{width:auto}
   .pf-barra .linea{font-size:13px;column-gap:5px}
   .pf-doc h3{font-size:23px}
 }
+
+.pf .af-secuencia a{overflow-wrap:anywhere;min-width:0}
+.pf-volver{margin-top:4px}

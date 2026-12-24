@@ -71,19 +71,27 @@ function perfil(){
       <div>
         <section>
           <h2>Experiencia</h2>
-          <details>
-            <summary><span>Vitaly <small>Técnico de proyectos (IA y automatización)</small></span></summary>
+          <div class="puesto">
+            <h3>Vitaly</h3>
+            <p>Técnico de proyectos (IA y automatización)</p>
             <p class="fecha">Abril de 2025 – actualidad</p>
+            <p class="aporte-visible">Responsable técnico de la primera fase de un portal de IA, con integración de flujos de n8n.</p>
+            <details><summary>Más sobre Vitaly</summary>
             <p>Fui responsable técnico de la primera fase de un portal de IA. Revisé el código en Python generado con IA para el servidor, integré flujos de n8n y preparé el traspaso al equipo de Tecnología.</p>
             <p>Para orientar la elección de modelos, comparé respuestas de ChatGPT, Gemini y Claude en tareas de redacción y análisis. Revisé las puntuaciones sobre respuestas anonimizadas y ponderé los resultados según la tarea.</p>
             <p>En Looker Studio separé el número de usuarios acumulados de la actividad reciente. Así el equipo podía distinguir el alcance de la herramienta del uso que seguía teniendo.</p>
-          </details>
-          <details>
-            <summary><span>Nubita Data Solutions <small>Prácticas en ingeniería de datos</small></span></summary>
+            </details>
+          </div>
+          <div class="puesto">
+            <h3>Nubita Data Solutions</h3>
+            <p>Prácticas en ingeniería de datos</p>
             <p class="fecha">Marzo – julio de 2025</p>
+            <p class="aporte-visible">Apliqué SQL y Power BI para decidir cuándo reponer en un caso de inventario ficticio.</p>
+            <details><summary>Más sobre Nubita Data Solutions</summary>
             <p>En un caso de inventario con datos ficticios, usé SQL en Snowflake para clasificar productos por ventas y calcular su rotación. En Power BI mostré cuánto pedir y cuándo reponer.</p>
             <p>Aprendí a convertir una métrica en una decisión de compra. Dos productos con ventas parecidas pueden necesitar reposiciones distintas si sus existencias son diferentes.</p>
-          </details>
+            </details>
+          </div>
         </section>
         <section class="idiomas">
           <h2>Idiomas</h2>
@@ -191,12 +199,12 @@ function verRonda(i){
     "Ambos acertaron 22 de 24. Coincidieron en 20 aciertos. En las otras cuatro preguntas, cada ajuste acertó dos que el otro falló. En una pregunta, el coste de producción propuesto fue 90, por debajo del mínimo de 91.":
     "Volví a pasar las mismas preguntas. Esta vez el ajuste alto acertó cuatro más: 24 frente a 20 del ajuste medio.";
   const segunda=i===1?"&vuelta=2":"";
-  $("detalle").href="lab/explorar.html?desde=ficha&v=lab-2412-2"+segunda+"#empate";
+  $("detalle").href="lab/explorar.html?desde=ficha&v=web-2412-3"+segunda+"#empate";
   const demo=document.querySelector(".entrar-lab a");
-  demo.href=demo.href.split("?")[0]+"?desde=ficha&v=lab-2412-2"+segunda+"#ejemplo";
+  demo.href=demo.href.split("?")[0]+"?desde=ficha&v=web-2412-3"+segunda+"#ejemplo";
 }
 function ejemploVentas(){
-  return `<div class="linea"><h2>Ventas por canal</h2><div class="selector"><button>Al unir los registros</button><button>Una vez por pedido</button></div></div>
+  return `<div class="linea"><h2>Ventas por canal</h2><div class="selector"><button>Filas del cruce</button><button>Contar cada pedido una vez</button></div></div>
     <p>Partimos de cinco pedidos confirmados que suman 60 € en un ejercicio ficticio. Un pedido puede tener más de un registro de canal. Al unir las tablas, el informe muestra 100 €. ¿Qué pedidos se han contado dos veces?</p>
     <div class="ventas">
       <table><thead><tr><th>Pedido</th><th>Canal</th><th>Importe</th></tr></thead><tbody id="filas"></tbody></table>
@@ -246,11 +254,11 @@ function verVentas(i){
     <tr class="${["P01","P02"].includes(id)?"relevante":""}">
       <td>${id}</td><td>${canal}</td><td>${centimos/100} €</td>
     </tr>`).join("");
-  $("recuento").textContent=ventas.length+" filas · "+(i===0?"Registros unidos":"Una fila por pedido");
+  $("recuento").textContent=ventas.length+(i===0?" filas · Registros unidos":" pedidos · Contados una vez");
   $("importe").textContent=ventas.reduce((n,f)=>n+f[2],0)/100+" €";
   $("lectura").textContent=i===0?
     "P01 repite el canal web. P02 aparece en dos canales distintos. Cada uno añade 20 € de más al informe. Eliminar filas idénticas aún dejaría P02 contado dos veces.":
-    "Ahora cada venta cuenta una vez. P02 sigue en conflicto y P03 está sin asignar. Quedan 35 € por atribuir a un canal.";
+    "25 € tienen un canal claro y 35 € quedan por atribuir. P02 tiene canales en conflicto y P03 sigue sin canal.";
 }
 const demos=Object.assign(Object.create(null),{
   "inference-lab":{plantilla:ejemploModelos,mostrar:verRonda},
@@ -270,8 +278,8 @@ function detalleProyecto(p){
       <p class="bajada">${p.descripcion||""}</p>
     </div>
     ${casos.length?`<div class="botones entrar-lab">${accion(principal)}
-      <a href="lab/index.html?desde=ficha&v=lab-2412-2#menu">Explorar casos →</a>
-      <a href="lab/comparar.html?desde=ficha&v=lab-2412-2#nuevo">Mi estudio →</a></div>`:""}
+      <a href="lab/index.html?desde=ficha&v=web-2412-3#menu">Explorar casos →</a>
+      <a href="lab/comparar.html?desde=ficha&v=web-2412-3#nuevo">Crear estudio →</a></div>`:""}
     ${ejemplo?`<div id="demo">${ejemplo.plantilla()}</div>`:""}
     ${externas?`<div class="botones">${externas}</div>`:""}
     ${casos.length?`<details class="metodo"><summary>Otros casos</summary><div class="botones">${casos.map(accion).join("")}</div></details>`:""}
@@ -302,6 +310,11 @@ function leerOpcionDemo(clave){
 }
 
 function navegar(){
+  if(location.hash==="#contenido"&&vistaAnterior){
+    history.replaceState(history.state,"","#"+vistaAnterior);
+    saltarAlContenido();
+    return;
+  }
   if(location.hash==="#proyecto/pedidos")history.replaceState(null,"","#proyecto/orderlens");
   const ruta=location.hash.slice(1)||"inicio";
   const vistas={perfil,contacto,proyectos:catalogo};
@@ -333,7 +346,7 @@ function navegar(){
       $("buscar").oninput=e=>{busqueda=e.target.value;filtrar()};
       filtrar();
     }
-    document.title=interior.querySelector("h1").textContent+" · Luis Flores Godoy";
+    document.title=(ruta==="perfil"?"Experiencia y formación":interior.querySelector("h1").textContent)+" · Luis Flores Godoy";
     interior.focus({preventScroll:true});
   }
   actualizarEscena();
@@ -341,6 +354,17 @@ function navegar(){
   recorrido.mostrar(ruta);
   vistaAnterior=ruta;
 }
+function saltarAlContenido(){
+  const encabezado=document.querySelector("#inicio:not([hidden]) h1,#interior:not([hidden]) h1");
+  if(!encabezado)return;
+  encabezado.tabIndex=-1;
+  encabezado.focus({preventScroll:true});
+  encabezado.scrollIntoView({block:"start"});
+}
+document.querySelector(".skip").addEventListener("click",event=>{
+  event.preventDefault();
+  saltarAlContenido();
+});
 dibujarFirma();
 destacar();
 const actualizarEscena=crearEscena();

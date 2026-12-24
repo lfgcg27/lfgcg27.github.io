@@ -192,7 +192,7 @@ function prepararParte(f,l){
   q(".instruction").textContent=l==="X"?"Abre un chat nuevo. Pega las 12 preguntas y envíalas sin activar herramientas.":"Abre otro chat con el mismo modelo. Envía las otras 12 preguntas.";
   q(".paste span").textContent="Pega aquí la respuesta del chat";
   const boton=q(".copyPart");
-  boton.textContent=l==="X"?"Copiar primer mensaje":"Copiar segundo mensaje";
+  boton.textContent=l==="X"?"Copiar primer mensaje (en español)":"Copiar segundo mensaje (en español)";
   boton.onclick=async()=>{
     try{
       await navigator.clipboard.writeText(cuestionario(l));
@@ -284,6 +284,75 @@ function estadoManual(f){
   return JSON.stringify(Array.from(campos,c=>c.value));
 }
 
+function prepararImportacion(archivos,textos,actuales){
+  const nuevas=new Map();
+  const vacios=[];
+  function asignar(letra,valor){
+    exigir(!nuevas.has(letra),"Hay dos archivos para la misma parte: "+letra+".");
+    nuevas.set(letra,valor);
+  }
+  textos.forEach((texto,i)=>{
+    const respuestas=Object.entries(objeto(texto));
+    if(!respuestas.length){
+      const letra=/^([xy])\.(txt|json)$/i.exec(archivos[i].name)?.[1];
+      if(letra)asignar(letra.toUpperCase(),texto);
+      else vacios.push(texto);
+      return;
+    }
+    for(const [k,v] of respuestas){
+      exigir(ids.includes(k),"Identificador ajeno a la prueba: "+k+".");
+      exigir(valorValido(v),k+" debe contener enteros seguros, textos, listas o null.");
+    }
+    for(const letra of ["X","Y"]){
+      const parte=respuestas.filter(([k])=>k.startsWith(letra));
+      if(parte.length)asignar(letra,parte.length===respuestas.length?texto:JSON.stringify(Object.fromEntries(parte),null,2));
+    }
+  });
+  if(vacios.length===2){
+    asignar("X",vacios[0]);
+    asignar("Y",vacios[1]);
+  }else if(vacios.length){
+    const ausentes=["X","Y"].filter(l=>!nuevas.has(l));
+    exigir(ausentes.length===1,"Un archivo vacío debe llamarse X.txt o Y.txt para indicar su parte.");
+    asignar(ausentes[0],vacios[0]);
+  }
+  if(nuevas.size===2)return {nuevas,valores:[nuevas.get("X"),nuevas.get("Y")]};
+
+  const [letra,valor]=nuevas.entries().next().value;
+  const i=letra==="X"?0:1, j=1-i;
+  const valores=actuales.slice();
+  const conserva=[];
+  let intacto=false;
+  // La persona pudo pegar X e Y juntas o en casillas invertidas.
+  actuales.forEach((texto,indice)=>{
+    if(!texto.trim())return;
+    try{
+      const datos=Object.entries(objeto(texto));
+      const restante=datos.filter(([k])=>!k.startsWith(letra));
+      if(indice===j&&restante.length===datos.length)intacto=true;
+      if(restante.length)conserva.push({texto,restante,completo:restante.length===datos.length});
+    }catch(err){
+      exigir(indice===j,"Corrige el texto de la casilla de destino antes de importar para no perder la otra parte.");
+      intacto=true;
+    }
+  });
+  exigir(conserva.length<=1,"La otra parte aparece en las dos casillas. Reúne sus respuestas antes de importar.");
+  if(conserva.length){
+    const [{texto,restante,completo}]=conserva;
+    exigir(!intacto||texto===actuales[j],"La otra parte tiene texto en ambas casillas. Reúne sus respuestas antes de importar.");
+    valores[j]=completo?texto:JSON.stringify(Object.fromEntries(restante),null,2);
+  }else if(!intacto)valores[j]="";
+  valores[i]=valor;
+  return {nuevas,valores};
+}
+
+const sinEvaluar=f=>f.hasAttribute("aria-busy")||estadoManual(f)!==f.manualInicial;
+window.addEventListener("beforeunload",event=>{
+  if(![...$("entries").children].some(sinEvaluar))return;
+  event.preventDefault();
+  event.returnValue="";
+});
+
 function agregar(s={}){
   const f=$("entry").content.firstElementChild.cloneNode(true);
   const q=sel=>f.querySelector(sel);
@@ -366,22 +435,40 @@ function agregar(s={}){
   }
   rellenar(s.entregas||[]);
   f.manualInicial=estadoManual(f);
-  q(".del").onclick=()=>{f.remove();numerar();$("error13").textContent=""};
-  q(".upload").onclick=()=>q(".files13").click();
+  q(".del").onclick=()=>{
+    if(f.hasAttribute("aria-busy"))return;
+    if(sinEvaluar(f)&&!confirm(idiomaLab.traducir("Esta configuración tiene cambios sin evaluar. ¿Quitarla y descartar esos cambios?")))return;
+    const vecina=f.nextElementSibling||f.previousElementSibling;
+    f.remove();
+    numerar();
+    $("error13").textContent="";
+    (vecina?.querySelector(".model")||$("addRun")).focus();
+  };
+  const subir=q(".upload");
+  subir.onclick=()=>q(".files13").click();
   q(".files13").onchange=async e=>{
     const files=[...e.target.files];
     e.target.value="";
-    if(!files.length)return;
+    if(!files.length||subir.disabled)return;
+    const antes=[...boxes].map(b=>b.value);
     try{
       exigir(files.length<=2,"Selecciona uno o dos archivos.");
+      subir.disabled=true;
       f.setAttribute("aria-busy","true");
       const textos=await Promise.all(files.map(file=>file.text()));
-      textos.forEach(t=>objeto(t));
-      for(const select of f.querySelectorAll(".step select"))select.original=undefined;
-      rellenar(textos);
+      if(!f.isConnected)return;
+      exigir([...boxes].every((b,i)=>b.value===antes[i]),"Cambiaste las respuestas durante la lectura. Vuelve a seleccionar los archivos.");
+      const {nuevas,valores}=prepararImportacion(files,textos,antes);
+      for(const select of f.querySelectorAll(".step select")){
+        if(!nuevas.has(select.name))continue;
+        select.original=undefined;
+        select.value="recibido";
+      }
+      boxes.forEach((box,i)=>{box.value=valores[i]});
+      comprobarPartes(f);
       q(".notice").textContent=files.map(x=>x.name).join(" · ");
     }catch(err){q(".notice").textContent=err.message+" Se conservan las entradas anteriores."}
-    finally{f.removeAttribute("aria-busy")}
+    finally{subir.disabled=false;f.removeAttribute("aria-busy")}
   };
   $("entries").append(f);
   return f;
@@ -411,8 +498,7 @@ function recoger(f,soloAjustes=false){
     b.value===b.original.replace(/\r\n?/g,"\n")?b.original:b.value).filter(t=>t.trim());
   return s;
 }
-agregar({archivo:modelos["GPT-6.2 Sol"].Medio.carpeta});
-agregar({archivo:modelos["GPT-6.2 Sol"].Alto.carpeta});
+for(const archivo of avanzada.seleccionInicial())agregar({archivo});
 numerar();
 avanzada.inicio();
 $("addRun").onclick=()=>{

@@ -196,8 +196,28 @@ function crearEscena(){
     cancelAnimationFrame(peticion);
     if(!pausa&&!escena.hidden&&!document.hidden)peticion=requestAnimationFrame(fotograma);
   }
+  const presentacion=escena.querySelector(".presentacion");
+  function ajustarEscena(){
+    escena.classList.remove("en-flujo");
+    if(escena.clientWidth<=900)return;
+    const cajaPresentacion=presentacion.getBoundingClientRect();
+    const textos=[...presentacion.children].flatMap(e=>{
+      if(e.matches("a"))return [e.getBoundingClientRect()];
+      const rango=document.createRange();
+      rango.selectNodeContents(e);
+      return [...rango.getClientRects()];
+    });
+    const cajas=[...escena.querySelectorAll(".destino")].map(e=>e.getBoundingClientRect());
+    const margen=18;
+    const seCruzan=(a,b)=>a.left<b.right+margen&&a.right>b.left-margen&&
+      a.top<b.bottom+margen&&a.bottom>b.top-margen;
+    const invadeTexto=cajas.some(b=>textos.some(a=>seCruzan(a,b)));
+    const sinEspacio=cajaPresentacion.bottom>escena.querySelector(".pie").getBoundingClientRect().top-margen;
+    escena.classList.toggle("en-flujo",invadeTexto||sinEspacio);
+  }
   function adaptar(){
     if(escena.hidden){animar();return}
+    ajustarEscena();
     const caja=escena.getBoundingClientRect();
     ancho=caja.width;
     alto=caja.height;
@@ -205,7 +225,7 @@ function crearEscena(){
     const sur=escena.querySelector(".sur");
     if(sur){
       sur.style.marginTop="";
-      if(ancho>900){
+      if(ancho>900&&!escena.classList.contains("en-flujo")){
         const limite=escena.querySelector(".pie").getBoundingClientRect().top-18;
         sur.style.marginTop=Math.min(0,limite-sur.getBoundingClientRect().bottom)+"px";
       }
@@ -274,6 +294,8 @@ function crearEscena(){
   reducir.addEventListener("change",()=>cambiarMovimiento(reducir.matches));
   cambiarMovimiento(pausa);
   document.addEventListener("visibilitychange",animar);
-  new ResizeObserver(adaptar).observe(escena);
+  const observador=new ResizeObserver(adaptar);
+  observador.observe(escena);
+  observador.observe(presentacion);
   return adaptar;
 }

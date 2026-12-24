@@ -7,6 +7,12 @@ const avanzada=(()=>{
     ["63_astra_medio","astra_alto"],
     ["luna_alto","sol_medio"]
   ];
+  const clavesEjemplo=["sol","astra","luna-sol"];
+  function seleccionInicial(){
+    const clave=new URLSearchParams(location.search).get("ejemplo");
+    const indice=clavesEjemplo.indexOf(clave);
+    return ejemplos[indice<0?0:indice];
+  }
   const euros=n=>(n/100).toFixed(2).replace(".",",")+" €";
   const nombre=s=>s.modelo+" · "+s.esfuerzo;
   const enlace=(texto,hash)=>Object.assign(nodo("a",texto),{href:"#"+hash});
@@ -58,6 +64,9 @@ const avanzada=(()=>{
          estadoManual(f)!==f.manualInicial||(f.registro&&!autentica(f.registro)))){
       $("avisoEjemplo").textContent="Hay respuestas propias o una carga en curso. Conservamos tu selección. Para probar la pareja por separado, abre otra pestaña.";
       const a=enlace("Abrir otra pestaña ↗","nuevo");
+      const destino=new URL(a.href);
+      destino.searchParams.set("ejemplo",clavesEjemplo[i]);
+      a.href=destino.href;
       a.target="_blank";
       a.rel="noopener";
       $("avisoEjemplo").append(" ",a);
@@ -247,5 +256,5 @@ const avanzada=(()=>{
       nodo("pre",banco.preguntas[k]),nodo("small","Cuestionario · SHA-256 "+con[0].perfil[k].cuestionario_sha256));
     caja.append(fuente);
   }
-  return {cobertura,inicio,textoMenu,resumen,mostrar,autentica,hayReferencia};
+  return {cobertura,inicio,seleccionInicial,textoMenu,resumen,mostrar,autentica,hayReferencia};
 })();

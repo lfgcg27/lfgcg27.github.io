@@ -286,7 +286,7 @@ const alfred=(()=>{
       approved:["This version is approved.","Approval covers the text and recipient shown here. Try changing the text or simulating a lost reply."],
       discarded:["The draft was discarded.","The review ends here. The decision to discard the notice is recorded."],
       approval_required:["The revised draft needs approval.","A request for review was added. The deadline stays the same, and the previous approval covered only version one."],
-      reply_lost:["Did the notice arrive?","Alfred tried to tell the team that C-24 closes today at 14:00 UTC. The receipt is missing. Would you send the message again?"],
+      reply_lost:["Did the notice arrive?","Alfred tried to tell the team that C-24 closes today at 14:00 UTC. The receipt is missing. Before sending it again, check whether the mailbox already received it."],
       historical_response:["The previous response is replayed.","The second click carries the same reference. Alfred recognises the request and returns its previous result. Delivery remains unconfirmed."],
       send_blocked:s.state==="pending"?["The repeat send is blocked.","The original delivery is still unconfirmed. A request with a new ID cannot reuse the same approval."]:["The send is blocked.","The text changed after approval. Review and approve the new version before sending."],
       confirmed:s.action==="send"?["The inbox confirms delivery.","The reply matches the reference, version, recipient and approved text. The case can be closed."]:["The original delivery is confirmed.","Alfred looked up the original receipt. Its reference and content match the approval, so the first send is confirmed."],

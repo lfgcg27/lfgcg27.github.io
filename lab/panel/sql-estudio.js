@@ -190,7 +190,7 @@ const sqlEstudio=(()=>{
         for(const campo of mensajes.querySelectorAll("textarea"))campo.value="";
         mostrar(nuevo,true);
         $("nuevaPruebaSQL").open=false;
-        $("estadoSQL").textContent="Añadido "+serie.modelo+". Pulsa «Guardar estudio» para conservar el estudio.";
+        $("estadoSQL").textContent="Añadido "+serie.modelo+". Pulsa «Descargar estudio» para guardar una copia en formato JSON.";
         $("resumenSQL").lastElementChild.querySelector("button").click();
       }catch(error){
         $("errorSQL").textContent=error.message;

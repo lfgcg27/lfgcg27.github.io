@@ -25,7 +25,7 @@ body:has(>nav)>.lab-bar.v-head{padding-inline:0}
  border:1px solid #ffffff47;border-radius:26px;font:inherit;color:inherit;white-space:pre;text-decoration:none
 }
 .v-head.v-full>:is(.v-contact,.v-cv):hover{background:#ffffff0b;border-color:#fff9}
-body>.v-return,#portico>.lab-portfolio{
+.v-return-nav>.v-return,#portico>.lab-portfolio{
  font:450 15px/1.45 "Segoe UI",Arial,sans-serif;display:flex;align-items:center;min-height:44px;
  margin:22px 0 0 var(--v-gutter);color:#c6d6e5;text-decoration:none
 }
@@ -36,7 +36,7 @@ body .openingTop a.menuLink,body #scene a.menuLink,body .menuRow a.menuLink,body
  font:450 15px/1.45 "Segoe UI",Arial,sans-serif!important;color:#c6d6e5!important;
  min-height:44px;text-decoration:none;white-space:normal;
 }
-body a.menuLink:hover,body>.v-return:hover,#portico>.lab-portfolio:hover{color:#72ebd1!important;text-decoration:underline;text-underline-offset:.25em}
+body a.menuLink:hover,.v-return-nav>.v-return:hover,#portico>.lab-portfolio:hover{color:#72ebd1!important;text-decoration:underline;text-underline-offset:.25em}
 body .openingTop,body .walk .openingTop{min-height:64px;gap:10px;padding-top:10px}
 body .openingTop a:not(.menuLink){display:inline-flex;min-height:44px;align-items:center;color:#c6d6e5;white-space:normal;max-width:none;text-decoration:none}
 body .backline,body header.withMenu,body .topline,body .menuRow{margin:0 auto 12px;padding:4px 0}
@@ -144,7 +144,7 @@ body :is(.menuRow,.backline,.topline,header.withMenu).v-stuck{background:#080c14
   body .tryIt,body .orderChoice button{font-size:14px;padding:10px 12px}
   body:has(>nav){padding-inline:var(--v-gutter)}
   body :is(.topline,.menuRow,.backline,header.withMenu){padding-top:0;margin-bottom:8px}
-  body>.v-return,#portico>.lab-portfolio{font-size:14px;margin-top:8px}
+  .v-return-nav>.v-return,#portico>.lab-portfolio{font-size:14px;margin-top:8px}
 }
 @media(max-width:370px){
   .v-head .v-author span{display:none}
@@ -173,10 +173,6 @@ body:has(>nav)>.v-head {padding-inline:0}
 @media(max-width:650px){
   body .v-head.v-nested:not(.v-full){flex-wrap:nowrap}
   .v-head.v-nested:not(.v-full) .lab-portfolio{order:initial;flex-basis:auto;white-space:nowrap;min-height:44px;font-size:0;gap:0;margin-left:1px;margin-right:0;padding-left:10px}
-  .v-head.v-nested:not(.v-full) .lab-portfolio:after{content:"Ficha";font-size:14px}
-  .v-head.v-nested:not(.v-full) .lab-portfolio[target]:after{content:"Ficha ↗"}
-  html[lang=en] .v-head.v-nested:not(.v-full) .lab-portfolio:after{content:"Project"}
-  html[lang=en] .v-head.v-nested:not(.v-full) .lab-portfolio[target]:after{content:"Project ↗"}
   body .walkBody{padding-top:12px;padding-bottom:16px;gap:18px}
   body section.walk h1{margin-top:9px;margin-bottom:12px}
   body .walkBody p[role=status]{margin-top:10px}
@@ -187,8 +183,6 @@ body:has(>nav)>.v-head {padding-inline:0}
   body main section.walk h1{font-size:clamp(34px,10.4vw,47px)}
   body main>section[data-vista="modelos"],body main>section[data-vista="empate"],body main>section[data-vista="metodo"],body main>section[data-vista="laboratorio"]{padding-top:6px}
 }
-@media(max-width:359px){.v-head.v-nested:not(.v-full) .lab-portfolio:after{font-size:12px}}
-
 .v-head:not(.v-full) .v-cv,.v-head:not(.v-full) .v-contact{display:none}
 .v-head .v-contact:after,.v-head .v-cv:after{content:"";width:.8em;height:.8em;display:inline-block;background:currentColor;mask:url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1h14v14M15 1 1 15' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
 .v-head .v-cv:after{transform:rotate(135deg) scale(.8)}
@@ -208,3 +202,20 @@ body:has(>nav)>main,body:has(>nav)>nav{max-width:1180px;margin-inline:auto}
 body #builder .topline{position:relative;top:auto;background:none}
 body #builder #protocol{scroll-margin:24px 0}
 body :is(.menuRow,.backline,header.withMenu).v-stuck{background:#080c14}
+
+/* Acceso directo al encabezado actual. El salto se pinta por encima de la firma. */
+body > a.lab-skip{
+ position:fixed;z-index:100;inset:8px auto auto 8px;display:inline-flex;
+ padding:10px 14px;min-height:44px;align-items:center;
+ background:#081520;color:#f4f6fb;outline-offset:3px;transform:translateY(-200%)
+}
+body > a.lab-skip:focus{transform:none;outline:2px solid #9bddff}
+body > nav + main h1{scroll-margin-top:9rem}
+.v-return-short{display:none}
+@media(max-width:650px){
+ .v-head .v-return-full{display:none}
+ .v-head .v-return-short{display:inline;font-size:14px}
+}
+@media(max-width:359px){
+ .v-head .v-return-short{font-size:12px}
+}

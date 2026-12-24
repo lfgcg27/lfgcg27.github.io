@@ -127,3 +127,22 @@ section:not(#home) h1{font-size:clamp(35px,4vw,60px);font-weight:500;letter-spac
  .portada #tie{--y:62%}
  .portada #sql{--y:78.5%}
 }
+
+/* En ventanas estrechas cada tarjeta reserva espacio para todo su texto.
+   El lienzo sigue enlazando las posiciones reales de los nodos. */
+#findings strong{font:inherit;margin:7px 0;font-size:clamp(28px,2.5cqw,39px);line-height:1.15;letter-spacing:-.04em}
+#scene #intro{z-index:1}
+.case-study-link{margin-top:24px}
+@media(max-width:900px){
+ .portada #home #scene{height:auto;min-height:0;padding:16px var(--v-gutter) 34px}
+ #scene > .menuLink,#scene #intro,#scene #cue,#scene #still{position:relative;inset:auto;width:auto}
+ #scene #intro{margin:34px 0 42px}
+ #scene :is(#findings,#how,#tie,#sql){
+  position:relative;inset:auto;transform:none;width:min(78%,25rem);max-width:100%;
+  margin:0 0 32px;padding:0;flex-direction:column;
+ }
+ #scene :is(#findings,#tie){margin-left:auto}
+ #scene .place:after{inset:-4px}
+ #scene #cue{display:inline-flex;width:calc(100% - 60px);min-height:40px}
+ #scene #still{position:absolute;inset:auto var(--v-gutter) 34px auto;width:40px}
+}

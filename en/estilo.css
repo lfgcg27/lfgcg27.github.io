@@ -8,7 +8,7 @@ button,input{font:inherit}
 button{border:0;background:transparent;cursor:pointer;padding:0}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--azul);outline-offset:6px;border-radius:4px}
 ::selection{background:#75ead633}
-.skip{position:absolute;top:-100px;left:10%;z-index:5}
+.skip{position:fixed;top:-100px;left:10%;z-index:5}
 .skip:focus{top:12px;padding:12px;background:#1f2938}
 header,.pie,.marca,.acciones,.cv,.contacto,.enlace,.titulo,.pasos,.lugar,.linea,.volver,.botones,.filtros{display:flex;align-items:center}
 header,.pie{position:absolute;z-index:3;left:var(--margen);right:var(--margen);justify-content:space-between}
@@ -314,3 +314,20 @@ details[open]>summary,summary:hover,.metodo summary:hover,.trayectoria summary:h
 [data-pagina="inference-lab"] .entrar-lab a:not(:first-child){color:var(--tinta);border-color:#a1dbfa70}
 [data-pagina="inference-lab"] #demo+.botones a:first-child{background:none;color:var(--tinta);font-size:15px}
 .contacto[aria-current="page"]{border-color:var(--tinta);color:var(--tinta)}
+
+/* La escena conserva su dibujo cuando el texto necesita más espacio. */
+@media(min-width:901px){
+  #inicio.en-flujo{display:grid;height:auto;min-height:max(750px,100svh);padding:clamp(128px,18vh,172px) var(--margen) 36px;row-gap:36px}
+  #inicio.en-flujo .presentacion,#inicio.en-flujo .pie,#inicio.en-flujo .destino{position:relative;inset:auto}
+  #inicio.en-flujo .presentacion{width:100%}
+  #inicio.en-flujo #destacados{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  #inicio.en-flujo .destino{margin:0;width:fit-content;max-width:100%;min-width:0}
+  #inicio.en-flujo .destino:before{inset:0}
+  #inicio.en-flujo .destino :is(.titulo span,.pregunta){display:block;overflow:visible;overflow-wrap:anywhere}
+  #inicio.en-flujo #archivo{justify-self:end}
+}
+
+.trayectoria .puesto + .puesto{margin-top:22px}
+.trayectoria .puesto h3{margin:0 0 4px;font-size:18px}
+.trayectoria .puesto h3 + p{margin:0 0 4px}
+.trayectoria .aporte-visible{margin:0 0 16px}

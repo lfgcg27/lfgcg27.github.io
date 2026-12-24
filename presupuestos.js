@@ -203,8 +203,8 @@ function presupuestos(el, origen, nombre, [vista, prueba, variante, contexto], s
       <dl>${cuentas.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
       <details class="metodo"><summary>${f.nombre==="Brisa"&&caso==="caida"?t("Ver el error de Brisa","See the Brisa error"):t("Ver el presupuesto de ","See the quote from ")+f.nombre}</summary>
         ${f.texto?`<p>${f.prefijo}-P · ${t("Precios","Prices")} &nbsp; ${f.prefijo}-F · ${t("Formatos","Formats")}</p>`:""}
-        ${mensajes.map(m=>`<p>${escapar(m.de)} · ${escapar(m.asunto)} · ${escapar(m.adjunto)}</p>
-          <pre>${m.texto?escapar(m.texto.split("\n").map((l,i)=>"L"+(i+1)+"  "+l).join("\n")):t("Error simulado ","Simulated error ")+escapar(m.estado)}</pre>`).join("")}
+        ${mensajes.map(m=>`<p>${escapar(m.de)} · <span lang="es">${escapar(m.asunto)}</span> · ${escapar(m.adjunto)}</p>
+          <pre${m.texto?' lang="es"':""}>${m.texto?escapar(m.texto.split("\n").map((l,i)=>"L"+(i+1)+"  "+l).join("\n")):t("Error simulado ","Simulated error ")+escapar(m.estado)}</pre>`).join("")}
       </details></article>`;
   }
   function iniciarCasos(){
@@ -246,15 +246,13 @@ function presupuestos(el, origen, nombre, [vista, prueba, variante, contexto], s
   }
   el.innerHTML=`
     <section class="pf">
-      <div class="af-secuencia" role="group" aria-label="${t("Comparación de presupuestos","Quote comparison")}">
-        ${vistas.map((v,i)=>`<span ${v===pagina?'aria-current="step"':""}><small>${num(i+1)}</small> ${titulos[i]}</span>`).join("")}
-      </div>
-      <details class="pf-saltar"><summary class="af-link">${t("Ir a otra etapa","Jump to another stage")}</summary>
-        <div class="pf-pie">${vistas.map((v,i)=>v===pagina?"":`<a class="af-link" data-vista="${v}" href="${direccion(v)}">${titulos[i]} →</a>`).join("")}</div>
-      </details>
+      <nav class="af-secuencia" aria-label="${t("Etapas de presupuestos","Quote comparison stages")}">
+        ${vistas.map((v,i)=>`<a data-vista="${v}" href="${direccion(v)}" ${v===pagina?'aria-current="step"':""}><small aria-hidden="true">${num(i+1)}</small> ${titulos[i]}</a>`).join("")}
+      </nav>
+      <a class="af-link pf-volver" href="${destino}">← ${anterior}</a>
       ${({ofertas, n8n:flujo, casos})[pagina]()}
 
-      <div class="pf-final"><a class="af-link" href="${destino}">← ${anterior}</a>
+      <div class="pf-final">
         <span>${t("Ejercicio ficticio · Sin envíos ni compras","Fictional exercise · No messages sent or purchases made")}</span>
       </div>
     </section>`;

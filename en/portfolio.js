@@ -71,19 +71,27 @@ function perfil(){
       <div>
         <section>
           <h2>Experience</h2>
-          <details>
-            <summary><span>Vitaly <small>Technical Project Officer (AI and Automation)</small></span></summary>
+          <div class="puesto">
+            <h3>Vitaly</h3>
+            <p>Technical Project Officer (AI and Automation)</p>
             <p class="fecha">April 2025 – present</p>
+            <p class="aporte-visible">Technical lead for the first phase of an internal AI portal, including n8n workflows.</p>
+            <details><summary>More about Vitaly</summary>
             <p>I was the technical lead for the first phase of an internal AI portal. I reviewed AI-generated Python backend code, integrated n8n workflows and prepared the handover to the Technology team.</p>
             <p>To inform model selection, I compared ChatGPT, Gemini and Claude on writing and analysis tasks. I reviewed scores for anonymised responses and weighted the results by task.</p>
             <p>In Looker Studio I separated total users from recent activity so the team could see both reach and ongoing use.</p>
-          </details>
-          <details>
-            <summary><span>Nubita Data Solutions <small>Data Engineering Intern</small></span></summary>
+            </details>
+          </div>
+          <div class="puesto">
+            <h3>Nubita Data Solutions</h3>
+            <p>Data Engineering Intern</p>
             <p class="fecha">March – July 2025</p>
+            <p class="aporte-visible">Used SQL and Power BI to decide when to reorder in a synthetic inventory case.</p>
+            <details><summary>More about Nubita Data Solutions</summary>
             <p>In a synthetic inventory case, I used SQL in Snowflake to classify products by sales and calculate inventory turnover. In Power BI I showed how much to order and when to reorder.</p>
             <p>I learned to turn a metric into a purchasing decision. Products with similar sales can need different reorder schedules if their stock levels differ.</p>
-          </details>
+            </details>
+          </div>
         </section>
         <section class="idiomas">
           <h2>Languages</h2>
@@ -191,12 +199,12 @@ function verRonda(i){
     "Both got 22 out of 24 right. They agreed on 20 correct answers. On the other four questions, each setting got two right that the other missed. In one question, the proposed production cost was 90, one below the minimum of 91.":
     "I ran the same questions again. This time, high effort got four more right, with 24 correct compared with 20 at medium effort.";
   const segunda=i===1?"&vuelta=2":"";
-  $("detalle").href="../lab/explorar.html?lang=en&desde=ficha&v=lab-2412-2"+segunda+"#empate";
+  $("detalle").href="../lab/explorar.html?lang=en&desde=ficha&v=web-2412-3"+segunda+"#empate";
   const demo=document.querySelector(".entrar-lab a");
-  demo.href=demo.href.split("?")[0]+"?desde=ficha&v=lab-2412-2"+segunda+"#ejemplo";
+  demo.href=demo.href.split("?")[0]+"?desde=ficha&v=web-2412-3"+segunda+"#ejemplo";
 }
 function ejemploVentas(){
-  return `<div class="linea"><h2>Sales by channel</h2><div class="selector"><button>Join the records</button><button>Count each order once</button></div></div>
+  return `<div class="linea"><h2>Sales by channel</h2><div class="selector"><button>Joined rows</button><button>Count each order once</button></div></div>
     <p>Five confirmed orders in this fictional exercise total €60. An order can have several channel records. The joined report shows €100. Which orders were counted twice?</p>
     <div class="ventas">
       <table><thead><tr><th>Order</th><th>Channel</th><th>Amount</th></tr></thead><tbody id="filas"></tbody></table>
@@ -246,11 +254,11 @@ function verVentas(i){
     <tr class="${["P01","P02"].includes(id)?"relevante":""}">
       <td>${id}</td><td>${({"Tienda":"Shop","Sin asignar":"Unassigned","En conflicto":"Conflict"})[canal]||canal}</td><td>€${centimos/100}</td>
     </tr>`).join("");
-  $("recuento").textContent=ventas.length+" rows · "+(i===0?"Joined records":"One row per order");
+  $("recuento").textContent=ventas.length+(i===0?" rows · Joined records":" orders · Counted once");
   $("importe").textContent="€"+ventas.reduce((n,f)=>n+f[2],0)/100;
   $("lectura").textContent=i===0?
     "P01 repeats the web channel. P02 appears under two different channels. Each adds an extra €20 to the report. Removing identical rows would still leave P02 counted twice.":
-    "Each sale now counts once. P02 still has a conflict and P03 is unassigned. €35 still needs a channel assignment.";
+    "€25 has a clear sales channel and €35 is still unassigned. P02 has conflicting channels and P03 has none.";
 }
 const demos=Object.assign(Object.create(null),{
   "inference-lab":{plantilla:ejemploModelos,mostrar:verRonda},
@@ -270,8 +278,8 @@ function detalleProyecto(p){
       <p class="bajada">${p.descripcion||""}</p>
     </div>
     ${casos.length?`<div class="botones entrar-lab">${accion(principal)}
-      <a href="../lab/en.html?desde=ficha&v=lab-2412-2#menu">Explore cases →</a>
-      <a href="../lab/comparar.html?lang=en&desde=ficha&v=lab-2412-2#nuevo">My study →</a></div>`:""}
+      <a href="../lab/en.html?desde=ficha&v=web-2412-3#menu">Explore cases →</a>
+      <a href="../lab/comparar.html?lang=en&desde=ficha&v=web-2412-3#nuevo">Create a study →</a></div>`:""}
     ${ejemplo?`<div id="demo">${ejemplo.plantilla()}</div>`:""}
     ${externas?`<div class="botones">${externas}</div>`:""}
     ${casos.length?`<details class="metodo"><summary>Other cases</summary><div class="botones">${casos.map(accion).join("")}</div></details>`:""}
@@ -302,6 +310,11 @@ function leerOpcionDemo(clave){
 }
 
 function navegar(){
+  if(location.hash==="#contenido"&&vistaAnterior){
+    history.replaceState(history.state,"","#"+vistaAnterior);
+    saltarAlContenido();
+    return;
+  }
   if(location.hash==="#proyecto/pedidos")history.replaceState(null,"","#proyecto/orderlens");
   const ruta=location.hash.slice(1)||"inicio";
   const vistas={perfil,contacto,proyectos:catalogo};
@@ -333,7 +346,7 @@ function navegar(){
       $("buscar").oninput=e=>{busqueda=e.target.value;filtrar()};
       filtrar();
     }
-    document.title=interior.querySelector("h1").textContent+" · Luis Flores Godoy";
+    document.title=(ruta==="perfil"?"Experience and education":interior.querySelector("h1").textContent)+" · Luis Flores Godoy";
     interior.focus({preventScroll:true});
   }
   actualizarEscena();
@@ -341,6 +354,17 @@ function navegar(){
   recorrido.mostrar(ruta);
   vistaAnterior=ruta;
 }
+function saltarAlContenido(){
+  const encabezado=document.querySelector("#inicio:not([hidden]) h1,#interior:not([hidden]) h1");
+  if(!encabezado)return;
+  encabezado.tabIndex=-1;
+  encabezado.focus({preventScroll:true});
+  encabezado.scrollIntoView({block:"start"});
+}
+document.querySelector(".skip").addEventListener("click",event=>{
+  event.preventDefault();
+  saltarAlContenido();
+});
 dibujarFirma();
 destacar();
 const actualizarEscena=crearEscena();

@@ -1,9 +1,10 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script defer src="panel/idioma.js?v=lab-2412-2"></script>
+<script defer src="panel/idioma.js?v=web-2412-3"></script>
 <script defer src="panel/idioma-informes.js"></script>
-<title>Inference Lab · ¿Qué aporta aumentar el esfuerzo?</title><link rel="icon" href="data:,"><link rel="stylesheet" href="panel/informes.css?v=nav-2412-1"><link rel="stylesheet" href="../cabecera.css?v=lang-pair-1">
+<meta name="description" content="Informe de Inference Lab sobre 27 configuraciones y 24 preguntas verificables. Incluye puntuaciones, omisiones y límites de la evaluación.">
+<title>Inference Lab · ¿Qué aporta aumentar el esfuerzo?</title><link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="panel/informes.css?v=web-2412-3"><link rel="stylesheet" href="../cabecera.css?v=lang-pair-1">
 <link rel="stylesheet" href="panel/idioma.css?v=lang-pair-1">
-<link rel="stylesheet" href="panel/continuidad.css?v=lab-2412-2">
+<link rel="stylesheet" href="panel/continuidad.css?v=web-2412-3">
 <body>
 <nav><a href="index.html">← Inicio de Inference Lab</a><a href="explorar.html#metodo">Volver al método</a></nav>
 <main><small>Inference Lab · Informe histórico</small>
@@ -13,8 +14,8 @@
 <p>En esta ronda archivada se compararon nueve modelos con las mismas 24 preguntas por ajuste. De medio a alto, el total pasó de 119 a 148 sobre 216. De los 29 aciertos adicionales, 13 corresponden a preguntas que ambos contestaron y 16 a diferencias de cobertura.</p>
 <p><a href="explorar.html#modelos">Abrir el panel interactivo</a> · Respuestas del paquete en <code>ensayos/reto/</code> · Cálculo en <code>matriz.py</code></p>
 <p>Al pasar de medio a alto, siete modelos mejoraron y dos empataron. Se ganaron <strong>29 aciertos sobre 216 oportunidades</strong>. Al separar las respuestas que se pueden comparar directamente de las omisiones, aparecen dos efectos distintos. Hubo 13 aciertos netos más en preguntas que ambos esfuerzos contestaron y otros 16 donde solo uno llegó a contestar.</p>
-<h2>Aciertos sobre 24 en la primera vuelta</h2>
-<section tabindex="0" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Modelo solicitado</th><th scope="col">Bajo</th><th scope="col">Medio</th><th scope="col">Alto</th></tr></thead><tbody>
+<h2 id="apartado-1">Aciertos sobre 24 en la primera vuelta</h2>
+<section tabindex="0" aria-labelledby="apartado-1"><table><thead><tr><th scope="col">Modelo solicitado</th><th scope="col">Bajo</th><th scope="col">Medio</th><th scope="col">Alto</th></tr></thead><tbody>
 <tr><td>gpt-6.3-astra</td><td>11</td><td>19</td><td>22</td></tr>
 <tr><td>gpt-6.2-sol</td><td>20</td><td>22</td><td>22</td></tr>
 <tr><td>gpt-6.2-astra</td><td>17</td><td>22</td><td>23</td></tr>
@@ -32,8 +33,8 @@
 <li><strong>GPT-6.3 Astra.</strong> Alto aventajó a medio en los dos formularios, 11 a 9 en X y 11 a 10 en Y. Ambos contestaron todo. Alto acertó en exclusiva X07, X11, Y01 e Y11. Medio acertó en exclusiva Y04. La mejora se concentra en razonamiento (de 1 a 3 aciertos) y extracción (de 2 a 4), con un retroceso en instrucciones (de 4 a 3). En planificación ambos consiguieron 4 de 4. Cada área necesita más casos para fundamentar una recomendación.</li>
 <li><strong>Máximo observado.</strong> GPT-6 Astra alto alcanzó 24. A un acierto quedaron GPT-6.2 Astra alto y GPT-6.1 Sol alto. El primero encontró el orden y la multa óptimos de X06 pero contó una sola secuencia óptima en vez de dos. El segundo falló una traza de Python en X09. Una sola vuelta con preguntas relacionadas deja abierta la clasificación entre ellos.</li>
 </ul>
-<h2>De dónde salen los 29 aciertos adicionales</h2>
-<section tabindex="0" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Esfuerzo</th><th scope="col">Aciertos sobre 216</th><th scope="col">Omisiones</th><th scope="col">Respuestas incorrectas con contenido</th><th scope="col">Aciertos con formato estricto</th></tr></thead><tbody>
+<h2 id="apartado-2">De dónde salen los 29 aciertos adicionales</h2>
+<section tabindex="0" aria-labelledby="apartado-2"><table><thead><tr><th scope="col">Esfuerzo</th><th scope="col">Aciertos sobre 216</th><th scope="col">Omisiones</th><th scope="col">Respuestas incorrectas con contenido</th><th scope="col">Aciertos con formato estricto</th></tr></thead><tbody>
 <tr><td>Bajo</td><td>81</td><td>93</td><td>42</td><td>80</td></tr>
 <tr><td>Medio</td><td>119</td><td>66</td><td>31</td><td>118</td></tr>
 <tr><td>Alto</td><td>148</td><td>45</td><td>23</td><td>145</td></tr>
@@ -41,9 +42,9 @@
 <p>En 149 pares de modelo y pregunta hubo una respuesta con contenido en ambos esfuerzos. Medio acertó 119 y alto 132. En los demás pares, alto obtuvo 16 aciertos y medio ninguno. El subconjunto común depende de qué se decidió contestar y da más peso a los modelos que completan más preguntas. GPT-6 Luna, por ejemplo, no aporta ningún par común entre medio y alto. El desglose explica el total observado, sin estimar un efecto causal.</p>
 <p><strong>Formato de entrega.</strong> Hubo ocho formularios incompletos de 54. GPT-5.6 Luna omitió claves en ambos formularios de bajo, en Y de medio y en X de alto. GPT-6 Luna dejó X de bajo sin texto y devolvió un objeto vacío en los otros tres formularios de bajo y medio. Las cuatro sesiones de GPT-6 Luna declararon después haber leído el cuestionario. Esta declaración no se verificó independientemente.</p>
 <p>La puntuación por caso conserva las respuestas presentes y penaliza cada ausencia. Como decisión de tratamiento de datos durante la ronda, se guardó cada original incompleto en un archivo <code>*.original.json</code> o, para la salida vacía, <code>*.original.txt</code>. Se completaron solo las claves ausentes con null en la copia de puntuación. El evaluador original sigue rechazando identificadores incompletos. El criterio estricto descarta los aciertos de todo formulario al que falten claves. Un null explícito en una entrega completa solo afecta a su pregunta. La columna de omisiones reúne los nulos incorrectos y las ausencias.</p>
-<h2>Resultados por tarea</h2>
+<h2 id="apartado-3">Resultados por tarea</h2>
 <p>X e Y se puntúan sobre 12. Cada una de las seis áreas tiene cuatro casos, de modo que un cambio de una sola respuesta mueve la puntuación del área 25 puntos porcentuales. Las columnas finales corresponden a razonamiento, datos, Python, instrucciones, extracción y planificación.</p>
-<section tabindex="0" aria-label="Tabla de resultados"><table><thead><tr><th scope="col">Serie</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">Total</th><th scope="col">Omis.</th><th scope="col">Estricto</th><th scope="col">Razón</th><th scope="col">Datos</th><th scope="col">Python</th><th scope="col">Instr.</th><th scope="col">Extr.</th><th scope="col">Plan</th></tr></thead><tbody>
+<section tabindex="0" aria-labelledby="apartado-3"><table><thead><tr><th scope="col">Serie</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">Total</th><th scope="col">Omis.</th><th scope="col">Estricto</th><th scope="col">Razón</th><th scope="col">Datos</th><th scope="col">Python</th><th scope="col">Instr.</th><th scope="col">Extr.</th><th scope="col">Plan</th></tr></thead><tbody>
 <tr><td><span title="En el paquete de Python · ensayos/reto/63_astra_bajo/">gpt-6.3-astra · low</span></td><td>6</td><td>5</td><td>11</td><td>0</td><td>11</td><td>0</td><td>2</td><td>2</td><td>2</td><td>2</td><td>3</td></tr>
 <tr><td><span title="En el paquete de Python · ensayos/reto/63_astra_medio/">gpt-6.3-astra · medium</span></td><td>9</td><td>10</td><td>19</td><td>0</td><td>19</td><td>1</td><td>4</td><td>4</td><td>4</td><td>2</td><td>4</td></tr>
 <tr><td><span title="En el paquete de Python · ensayos/reto/astra_alto/">gpt-6.3-astra · high</span></td><td>11</td><td>11</td><td>22</td><td>0</td><td>22</td><td>3</td><td>4</td><td>4</td><td>3</td><td>4</td><td>4</td></tr>
@@ -72,7 +73,7 @@
 <tr><td><span title="En el paquete de Python · ensayos/reto/56_luna_medio/">gpt-5.6-luna · medium</span></td><td>4</td><td>1</td><td>5</td><td>8</td><td>4</td><td>0</td><td>2</td><td>0</td><td>2</td><td>1</td><td>0</td></tr>
 <tr><td><span title="En el paquete de Python · ensayos/reto/56_luna_alto/">gpt-5.6-luna · high</span></td><td>3</td><td>5</td><td>8</td><td>5</td><td>5</td><td>0</td><td>2</td><td>0</td><td>3</td><td>2</td><td>1</td></tr>
 </tbody></table></section>
-<h2>Diseño, coste y límites</h2>
+<h2 id="apartado-4">Diseño, coste y límites</h2>
 <p><strong>Alcance fijado antes de puntuar las nuevas sesiones.</strong> Se usa la primera vuelta de Reto, con los formularios X e Y completos, el mismo orden de preguntas por formulario y corrección exacta. La muestra reúne nueve modelos por tres esfuerzos. Se recuperan seis primeras vueltas previas. En las otras 21 configuraciones se pide una sesión por formulario. Se conserva por separado cualquier intento inválido. Una omisión explícita mediante null cuenta como error cuando la clave exige una respuesta.</p>
 <p><strong>Comprobación de estabilidad.</strong> Se priorizan dos contrastes de esfuerzo medio frente a alto, GPT-6.2 Sol por ser el caso de uso y GPT-6.3 Astra como referencia. Si la distancia en la primera vuelta es de dos aciertos o menos sobre 24, se compara una segunda vuelta completa de ambos esfuerzos. Se reutilizan las repeticiones ya disponibles. La comparación principal siempre usa la primera vuelta, sin sustituirla por el mejor resultado ni por la media. Dos puntos es un umbral operativo para dedicar sesiones, sin interpretación estadística.</p>
 <p>Las seis series anteriores son los tres esfuerzos de GPT-6.2 Sol y el esfuerzo alto de GPT-6.3 Astra, GPT-6 Sol y GPT-6 Luna. El <span title="En el paquete de Python · reto.md">registro de la calibración</span> documenta un corte y la repetición de dos solicitudes sin entrega de GPT-6 Sol alto. Las otras 21 series añadieron 42 sesiones de evaluación. En total se puntuaron 54 entregas, incluidas las vacías, equivalentes a 648 oportunidades sobre <strong>24 casos únicos en 12 familias</strong>. No son 648 pruebas independientes.</p>
@@ -80,7 +81,7 @@
 <p>Para Sol se recuperó la segunda vuelta ya disponible. La distancia de tres aciertos de Astra 6.3 quedó fuera del umbral. No se hicieron más repeticiones ni se usó la reserva final. No hubo llamadas a una API de pago. Falta verificación independiente del modelo y esfuerzo ejecutados, cuota, tokens, coste y latencia. Los resultados corresponden a Codex y a tareas cerradas en español. Quedan fuera la aplicación ChatGPT y el trabajo con herramientas.</p>
 <p><strong>Sensibilidad a los cortes.</strong> El resultado principal usa las primeras entregas finales disponibles, incluidas las vacías. Si en cambio se exigiera éxito a la primera solicitud y se diera cero a los dos formularios interrumpidos de GPT-6 Sol alto, se descontarían sus 14 aciertos del reintento. Alto quedaría en 134/216 frente a 119/216 en medio. La diferencia bajaría de 29 a 15. Es un supuesto alternativo de fiabilidad operativa. El registro no permite atribuir el corte al modelo ni equipararlo a una respuesta vacía.</p>
 <p><strong>Posición de las preguntas.</strong> Las áreas aparecen en las mismas posiciones de X e Y. Razonamiento ocupa las posiciones 1 y 7, y planificación las 6 y 12. Los efectos de posición y de competencia no se pueden separar en esta muestra. Una réplica debería rotar las áreas entre formularios.</p>
-<h2>Reproducción sin conexión</h2>
+<h2 id="apartado-5">Reproducción sin conexión</h2>
 <p>Desde esta carpeta con Python 3.12 y su biblioteca estándar se pueden reconstruir las tablas y comprobar los datos del panel. Para consultar la vista interactiva, abre <code>index.html</code> y selecciona «27 configuraciones».</p>
 <pre tabindex="0"><code>python matriz.py
 python evaluar.py reto --comparar ensayos/reto/63_astra_medio ensayos/reto/astra_alto
@@ -88,5 +89,5 @@ python evaluar.py reto --comparar ensayos/reto/sol_medio ensayos/reto/sol_alto
 python evaluar.py reto --comparar ensayos/reto/sol_medio_02 ensayos/reto/sol_alto_02
 python -m unittest -q</code></pre>
 <p><strong>Siguiente comprobación propuesta.</strong> Para decidir entre esfuerzos de Sol, emplearía primero tareas nuevas con un criterio de éxito que importe en el trabajo, por ejemplo, si una modificación de código supera pruebas ocultas. Mediría el éxito de la entrega completa y el coste cuando pueda observarse. Mantendría los resultados de esta ronda como referencia histórica.</p>
-</main><script defer src="panel/menu.js?v=bi1"></script><script defer src="panel/continuidad.js?v=lab-2412-2"></script>
+</main><script defer src="panel/menu.js?v=bi1"></script><script defer src="panel/continuidad.js?v=web-2412-3"></script>
 </body></html>
