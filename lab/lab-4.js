@@ -13,7 +13,6 @@
   const configs = ["LB","AB","AA"];
   const query = new URLSearchParams(location.search);
   const language = $("language"), target = new URL(language.href);
-  const menu = document.querySelector(".idioma");
   const sections = [$("pedidos"),$("muestra"),$("calculo")];
   const active = name => query.get(name) === "1";
   let added = active("fit");
@@ -37,13 +36,6 @@
   }
   language.addEventListener("click",languageLink);
   window.addEventListener("hashchange",languageLink);
-  for (const ev of ["focusin","click"]) document.addEventListener(ev,e=>{if(!menu.contains(e.target))menu.open=false;});
-  menu.addEventListener("keydown",ev=>{
-    if(ev.key==="Escape"){
-      menu.open=false;
-      menu.querySelector("summary").focus();
-    }
-  });
 
   // Independent illustration. The two comparison switches never rewrite a stored answer.
   function example(){

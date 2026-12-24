@@ -38,22 +38,10 @@ function queryIndex(name, size) {
   return Number.isInteger(index) && index >= 0 && index < size ? index : 0;
 }
 
-const menu = document.querySelector(".idioma");
 const panels = document.querySelectorAll("section details[id]");
 for (const panel of panels) {
   panel.open = query.get(panel.id) === "1";
   panel.addEventListener("toggle", updateLanguageLink);
-}
-menu.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    menu.open = false;
-    menu.querySelector("summary").focus();
-  }
-});
-for (const type of ["click", "focusin"]) {
-  document.addEventListener(type, event => {
-    if (!menu.contains(event.target)) menu.open = false;
-  });
 }
 function updateLanguageLink() {
   for (const panel of panels) {

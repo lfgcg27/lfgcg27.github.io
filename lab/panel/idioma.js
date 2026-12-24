@@ -101,21 +101,11 @@ window.idiomaLab=(()=>{
     const div=document.createElement("div");
     div.className="lab-bar";
     div.innerHTML=(conVolver?'<a class="lab-portfolio">← Portfolio</a>':'')+
-      '<details class="idioma"><summary></summary><div class="opciones-idioma">'+
-      '<button type="button" lang="es">Español</button><button type="button" lang="en">English</button></div></details>';
-    const lista=div.querySelector("details"), boton=div.querySelector("summary");
-    const cerrar=()=>{lista.open=false;boton.focus({preventScroll:true})};
+      '<div class="idioma" role="group" translate="no">'+
+      '<button type="button" lang="es">Español</button><button type="button" lang="en">English</button></div>';
     for(const opcion of div.querySelectorAll("button"))opcion.onclick=()=>{
-      cerrar();
       if(opcion.lang!==document.documentElement.lang)cambiar();
     };
-    lista.addEventListener("keydown",ev=>{
-      if(ev.key==="Escape"&&lista.open){ev.preventDefault();ev.stopPropagation();cerrar()}
-    });
-    function fuera(ev){if(!lista.contains(ev.target))lista.open=false}
-    document.addEventListener("click",fuera);
-    document.addEventListener("focusin",fuera);
-    window.addEventListener("hashchange",()=>lista.open=false);
     return div;
   }
   function actualizar(){
@@ -125,9 +115,9 @@ window.idiomaLab=(()=>{
       const volver=div.querySelector(".lab-portfolio");
       if(volver){
         volver.textContent=ingles?"← Project overview":"← Ficha del proyecto";
-        volver.href=(ingles?"../en/":"../")+"index.html?v=lab-i18n-1#proyecto/inference-lab";
+        volver.href=(ingles?"../en/":"../")+"index.html?v=lang-pair-1#proyecto/inference-lab";
       }
-      div.querySelector("summary").textContent=ingles?"Select language":"Seleccionar idioma";
+      div.querySelector(".idioma").setAttribute("aria-label",ingles?"Select language":"Seleccionar idioma");
       for(const b of div.querySelectorAll("button")){
         if(b.lang===lang)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");
       }

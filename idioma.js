@@ -1,12 +1,10 @@
 "use strict";
 
-const selectorIdioma = document.querySelector(".idioma");
-const botonIdioma = selectorIdioma.querySelector("summary");
-const enlaceIdioma = selectorIdioma.querySelector("a");
+const enlaceIdioma = document.querySelector(".idioma a");
 const destinoIdioma = new URL(enlaceIdioma.href);
 if (destinoIdioma.protocol === "file:") destinoIdioma.pathname += "index.html";
 
-function actualizarDestinoIdioma() {
+function actualizarIdioma() {
   destinoIdioma.hash=location.hash;
   for(const clave of ["ronda","ventas","lote","reintento"])destinoIdioma.searchParams.delete(clave);
   const opcion=document.getElementById("demo")?.dataset.opcion;
@@ -22,34 +20,8 @@ function actualizarDestinoIdioma() {
   enlaceIdioma.href=destinoIdioma.href;
 }
 
-function actualizarIdioma() {
-  actualizarDestinoIdioma();
-  selectorIdioma.open=false;
-}
-
-function cerrarIdioma() {
-  selectorIdioma.open = false;
-  botonIdioma.focus({ preventScroll: true });
-}
-
-selectorIdioma.querySelector("button").addEventListener("click", cerrarIdioma);
-selectorIdioma.addEventListener("keydown", event => {
-  if (event.key === "Escape" && selectorIdioma.open) {
-    event.preventDefault();
-    cerrarIdioma();
-  }
-});
-
-function cerrarSiFuera(event) {
-  if (selectorIdioma.open && !selectorIdioma.contains(event.target)) {
-    selectorIdioma.open = false;
-  }
-}
-
-document.addEventListener("click", cerrarSiFuera);
-document.addEventListener("focusin", cerrarSiFuera);
-document.addEventListener("click", actualizarDestinoIdioma);
-document.addEventListener("toggle", actualizarDestinoIdioma, true);
+document.addEventListener("click", actualizarIdioma);
+document.addEventListener("toggle", actualizarIdioma, true);
 window.addEventListener("hashchange", actualizarIdioma);
 window.addEventListener("pageshow", actualizarIdioma);
 actualizarIdioma();

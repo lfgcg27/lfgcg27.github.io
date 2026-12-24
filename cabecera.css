@@ -4,7 +4,7 @@
   font-weight: 500;
 }
 
-.acciones > a, .idioma summary {
+.acciones > a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -17,83 +17,93 @@
   white-space: nowrap;
 }
 
-.acciones > a:hover, .idioma summary:hover, .idioma[open] > summary {
+.acciones > a:hover {
   color: var(--blanco);
   background: #ffffff0b;
   border-color: #fff9;
 }
 
-.idioma {
-  position: relative;
-}
-
-.idioma summary {
-  list-style: none;
-}
-
-.idioma summary::-webkit-details-marker {
-  display: none;
-}
-
-.idioma summary::after {
-  content: "";
-  width: .48em;
-  height: .48em;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: translateY(-2px) rotate(45deg);
-}
-
-.idioma[open] summary::after {
-  transform: translateY(2px) rotate(225deg);
-}
-
-.opciones-idioma {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  z-index: 1;
-  width: 100%;
-  min-width: 150px;
-  padding: 6px;
-  border: 1px solid #ffffff47;
-  border-radius: 18px;
-  background: #0c111b;
-  box-shadow: 0 12px 30px #0008;
-}
-
-.opciones-idioma > * {
-  display: flex;
+/* El mismo control en las fichas, el laboratorio y sus diálogos. */
+.idioma[role="group"] {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  flex: none;
+  box-sizing: border-box;
   min-height: 44px;
-  width: 100%;
-  padding: 8px 14px;
-  border-radius: 12px;
-  outline-offset: -2px;
+  padding-inline: 14px 5px;
+  border-radius: 24px;
+  border: 1px solid #ffffff47;
+  color: var(--blanco, #f4f6fb);
+  white-space: nowrap;
+  font: inherit;
+  line-height: 1.25;
 }
-
-.opciones-idioma > :hover, .opciones-idioma > :focus-visible {
-  background: #ffffff12;
-}
-
-.opciones-idioma [aria-current] {
-  color: var(--menta);
-}
-
-.opciones-idioma [aria-current]::after {
+.idioma::before {
   content: "";
-  width: 6px;
-  height: 11px;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  transform: translateY(-2px) rotate(45deg);
+  width: 17px;
+  height: 17px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='1.65' fill='none'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4.4' ry='10'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E") center/contain no-repeat;
 }
+.idioma[role="group"] > [lang] {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+  padding: 0 12px;
+  min-height: 44px;
+  margin: -1px 0;
+  width: auto;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  box-shadow: none;
+  font: inherit;
+  letter-spacing: normal;
+  text-decoration: none;
+  text-transform: none;
+  color: inherit;
+  cursor: pointer;
+}
+.idioma[role="group"] > [lang="en"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 1em;
+  width: 1px;
+  background: currentColor;
+  opacity: .4;
+}
+.idioma[role="group"] > [aria-current] {
+  color: var(--menta, #72ebd1);
+  font-weight: 700;
+  cursor: default;
+}
+.idioma[role="group"] > :not([aria-current]):hover {
+  background: #ffffff10;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.idioma[role="group"] > [lang]:focus-visible {
+  outline: 2px solid #9bddff;
+  outline-offset: -4px;
+}
+@media (max-width: 780px) {
+  .idioma[role="group"] { padding-inline: 11px 3px; }
+  .idioma[role="group"] > [lang] { padding-inline: 9px; }
+}
+@media (max-width: 360px) {
+  .idioma[role="group"] { padding-inline: 9px 2px; }
+  .idioma[role="group"] > [lang] { padding-inline: 8px; }
+  .idioma::before { width: 15px; height: 15px; }
+}
+
 
 @media (max-width: 780px) {
   header { top: 20px; }
   .acciones { font-size: 14px; gap: 10px; }
-  .acciones > a, .idioma summary { padding: 8px 13px; gap: 10px; }
+  .acciones > a { padding: 8px 13px; gap: 10px; }
 }
 
 @media (max-width: 650px) {
@@ -112,5 +122,5 @@
 
 @media (max-width: 360px) {
   .acciones { font-size: 13px; }
-  .acciones > a, .idioma summary { padding-inline: 9px; gap: 8px; }
+  .acciones > a { padding-inline: 9px; gap: 8px; }
 }
