@@ -1,7 +1,7 @@
 "use strict";
 
 const $=id=>document.getElementById(id);
-const cv="../recursos/Luis-Flores-Godoy-CV-EN.pdf";
+const cv="../recursos/Luis-Flores-Godoy-CV-EN.pdf?v=perfil-2612";
 const github="https://github.com/lfgcg27";
 const linkedin="https://www.linkedin.com/in/luis-flores-godoy/";
 const destacados=proyectos.filter(p=>p.destacado);
@@ -57,7 +57,7 @@ function volver(destino="inicio",texto="Home"){
 }
 function accion([texto,url]){
   if(/^(?:\.\.\/)?lab\//.test(url))return `<a href="${url}">${texto} <span aria-hidden="true">→</span></a>`;
-  const descargar=/\.(zip|pdf)$/i.test(url);
+  const descargar=url===cv||/\.(zip|pdf)$/i.test(url);
   return `<a href="${url}" ${descargar?'download':'target="_blank" rel="noopener noreferrer"'}>${texto}
     ${descargar?'<span class="download" aria-hidden="true"></span>':flecha}</a>`;
 }
@@ -139,7 +139,7 @@ function perfil(){
 function contacto(){
   return `${volver()}
     <div class="cabecera"><p class="kicker">Contact · Badajoz, Spain</p>
-    <h1>Get in touch</h1><p class="bajada">I'm interested in model evaluation, workflow automation and data analysis. You can reach me on LinkedIn.</p></div>
+    <h1>Get in touch</h1><p class="bajada">I'm interested in model evaluation, AI workflow automation and data analysis. You can reach me on LinkedIn.</p></div>
     <div class="botones">${accion(["Contact me on LinkedIn",linkedin])}${accion(["GitHub",github])}${accion(["Download CV",cv])}</div>
     <a class="enlace" href="#perfil">View my experience ${flecha}</a>`;
 }

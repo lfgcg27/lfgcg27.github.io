@@ -1,7 +1,7 @@
 "use strict";
 
 const $=id=>document.getElementById(id);
-const cv="recursos/Luis-Flores-Godoy-CV.pdf";
+const cv="recursos/Luis-Flores-Godoy-CV.pdf?v=perfil-2612";
 const github="https://github.com/lfgcg27";
 const linkedin="https://www.linkedin.com/in/luis-flores-godoy/";
 const destacados=proyectos.filter(p=>p.destacado);
@@ -57,7 +57,7 @@ function volver(destino="inicio",texto="Inicio"){
 }
 function accion([texto,url]){
   if(/^(?:\.\.\/)?lab\//.test(url))return `<a href="${url}">${texto} <span aria-hidden="true">→</span></a>`;
-  const descargar=/\.(zip|pdf)$/i.test(url);
+  const descargar=url===cv||/\.(zip|pdf)$/i.test(url);
   return `<a href="${url}" ${descargar?'download':'target="_blank" rel="noopener noreferrer"'}>${texto}
     ${descargar?'<span class="download" aria-hidden="true"></span>':flecha}</a>`;
 }
@@ -139,7 +139,7 @@ function perfil(){
 function contacto(){
   return `${volver()}
     <div class="cabecera"><p class="kicker">Contacto · Badajoz, España</p>
-    <h1>Hablemos</h1><p class="bajada">Me interesa trabajar en evaluación de modelos, automatización de procesos y análisis de datos. Puedes escribirme a través de LinkedIn.</p></div>
+    <h1>Hablemos</h1><p class="bajada">Me interesa trabajar en evaluación de modelos, automatización de procesos con IA y análisis de datos. Puedes escribirme a través de LinkedIn.</p></div>
     <div class="botones">${accion(["Contactar en LinkedIn",linkedin])}${accion(["GitHub",github])}${accion(["Descargar CV",cv])}</div>
     <a class="enlace" href="#perfil">Ver mi trayectoria ${flecha}</a>`;
 }

@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     mark.href=route()+"#inicio";
     mark.setAttribute("aria-label",t("LFG · Luis Flores Godoy, inicio","LFG · Luis Flores Godoy, home")+(study?t(" (nueva pestaña)"," (new tab)"):""));
     const cv=header.querySelector(".v-cv"), contact=header.querySelector(".v-contact");
-    cv.href="../recursos/Luis-Flores-Godoy-CV"+(isEN()?"-EN":"")+".pdf";
+    cv.href="../recursos/Luis-Flores-Godoy-CV"+(isEN()?"-EN":"")+".pdf?v=perfil-2612";
     cv.textContent=t("Descargar CV","Download CV");
     contact.textContent=t("Contacto","Contact");
     contact.href=route()+"#contacto";
