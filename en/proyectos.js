@@ -44,14 +44,14 @@ const proyectos = [
     id: "alfred",
     titulo: "Alfred",
     categoria: "Personal assistant",
-    pregunta: "I design when an assistant should act or ask.",
-    resumen: "Design permission and recovery rules for a personal assistant",
-    funcion: "A personal assistant with clear limits on what it can do on its own.",
-    descripcion: "I wanted to delegate tasks while keeping control over messages and purchases. I defined which actions require my approval and tested those rules with a simulated inbox and fictional quotes.",
-    pistaSiguiente: "How an assistant handles permissions",
+    pregunta: "It helps me plan, research and learn.",
+    resumen: "My personal AI assistant for managing projects, researching topics and learning",
+    funcion: "A personal AI assistant to help you stay organised, research and learn.",
+    descripcion: "I built Alfred so I could pick up a project without explaining it all over again. I connected Codex to my notes and tools so it can help me track deadlines, prepare reports or pick up where I left off in a Python lesson.",
+    pistaSiguiente: "What you can do with Alfred",
     destacado: true,
     tecnologias: ["Codex", "Python", "SQLite", "JavaScript", "n8n"],
-    aportacion: "I set the boundaries for what the assistant could do on its own and what required my approval. I used AI assistance to build a standalone portfolio edition with fictional examples and recovery tests.",
+    aportacion: "I designed how Alfred retrieves the context for each project, chooses tools and tracks tasks. I defined what it can do on its own and when it needs my approval. I used AI to help build this demo with fictional examples.",
     limite: "The map illustrates the original assistant architecture. The delivery exercise replays Python and SQLite results with a simulated inbox. The quote walkthrough shows recorded local n8n runs with fictional documents. The website runs offline without accessing accounts or running agents."
   }
 ];

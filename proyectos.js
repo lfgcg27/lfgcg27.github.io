@@ -44,14 +44,14 @@ const proyectos = [
     id: "alfred",
     titulo: "Alfred",
     categoria: "Asistente personal",
-    pregunta: "Diseño cuándo un asistente actúa o pregunta.",
-    resumen: "Diseño permisos y recuperación ante fallos de un asistente",
-    funcion: "Un asistente personal con límites claros sobre qué puede hacer por su cuenta.",
-    descripcion: "Quería delegar tareas y mantener el control sobre los envíos y las compras. Definí qué necesita mi aprobación y probé esas reglas con un buzón simulado y presupuestos ficticios.",
-    pistaSiguiente: "Cómo gestiona permisos un asistente",
+    pregunta: "Me ayuda a organizarme, investigar y aprender.",
+    resumen: "Mi asistente personal con IA para organizar proyectos, investigar y aprender",
+    funcion: "Un asistente personal con IA para organizarte, investigar y aprender.",
+    descripcion: "Creé Alfred para poder retomar un proyecto sin explicarlo todo de nuevo. Conecté Codex con mis notas y herramientas para que me ayude a revisar plazos, preparar informes o seguir con la última lección de Python.",
+    pistaSiguiente: "Qué puedes hacer con Alfred",
     destacado: true,
     tecnologias: ["Codex", "Python", "SQLite", "JavaScript", "n8n"],
-    aportacion: "Definí qué podía hacer el asistente por su cuenta y qué requería mi aprobación. Con ayuda de IA preparé una versión didáctica con ejemplos ficticios y pruebas de recuperación tras fallos.",
+    aportacion: "Diseñé cómo Alfred recupera el contexto de cada proyecto, elige las herramientas y lleva el seguimiento de las tareas. Definí qué puede hacer por su cuenta y cuándo debe pedirme permiso. Con ayuda de IA preparé esta demostración con ejemplos ficticios.",
     limite: "El mapa explica la arquitectura del asistente original. La prueba del aviso reproduce resultados de Python y SQLite con un buzón simulado. La de presupuestos muestra ejecuciones locales de n8n con documentos ficticios. Esta web funciona sin acceder a cuentas ni ejecutar agentes."
   }
 ];

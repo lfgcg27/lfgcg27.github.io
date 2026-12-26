@@ -89,6 +89,7 @@ const alfred=(()=>{
 
   function icono(tipo){
     const paths={
+      mapa:"M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17",
       ofertas:"M3 5h18M8 5v14m8-14v14M3 19h18M5 10h6m2 4h6",
       python:"m7 6-5 6 5 6m10-12 5 6-5 6m-3-15-4 18",
       plazos:"M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 5 2 2 5-4",
@@ -119,15 +120,15 @@ const alfred=(()=>{
   function ficha(p){
     return `<div class="linea">${vueltaFicha()}</div>
       <div class="af-intro">
-        <p class="kicker">${p.categoria} · Arquitectura</p>
+        <p class="kicker">Proyecto personal · IA aplicada</p>
         <h1>Alfred</h1><h2>${p.funcion}</h2><p class="bajada">${p.descripcion}</p>
         <div class="af-pruebas">
+          <button type="button" class="af-atajo" id="af-ir-mapa"><span class="kicker">${icono("mapa")} Mapa interactivo</span>
+          <strong>Explorar cuatro tareas ${flecha}</strong><span>Elige una petición y descubre qué recuerda Alfred y qué herramientas usa.</span></button>
           <a id="af-ofertas" class="af-atajo"><span class="kicker">${icono("ofertas")} Prueba local de n8n</span>
-          <strong>Comparar dos presupuestos ${flecha}</strong><span>Comprueba los PDF y descubre qué pasa si cambia un precio.</span></a>
-          <a id="af-atajo" class="af-atajo"><span class="kicker">${icono("aviso")} Reproducción de Python</span>
-          <strong>Evitar un segundo envío ${flecha}</strong><span>Alfred tenía permiso para enviar un aviso y no recibió el justificante. Comprueba si llegó.</span></a>
-          <button type="button" class="af-atajo" id="af-ir-mapa"><span class="kicker">Mapa ilustrado</span>
-          <strong>Cómo decide Alfred ${flecha}</strong><span>Explora qué componentes intervienen en cada petición.</span></button>
+          <strong>Comparar presupuestos ${flecha}</strong><span>Comprueba los dos PDF y descubre qué pasa si cambia un precio.</span></a>
+          <a id="af-atajo" class="af-atajo"><span class="kicker">${icono("aviso")} Buzón simulado · Python</span>
+          <strong>Evitar un segundo envío ${flecha}</strong><span>Comprueba si llegó un aviso cuando falta el justificante de entrega.</span></a>
         </div>
       </div>
       <section id="af-mapa" aria-label="Ejemplo ilustrado de la arquitectura">
@@ -143,7 +144,7 @@ const alfred=(()=>{
       </section>
       <div class="af-fondo">
         <section class="af-inicios"><p class="kicker">Arquitectura</p><h2>Tres formas de empezar</h2>
-          <p>En el chat, Codex interpreta el encargo y consulta las guías que necesita. Un horario puede activar una revisión automática de fuentes. Una petición del móvil espera al equipo que guarda la versión válida.</p>
+          <p>En el chat puedo pedirle que investigue un tema y prepare un informe. También puedo programar una revisión periódica de fuentes o marcar una tarea como terminada desde el móvil. El ordenador comprueba la solicitud antes de actualizar la lista.</p>
           <details class="metodo"><summary>¿Qué se guarda y dónde?</summary>
           <p>Un índice apunta a fichas en Markdown. El contexto de una conversación solo incluye lo necesario para responder. SQLite guarda el avance de los procesos y sus justificantes. El móvil ve una selección autorizada.</p></details>
           <details class="metodo"><summary>¿Qué aportan las skills y los subagentes?</summary>
@@ -190,7 +191,7 @@ const alfred=(()=>{
       mapa.focus();
       mapa.scrollIntoView({block:"start"});
     };
-    let [r,i]=seleccion(...args);
+    let [r,i]=args.length ? seleccion(...args) : seleccion("python");
 
     const tablero=el.querySelector(".af-tablero");
     const entradas=el.querySelectorAll("[data-encargo]");

@@ -26,7 +26,7 @@ function pista(id){
     const [cruce,agrupados]=ejemplos.ventas;
     return `<span aria-hidden="true" class="pista">${cruce.length} filas → <strong>${agrupados.length} pedidos</strong></span>`;
   }
-  if(id==="alfred")return '<span aria-hidden="true" class="pista">¿Llegó el aviso?</span>';
+  if(id==="alfred")return '<span aria-hidden="true" class="pista">¿Dónde lo dejamos?</span>';
   return "";
 }
 

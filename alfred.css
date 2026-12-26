@@ -229,7 +229,8 @@ body:has([data-pagina="alfred"]:not([hidden])){background:radial-gradient(ellips
 }
 
 .af-intro .af-pruebas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
-.af-intro button.af-atajo{text-align:left;font:inherit;cursor:pointer}
+.af-intro button.af-atajo{text-align:left;font-family:inherit;cursor:pointer}
+.af-pruebas .af-atajo{align-content:start}
 @media(max-width:760px){.af-intro .af-pruebas{grid-template-columns:1fr}}
 
 .af-regreso+.af-aviso{margin-top:24px}

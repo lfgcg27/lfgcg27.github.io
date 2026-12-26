@@ -89,6 +89,7 @@ const alfred=(()=>{
 
   function icono(tipo){
     const paths={
+      mapa:"M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17",
       ofertas:"M3 5h18M8 5v14m8-14v14M3 19h18M5 10h6m2 4h6",
       python:"m7 6-5 6 5 6m10-12 5 6-5 6m-3-15-4 18",
       plazos:"M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 5 2 2 5-4",
@@ -119,15 +120,15 @@ const alfred=(()=>{
   function ficha(p){
     return `<div class="linea">${vueltaFicha()}</div>
       <div class="af-intro">
-        <p class="kicker">${p.categoria} · Architecture</p>
+        <p class="kicker">Personal project · Applied AI</p>
         <h1>Alfred</h1><h2>${p.funcion}</h2><p class="bajada">${p.descripcion}</p>
         <div class="af-pruebas">
+          <button type="button" class="af-atajo" id="af-ir-mapa"><span class="kicker">${icono("mapa")} Interactive map</span>
+          <strong>Explore four tasks ${flecha}</strong><span>Choose a request to see what Alfred remembers and which tools it uses.</span></button>
           <a id="af-ofertas" class="af-atajo"><span class="kicker">${icono("ofertas")} Local n8n run</span>
           <strong>Compare two quotes ${flecha}</strong><span>Check the PDFs and see what happens if a price changes.</span></a>
-          <a id="af-atajo" class="af-atajo"><span class="kicker">${icono("aviso")} Python replay</span>
-          <strong>Avoid sending a notice twice ${flecha}</strong><span>Alfred had permission to send a notice and received no delivery receipt. Check whether it arrived.</span></a>
-          <button type="button" class="af-atajo" id="af-ir-mapa"><span class="kicker">Illustrated map</span>
-          <strong>How Alfred decides ${flecha}</strong><span>Explore which components handle each request.</span></button>
+          <a id="af-atajo" class="af-atajo"><span class="kicker">${icono("aviso")} Simulated inbox · Python</span>
+          <strong>Avoid duplicate messages ${flecha}</strong><span>Check whether a notice arrived when the delivery receipt is missing.</span></a>
         </div>
       </div>
       <section id="af-mapa" aria-label="Illustrated architecture walkthrough">
@@ -143,7 +144,7 @@ const alfred=(()=>{
       </section>
       <div class="af-fondo">
         <section class="af-inicios"><p class="kicker">Architecture</p><h2>Three entry points</h2>
-          <p>In chat, Codex interprets the request and opens the guides it needs. A schedule can trigger a source review. Mobile requests wait for the computer that holds the authoritative record.</p>
+          <p>In chat I can ask Alfred to research a topic and prepare a report. I can also schedule regular checks for updates or mark a task as done from my phone. My computer verifies the request before updating the list.</p>
           <details class="metodo"><summary>What is stored, and where?</summary>
           <p>An index points to Markdown records. The conversation loads relevant excerpts. SQLite saves job progress and receipts. The phone sees only records approved for sharing.</p></details>
           <details class="metodo"><summary>How do skills and subagents help?</summary>
@@ -190,7 +191,7 @@ const alfred=(()=>{
       mapa.focus();
       mapa.scrollIntoView({block:"start"});
     };
-    let [r,i]=seleccion(...args);
+    let [r,i]=args.length ? seleccion(...args) : seleccion("python");
 
     const tablero=el.querySelector(".af-tablero");
     const entradas=el.querySelectorAll("[data-encargo]");
