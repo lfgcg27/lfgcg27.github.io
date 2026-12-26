@@ -74,6 +74,7 @@
 .pf-tabla span{color:var(--tenue)}
 .pf-tabla strong{font-weight:550}
 .pf-seccion>.pf-pie{margin:16px 0 26px}
+.pf-seccion+.pf-pie{margin-top:24px}
 #pf-todos{display:none}
 .pf-saltar summary{cursor:pointer;width:fit-content}
 .pf-elegir{display:flex;gap:9px;flex-wrap:wrap}
