@@ -7,14 +7,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Compara respuestas guardadas de modelos de IA o introduce tus propias pruebas. Inference Lab evalúa y genera el informe en tu navegador.">
 <meta name="color-scheme" content="dark">
-<script defer src="panel/idioma.js?v=web-2412-3"></script>
-<script defer src="panel/idioma-estudio.js?v=web-2412-3"></script>
-<script defer src="panel/idioma-avanzado.js?v=web-2412-3"></script>
+<script defer src="panel/idioma.js?v=pasos-2712-1"></script>
+<script defer src="panel/idioma-estudio.js?v=pasos-2712-1"></script>
+<script defer src="panel/idioma-avanzado.js?v=pasos-2712-1"></script>
 <title>Nueva comparación · Inference Lab</title>
 <link rel="stylesheet" href="panel/estilos.css">
 <script defer src="panel/datos.js"></script>
 <script defer src="panel/tareas.js"></script>
-<link rel="stylesheet" href="panel/filamentos.css?v=web-2412-3">
+<link rel="stylesheet" href="panel/filamentos.css?v=pasos-2712-1">
 <script defer src="panel/filamentos.js"></script>
 <link rel="stylesheet" href="panel/comparar.css?v=web-2412-3">
 <script defer src="panel/menu.js?v=bi1"></script>
@@ -22,15 +22,16 @@
 <script defer src="panel/pedidos-estudio.js"></script>
 <script defer src="panel/cobertura.js"></script>
 <script defer src="panel/sql-estudio.js?v=web-2412-3"></script>
-<script defer src="panel/resumen.js?v=nav-2412-1"></script>
+<script defer src="panel/resumen.js?v=pasos-2712-1"></script>
 <link rel="stylesheet" href="panel/avanzado.css">
 <script defer src="panel/archivo-avanzado.js"></script>
-<script defer src="panel/avanzado.js?v=web-2412-3"></script>
-<script defer src="panel/comparar.js?v=web-2412-3"></script>
+<script defer src="panel/avanzado.js?v=pasos-2712-1"></script>
+<script defer src="panel/regreso.js?v=pasos-2712-1"></script>
+<script defer src="panel/comparar.js?v=pasos-2712-1"></script>
 <link rel="stylesheet" href="panel/menu.css">
 <link rel="stylesheet" href="../cabecera.css?v=lang-pair-1">
 <link rel="stylesheet" href="panel/idioma.css?v=lang-pair-1">
-<link rel="stylesheet" href="panel/continuidad.css?v=barras-2712-1">
+<link rel="stylesheet" href="panel/continuidad.css?v=pasos-2712-1">
 </head>
 <body>
 <noscript>Activa JavaScript para comparar los registros.</noscript>
@@ -39,7 +40,7 @@
   <div id="scene">
    <canvas id="waves" aria-hidden="true"></canvas>
    <div class="studyTools">
-    <a class="menuLink" href="index.html" target="_blank" rel="noopener" data-piloto title="Abrir la portada en otra pestaña y mantener este estudio aquí" aria-label="Portada, se abre en otra pestaña">← Inicio de Inference Lab</a>
+    <a class="menuLink" href="index.html" data-piloto>← Inicio de Inference Lab</a>
     <a href="#resumen">Ver resumen →</a>
     <a href="#historial">Historial</a>
    </div>
@@ -183,7 +184,7 @@
     <div class="actions13"><a href="ejemplo-estudio.json" download>Descargar estudio de ejemplo (JSON) ↓</a></div>
     <p>En esta web puedes usar respuestas guardadas o pegarlas desde tu chat. Esta demo calcula los resultados en el navegador y no se conecta a tus cuentas.</p>
    </details>
-   <div class="actions13" data-piloto><a href="parse-or-pause.html" target="_blank" rel="noopener">Caso empresarial · ¿Tramitar o revisar? ↗</a></div>
+   <div class="actions13" data-piloto><a href="parse-or-pause.html?desde=comparador">Caso empresarial · ¿Tramitar o revisar? →</a></div>
   </div>
   <template id="entry">
    <fieldset>
@@ -313,11 +314,10 @@
   </div>
   <h1 id="tituloPedidosAvanzado">Decidir si tramitar 18 mensajes</h1>
   <div class="actions13 appliedStudy">
-   <button id="ejemploPedidos">Ver ejemplo</button>
+   <a class="ejemplo-aplicado" id="ejemploPedidos" href="parse-or-pause.html?desde=estudio">Ver ejemplo</a>
    <button id="evaluarPedidos">Evaluar mis respuestas</button>
    <button id="referenciaPedidos" hidden>Referencia avanzada</button>
   </div>
-  <p class="fineNote" id="avisoPedidos" hidden>El ejemplo se abre en otra pestaña. Vuelve aquí para evaluar tus respuestas en este estudio.</p>
   <details class="anterior" id="anteriorPedidos" open>
    <summary>Decidir si tramitar 18 mensajes</summary>
   <p>Una regla de Python sirve de referencia de comparación. Explora sus decisiones sobre 18 mensajes ficticios o abre el formulario para pegar respuestas de un chat.</p>
@@ -370,7 +370,7 @@
    <p>Un error crítico ocurre si el sistema tramitaría un pedido que debía revisarse o que contiene datos incorrectos. Las revisiones evitables forman parte del total para revisión. La regla de Python reconoce un conjunto limitado de frases directas.</p>
    <p>Si falta una respuesta o su formato es inválido, ese mensaje pasa a revisión. Si falló el envío entero, la ejecución queda sin evaluar. Los 18 mensajes sirven para explorar el método. Harían falta más casos para medir el riesgo en producción.</p>
   </details>
-  <p><a href="parse-or-pause.html" target="_blank" rel="noopener" data-piloto>Abrir el ejemplo de la reserva de stock ↗</a></p>
+
   </details>
   <div class="avanzado" id="avanzadoPedidos" hidden></div>
  </section>
@@ -382,11 +382,10 @@
   <div class="kicker">Laboratorio SQL</div>
   <h1 id="tituloSQLAvanzado">Probar facturas de agua y pagos pendientes</h1>
   <div class="actions13 appliedStudy">
-   <button id="ejemploSQL">Ver ejemplo</button>
+   <a class="ejemplo-aplicado" id="ejemploSQL" href="explorar.html?desde=estudio#laboratorio">Ver ejemplo</a>
    <button id="evaluarSQL">Evaluar mis respuestas</button>
    <button id="referenciaSQL" hidden>Referencia avanzada</button>
   </div>
-  <p class="fineNote" id="avisoSQL" hidden>El ejemplo se abre en otra pestaña. Vuelve aquí para evaluar tus respuestas en este estudio.</p>
   <details class="anterior" id="anteriorSQL" open>
    <summary>Probar facturas de agua y pagos pendientes</summary>
   <p>El cuestionario contiene dos ejercicios, con seis fallos por consulta. Puedes inspeccionar las respuestas guardadas disponibles o abrir el formulario para probar otro modelo.</p>
@@ -430,11 +429,11 @@
    <p>Para cada ejemplo, Python ejecuta en SQLite la consulta correcta y seis variantes. Si la IA predice el resultado correcto y una variante devuelve otro valor, la prueba detecta ese fallo. Un cálculo equivocado invalida esa prueba.</p>
    <p>Python comprueba todas las combinaciones posibles y acepta todas las soluciones que detectan los seis fallos con el mínimo de ejemplos. El navegador usa los resultados de SQLite incluidos con el laboratorio.</p>
   </details>
-  <p data-piloto><a href="explorar.html#laboratorio" target="_blank" rel="noopener">Explorar el ejemplo interactivo de la factura de 5 € ↗</a></p>
+
   </details>
   <div class="avanzado" id="avanzadoSQL" hidden></div>
  </section>
 </main>
-<script defer src="panel/continuidad.js?v=barras-2712-1"></script>
+<script defer src="panel/continuidad.js?v=pasos-2712-1"></script>
 </body>
 </html>

@@ -278,7 +278,7 @@ function numerar(){
     b.setAttribute("aria-label","Quitar configuración "+(i+1));
   });
 }
-// Solo en memoria. Detecta cambios incluso si se oculta la opción manual.
+// Detecta cambios incluso si se oculta la opción manual.
 function estadoManual(f){
   const campos=f.querySelectorAll(".custom input:not([type=file]),.custom select,.custom textarea");
   return JSON.stringify(Array.from(campos,c=>c.value));
@@ -348,7 +348,8 @@ function prepararImportacion(archivos,textos,actuales){
 
 const sinEvaluar=f=>f.hasAttribute("aria-busy")||estadoManual(f)!==f.manualInicial;
 window.addEventListener("beforeunload",event=>{
-  if(![...$("entries").children].some(sinEvaluar))return;
+  if(regresoEstudio.saliendo())return;
+  if(![...$("entries").children].some(sinEvaluar)&&!regresoEstudio.hayBorradores())return;
   event.preventDefault();
   event.returnValue="";
 });
@@ -603,7 +604,6 @@ function prepararServicios(){
   poblar();
 
 }
-prepararServicios();
 
 // El informe se deriva de las entregas. Nunca se cargan marcadores proporcionados por el usuario.
 let documento,informe;
@@ -1141,9 +1141,9 @@ async function prepararEstudio(datos,abrir){
   return {salida,resultado,series,conjunto};
 }
 
-async function generar(datos,abrir=false){
+async function generar(datos,abrir=false,soloEjemplo=false){
   const entradas=[...$("entries").children];
-  const enviadas=abrir?[]:entradas.filter(f=>f.querySelector(".model").value==="manual")
+  const enviadas=abrir||soloEjemplo?[]:entradas.filter(f=>f.querySelector(".model").value==="manual")
     .map(f=>[f,estadoManual(f)]);
   const {salida,resultado,series}=await prepararEstudio(datos,abrir);
   if(!abrir){
@@ -1253,6 +1253,9 @@ for(let i=0;i<55;i++){
   p.setAttribute("fill","none");
   $("threads").append(p);
 }
-window.addEventListener("hashchange",navegar);
-navegar();
-filamentos(titulos);
+regresoEstudio.iniciar().then(()=>{
+  prepararServicios();
+  window.addEventListener("hashchange",navegar);
+  navegar();
+  filamentos(titulos);
+});

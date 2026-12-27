@@ -25,7 +25,13 @@ const recorrido=(()=>{
     const pedido=document.getElementById("volverPedido");
     if(pedido){
       const en=document.documentElement.lang==="en";
-      if(origen==="estudio"){pedido.hidden=true;return}
+      if(origen==="estudio"||origen==="comparador"){
+        const editor=origen==="comparador";
+        pedido.href=menuLab.destino("comparar.html"+(editor?"#nuevo":"#pedidos"));
+        pedido.textContent=editor?(en?"← Back to comparison":"← Volver a la comparación"):
+          (en?"← Back to my study":"← Volver a mi estudio");
+        return;
+      }
       if(origen!=="demo"){
         if(origen!=="casos"){
           pedido.href=menuLab.destino("index.html#ejemplo");

@@ -24,7 +24,7 @@ window.idiomaLab=(()=>{
     return en&&en!==es?s.replace(s.trim(),()=>en):s;
   }
   registrar({"Activar movimiento":"Enable motion","Pausar movimiento":"Pause motion",
-    "← Mi estudio":"← My study","← Portada":"← Lab home","← Inicio":"← Home",
+    "← Volver a mi estudio":"← Back to my study","← Mi estudio":"← My study","← Portada":"← Lab home","← Inicio":"← Home",
     "← Inicio de Inference Lab":"← Inference Lab home",
     "Índice de resultados ↗":"Results index ↗",
     "Volver al paso 1 · Comparar respuestas →":"Back to step 1 · Compare answers →",
@@ -34,7 +34,7 @@ window.idiomaLab=(()=>{
     const nombre=url.pathname.split("/").pop();
     if(/^lab-[14](?:-en)?\.html$/.test(nombre)){
       url.pathname=url.pathname.slice(0,-nombre.length)+nombre.replace(/(?:-en)?\.html$/,ingles?"-en.html":".html");
-      url.searchParams.set("v","web-2412-3");
+      url.searchParams.set("v","pasos-2712-1");
       return url;
     }
     if(!/^(index|en|parse-or-pause(?:-en)?|comparar|explorar|informe-(ronda|regresion|auditoria))\.html$/.test(nombre))return url;
@@ -44,7 +44,7 @@ window.idiomaLab=(()=>{
       url.searchParams.delete("lang");
     }else if(ingles)url.searchParams.set("lang","en");
     else url.searchParams.delete("lang");
-    url.searchParams.set("v","web-2412-3");
+    url.searchParams.set("v","pasos-2712-1");
     return url;
   }
   // Conservar exactamente el texto fuente incluso si el visitante cambia varias veces.
@@ -116,7 +116,7 @@ window.idiomaLab=(()=>{
       const volver=div.querySelector(".lab-portfolio");
       if(volver){
         volver.textContent=ingles?"← Project overview":"← Ficha del proyecto";
-        const ficha=new URL((ingles?"../en/":"../")+"index.html#proyecto/inference-lab",location.href);
+        const ficha=new URL((ingles?"../en/":"../")+"index.html?v=pasos-2712-1#proyecto/inference-lab",location.href);
         if(parametros.get("desde")==="ficha" && archivo==="explorar.html")ficha.searchParams.set("volver","detalle");
         if(parametros.get("vuelta")==="2")ficha.searchParams.set("ronda","1");
         volver.onclick=()=>{
@@ -126,12 +126,6 @@ window.idiomaLab=(()=>{
           volver.href=enlace.href;
         };
         volver.href=ficha.href;
-        if(archivo==="comparar.html"){
-          volver.target="_blank";
-          volver.rel="noopener";
-          volver.textContent+=" ↗";
-          volver.title=ingles?"Open the project in another tab to keep your study here":"Abrir la ficha en otra pestaña para conservar el estudio aquí";
-        }
       }
       div.querySelector(".idioma").setAttribute("aria-label",ingles?"Select language":"Seleccionar idioma");
       for(const b of div.querySelectorAll("button")){
@@ -216,14 +210,10 @@ window.idiomaLab=(()=>{
   }
   function iniciar(){
     prepararInformes();
-    if(parametros.get("desde")==="estudio"){
-      const aviso="Para seguir con tu estudio, vuelve a la pestaña donde abriste este ejemplo.";
-      registrar({[aviso]:"To continue your study, return to the tab where you opened this example."});
+    // El ejemplo ya tiene un enlace de regreso en la cabecera.
+    if(["estudio","comparador"].includes(parametros.get("desde"))){
       for(const a of document.querySelectorAll('a[href*="comparar.html"][href$="#sql"],a[href*="comparar.html"][href$="#pedidos"]')){
-        const msg=document.createElement("span");
-        msg.textContent=aviso;
-        if(parejas[archivo]&&ingles)msg.textContent=traducir(aviso);
-        a.replaceWith(msg);
+        a.closest("p").hidden=true;
       }
     }
     document.body.prepend(barra(true));

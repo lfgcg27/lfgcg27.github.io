@@ -199,9 +199,9 @@ function verRonda(i){
     "Both got 22 out of 24 right. They agreed on 20 correct answers. On the other four questions, each setting got two right that the other missed. In one question, the proposed production cost was 90, one below the minimum of 91.":
     "I ran the same questions again. This time, high effort got four more right, with 24 correct compared with 20 at medium effort.";
   const segunda=i===1?"&vuelta=2":"";
-  $("detalle").href="../lab/explorar.html?lang=en&desde=ficha&v=web-2412-3"+segunda+"#empate";
+  $("detalle").href="../lab/explorar.html?lang=en&desde=ficha&v=pasos-2712-1"+segunda+"#empate";
   const demo=document.querySelector(".entrar-lab a");
-  demo.href=demo.href.split("?")[0]+"?desde=ficha&v=web-2412-3"+segunda+"#ejemplo";
+  demo.href=demo.href.split("?")[0]+"?desde=ficha&v=pasos-2712-1"+segunda+"#ejemplo";
 }
 function ejemploVentas(){
   return `<div class="linea"><h2>Sales by channel</h2><div class="selector"><button>Joined rows</button><button>Count each order once</button></div></div>
@@ -278,8 +278,8 @@ function detalleProyecto(p){
       <p class="bajada">${p.descripcion||""}</p>
     </div>
     ${casos.length?`<div class="botones entrar-lab">${accion(principal)}
-      <a href="../lab/en.html?desde=ficha&v=web-2412-3#menu">Explore cases →</a>
-      <a href="../lab/comparar.html?lang=en&desde=ficha&v=web-2412-3#nuevo">Create a study →</a></div>`:""}
+      <a href="../lab/en.html?desde=ficha&v=pasos-2712-1#menu">Explore cases →</a>
+      <a href="../lab/comparar.html?lang=en&desde=ficha&v=pasos-2712-1#nuevo">Create a study →</a></div>`:""}
     ${ejemplo?`<div id="demo">${ejemplo.plantilla()}</div>`:""}
     ${externas?`<div class="botones">${externas}</div>`:""}
     ${casos.length?`<details class="metodo"><summary>Other cases</summary><div class="botones">${casos.map(accion).join("")}</div></details>`:""}

@@ -50,7 +50,17 @@ const recorrido=(()=>{
   function opcion(k){
     return restaurar?.[k]??(rutaActual()===inicial&&consultas.get(k)==="1");
   }
+  function accesoEstudio(){
+    const a=document.querySelector('#interior a[href*="lab/comparar.html"][href$="#nuevo"],#interior a[href*="lab/comparar.html"][href$="#retomar"]');
+    if(!a)return;
+    let pendiente=false;
+    try{pendiente=!!sessionStorage.getItem("inference-lab.regreso.1")}catch{}
+    a.hash=pendiente?"retomar":"nuevo";
+    a.textContent=pendiente?(es?"Retomar estudio →":"Resume study →"):(es?"Crear estudio →":"Create a study →");
+  }
+  window.addEventListener("pageshow",accesoEstudio);
   function mostrar(ruta){
+    if(ruta==="proyecto/inference-lab")accesoEstudio();
     const ficha=ruta==="proyecto/alfred";
     const general=ficha&&/^proyecto\/alfred\/(aviso|presupuestos)/.test(anterior);
     const mapa=/^proyecto\/alfred\/[^/]+\/[^/]+$/.test(ruta)&&document.getElementById("af-mapa");

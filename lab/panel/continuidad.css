@@ -68,11 +68,12 @@ body .goLab,body .entry .goLab,body .walk .goLab,body .actions13 button.primary1
  font:650 16px/1.35 "Segoe UI",Arial,sans-serif;gap:14px;justify-content:center
 }
 body .goLab:hover,body .actions13 button.primary13:hover{color:#041318;background:#d9f3ff}
-body .tryIt,body .actions13 button:not(.primary13),body .orderChoice button{
+body .tryIt,body .actions13 :is(button:not(.primary13),a.ejemplo-aplicado),body .orderChoice button{
  font:550 15px/1.3 "Segoe UI",Arial,sans-serif;
  border-radius:26px;min-height:44px;padding:10px 17px;background:none;border:1px solid #9bddff78;color:var(--v-sky)
 }
-body .tryIt:hover,body .tryIt[aria-pressed=true],body .actions13 button:not(.primary13):hover{background:#122435;border-color:var(--v-sky)}
+body .actions13 a.ejemplo-aplicado{display:inline-flex;align-items:center;text-decoration:none}
+body .tryIt:hover,body .tryIt[aria-pressed=true],body .actions13 :is(button:not(.primary13),a.ejemplo-aplicado):hover{background:#122435;border-color:var(--v-sky)}
 body .walkFoot{align-items:center;padding-top:18px;border-color:#ffffff24}
 body .walkFoot a:not(.goLab){color:var(--v-sky);font-size:15px}
 body .walkFoot a:hover{text-decoration:underline;text-underline-offset:.25em}
@@ -88,6 +89,8 @@ body .case-intro h1,body #builder h1,body:has(>nav) h1,body #portico h1,body #in
 body #portico h1 span{color:var(--v-ink)}
 body .menuRow:has(a),body header.withMenu,body .backline{padding:0 0 2px}
 body .backline:has(.retorno[hidden]){display:none}
+/* En la posición inicial ya se ve el fondo de la página. Evitar pintarlo dos veces. */
+body:not(.v-desplazada) [data-vista] :is(.menuRow,.backline){background:none}
 @media(min-width:901px){
   body #home #scene{height:clamp(665px,100svh - var(--v-top) - 44px,1120px)}
   body .leadLab{margin-top:clamp(14px,4svh,85px)}

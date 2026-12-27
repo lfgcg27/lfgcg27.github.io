@@ -120,7 +120,11 @@ window.addEventListener("DOMContentLoaded",()=>{
      let texto=esCaso?casos:resultados;
      let destino=menuLab.destino(esCaso?"index.html#menu":"index.html#resultados");
      a.hidden=false;
-     if(origen==="estudio"&&vista===inicial){a.hidden=true;continue}
+     if(origen==="estudio"&&vista==="laboratorio"){
+       a.textContent="← Volver a mi estudio";
+       a.href=menuLab.destino("comparar.html#sql");
+       continue;
+     }
      if(esMetodo&&procedencia){
        texto=rutas[procedencia][0];
        destino="#"+procedencia;

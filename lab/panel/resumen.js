@@ -397,5 +397,22 @@ const cuaderno=(()=>{
     if(vista==="historial")lista();
     else resumenActual();
   }
-  return {registrar,mostrar,lecturaGeneral};
+  // Solo las entradas temporales necesitan viajar al salir del comparador.
+  function sesion(){
+    return {comparado,entradas:[...registros.values()].filter(r=>!r.guardado||r.borradores||r.doc===documento)
+      .map(({doc,archivo,borradores})=>({doc,archivo,borradores}))};
+  }
+  async function recuperar({entradas,comparado:seleccion},activo){
+    const validadas=[];
+    for(const {doc,archivo,borradores} of entradas){
+      const datos=await prepararEstudio(doc,true);
+      validadas.push({datos,archivo,borradores});
+    }
+    const estudioActivo=validadas.find(r=>r.datos.salida.sha256===activo)?.datos;
+    if(activo&&!estudioActivo)throw new Error("Falta el estudio activo");
+    for(const {datos,archivo,borradores} of validadas)registrar(datos.salida,archivo).borradores=borradores;
+    comparado=seleccion;
+    return estudioActivo;
+  }
+  return {registrar,mostrar,lecturaGeneral,sesion,recuperar};
 })();

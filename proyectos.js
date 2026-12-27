@@ -19,9 +19,9 @@ const proyectos = [
     aportacion: "Decidí comparar los errores pregunta a pregunta, repetir la prueba y ampliar la evaluación a pedidos y facturación. Utilicé IA para preparar los casos, desarrollar el código y comprobar los cálculos.",
     limite: "Aquí se muestran dos rondas con las mismas preguntas y los niveles de esfuerzo solicitados en Codex. Hace falta repetir con tareas nuevas para generalizar el resultado.",
     enlaces: [
-      ["Probar la demo · 3 pasos", "lab/index.html?desde=ficha&v=web-2412-3#ejemplo"],
-      ["Inventario · Cuándo revisar una respuesta de IA", "lab/lab-1.html?desde=ficha&v=web-2412-3"],
-      ["Imprenta · Cómo planificar pedidos nuevos", "lab/lab-4.html?desde=ficha&v=web-2412-3"],
+      ["Probar la demo · 3 pasos", "lab/index.html?desde=ficha&v=pasos-2712-1#ejemplo"],
+      ["Inventario · Cuándo revisar una respuesta de IA", "lab/lab-1.html?desde=ficha&v=pasos-2712-1"],
+      ["Imprenta · Cómo planificar pedidos nuevos", "lab/lab-4.html?desde=ficha&v=pasos-2712-1"],
       ["Ver el código de evaluación y las pruebas en GitHub", "https://github.com/lfgcg27/inference-lab"]
     ]
   },

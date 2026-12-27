@@ -60,16 +60,26 @@ const avanzada=(()=>{
   }
   function elegir(i){
     const filas=[...$("entries").children];
-    if(filas.some(f=>f.hasAttribute("aria-busy")||f.querySelector(".model").value==="manual"||
+    if(filas.some(f=>f.hasAttribute("aria-busy"))){
+      $("avisoEjemplo").textContent="Espera a que terminen de cargarse los archivos.";
+      return;
+    }
+    if(filas.some(f=>f.querySelector(".model").value==="manual"||
          estadoManual(f)!==f.manualInicial||(f.registro&&!autentica(f.registro)))){
-      $("avisoEjemplo").textContent="Hay respuestas propias o una carga en curso. Conservamos tu selección. Para probar la pareja por separado, abre otra pestaña.";
-      const a=enlace("Abrir otra pestaña ↗","nuevo");
-      const destino=new URL(a.href);
-      destino.searchParams.set("ejemplo",clavesEjemplo[i]);
-      a.href=destino.href;
-      a.target="_blank";
-      a.rel="noopener";
-      $("avisoEjemplo").append(" ",a);
+      const aviso=$("avisoEjemplo");
+      aviso.textContent="Puedes ver el informe del ejemplo y volver a tus respuestas con «Editar selección».";
+      const boton=nodo("button","Ver informe del ejemplo →","link13");
+      boton.type="button";
+      boton.onclick=async()=>{
+        boton.disabled=true;
+        try{
+          const series=ejemplos[i].map(archivo=>migrar({archivo}));
+          await generar({formato:actual,version,series},false,true);
+          aviso.replaceChildren();
+        }catch(error){avisar(error)}
+        finally{boton.disabled=false}
+      };
+      aviso.append(" ",boton);
       return;
     }
     $("avisoEjemplo").textContent="";
@@ -193,16 +203,6 @@ const avanzada=(()=>{
     caja.replaceChildren();
     caja.hidden=!con.length;
     anterior.open=true;
-    const ejemplo=anterior.querySelector("a[target]");
-    if(ejemplo){
-      ejemplo.parentElement.hidden=true;
-      const enlace=new URL(ejemplo.href);
-      enlace.searchParams.set("desde","estudio");
-      ejemplo.href=enlace.href;
-    }
-    $("ejemplo"+sufijo).hidden=!ejemplo;
-    $("ejemplo"+sufijo).onclick=()=>ejemplo.click();
-    $("aviso"+sufijo).hidden=!documento||!ejemplo;
     $("evaluar"+sufijo).onclick=()=>{
       anterior.open=true;
       const formulario=$("nuevaPrueba"+sufijo);

@@ -142,7 +142,7 @@
 
     // SQL lab
     "Laboratorio SQL · Facturación": "SQL lab · Billing",
-    "Probar facturación y cobros con mi modelo ↗": "Test billing and payments with my model ↗",
+    "Probar facturación y cobros con mi modelo →": "Test billing and payments with my model →",
     "¿Cómo detectar un cobro indebido?": "How can you catch an incorrect charge?",
     "Una compañía de agua calcula las facturas con una consulta SQL. Preparamos nueve ejemplos de facturas y seis versiones defectuosas de esa consulta. ¿Cuántas facturas tendría que revisar la IA para detectar los seis fallos?": "A water company calculates bills with a SQL query. We prepared nine sample bills and six faulty versions of the query. How many bills would the AI have to check to catch all six faults?",
     "¿Cobrarías 5 € o nada?": "Would you charge €5 or nothing?",

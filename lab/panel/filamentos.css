@@ -3,6 +3,9 @@ body{background:#07090e;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif
 main{min-height:100svh}
 #main:focus{outline:none}
 section:not([data-vista="inicio"]){width:min(1160px,90%);margin:auto;padding-top:28px;animation:open .36s ease-out}
+/* Dejar quieto el contenedor del fondo fijo durante la entrada. */
+section[data-vista]:has(> .menuRow,> .backline){animation:none}
+section[data-vista]:has(> .menuRow,> .backline)>:not(.menuRow,.backline){animation:open .36s ease-out}
 @keyframes open{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 #home{background:#05060a;position:relative;overflow:hidden;padding:0;isolation:isolate}
 #scene{margin:auto;position:relative;width:min(100%,1920px);height:clamp(710px,100svh,1120px);container-type:inline-size}

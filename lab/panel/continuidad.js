@@ -32,8 +32,6 @@ document.addEventListener("DOMContentLoaded",()=>{
   }
   const compact=matchMedia("(max-width:650px)");
   const desktop=matchMedia("(min-width:1024px)");
-  const page=location.pathname.split("/").pop();
-  const study=page==="comparar.html";
   const guide=!!document.getElementById("roundToggle");
   const isEN=()=>document.documentElement.lang==="en";
   const t=(es,en)=>isEN()?en:es;
@@ -45,12 +43,11 @@ document.addEventListener("DOMContentLoaded",()=>{
   if(header.parentElement.tagName==="MAIN")document.body.insertBefore(header,header.parentElement);
   header.prepend(bar);
   const mark=bar.querySelector(".v-author");
-  if(study){mark.target="_blank";mark.rel="noopener"}
   dibujarFirma();
   const choose=()=>header.classList.toggle("v-full",desktop.matches);
   choose();desktop.addEventListener("change",choose);
   header.insertAdjacentHTML("beforeend",'<a class="v-cv" download></a><a class="v-contact"></a>');
-  const route=()=>isEN()?"../en/index.html":"../index.html";
+  const route=()=>(isEN()?"../en/":"../")+"index.html?v=pasos-2712-1";
   const skip=document.querySelector("body>a.skip")||document.createElement("a");
   skip.classList.add("lab-skip");
   skip.href="#main";
@@ -70,13 +67,12 @@ document.addEventListener("DOMContentLoaded",()=>{
     skip.textContent=t("Saltar al contenido","Skip to content");
     if(returnNav)returnNav.setAttribute("aria-label",t("Volver desde el caso","Back from the case"));
     mark.href=route()+"#inicio";
-    mark.setAttribute("aria-label",t("LFG · Luis Flores Godoy, inicio","LFG · Luis Flores Godoy, home")+(study?t(" (nueva pestaña)"," (new tab)"):""));
+    mark.setAttribute("aria-label",t("LFG · Luis Flores Godoy, inicio","LFG · Luis Flores Godoy, home"));
     const cv=header.querySelector(".v-cv"), contact=header.querySelector(".v-contact");
     cv.href="../recursos/Luis-Flores-Godoy-CV"+(isEN()?"-EN":"")+".pdf?v=perfil-2612";
     cv.textContent=t("Descargar CV","Download CV");
     contact.textContent=t("Contacto","Contact");
     contact.href=route()+"#contacto";
-    if(study){contact.target="_blank";contact.rel="noopener"}
     const label=t("← Ficha de Inference Lab","← Inference Lab overview");
     if(nested&&!guide&&returnLink){
       if(!returnLink.querySelector(".v-return-full")){
@@ -89,9 +85,9 @@ document.addEventListener("DOMContentLoaded",()=>{
       const full=returnLink.querySelector(".v-return-full");
       const short=returnLink.querySelector(".v-return-short");
       const visible=t("Ficha del proyecto","Project overview");
-      full.textContent="← "+visible+(study?" ↗":"");
-      short.textContent=t("Ficha","Project")+(study?" ↗":"");
-      returnLink.setAttribute("aria-label",(compact.matches?t("Ficha","Project"):visible)+(study?t(" (nueva pestaña)"," (new tab)"):""));
+      full.textContent="← "+visible;
+      short.textContent=t("Ficha","Project");
+      returnLink.setAttribute("aria-label",compact.matches?t("Ficha","Project"):visible);
     }
     if(guide){
       const view=document.querySelector("main section:not([hidden])");
@@ -139,7 +135,13 @@ document.addEventListener("DOMContentLoaded",()=>{
   if(refs){
     for(const node of [...refs.childNodes])if(node.nodeType===3&&node.textContent.trim()==="·")node.remove();
   }
-  if(study&&location.hash==="#servicios"){
+  if(document.querySelector(".menuRow,.backline")){
+    const fondo=()=>document.body.classList.toggle("v-desplazada",scrollY>0);
+    fondo();
+    window.addEventListener("scroll",fondo,{passive:true});
+    window.addEventListener("pageshow",fondo);
+  }
+  if(document.getElementById("protocol")&&location.hash==="#servicios"){
     requestAnimationFrame(()=>document.querySelector("#protocol")?.scrollIntoView({block:"start"}));
   }
   update();
