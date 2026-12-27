@@ -19,6 +19,7 @@ const recorrido=(()=>{
   function volver(paso){
     const url=aplicar(new URL("index.html#"+paso,location.href));
     if(params.get("entrada")==="ficha")url.searchParams.set("desde","ficha");
+    if(params.get("guia")==="integrada")url.searchParams.set("guia","integrada");
     return menuLab.destino(url);
   }
   document.addEventListener("DOMContentLoaded",()=>{
@@ -63,6 +64,7 @@ const recorrido=(()=>{
           const url=aplicar(new URL(a.href));
           url.searchParams.set("desde","demo");
           if(origen==="ficha")url.searchParams.set("entrada","ficha");
+          if(params.get("guia")==="integrada")url.searchParams.set("guia","integrada");
           a.href=menuLab.destino(url);
         }
       }

@@ -34,7 +34,7 @@ window.idiomaLab=(()=>{
     const nombre=url.pathname.split("/").pop();
     if(/^lab-[14](?:-en)?\.html$/.test(nombre)){
       url.pathname=url.pathname.slice(0,-nombre.length)+nombre.replace(/(?:-en)?\.html$/,ingles?"-en.html":".html");
-      url.searchParams.set("v","pasos-2712-1");
+      url.searchParams.set("v","simple-2712-1");
       return url;
     }
     if(!/^(index|en|parse-or-pause(?:-en)?|comparar|explorar|informe-(ronda|regresion|auditoria))\.html$/.test(nombre))return url;
@@ -44,7 +44,7 @@ window.idiomaLab=(()=>{
       url.searchParams.delete("lang");
     }else if(ingles)url.searchParams.set("lang","en");
     else url.searchParams.delete("lang");
-    url.searchParams.set("v","pasos-2712-1");
+    url.searchParams.set("v","simple-2712-1");
     return url;
   }
   // Conservar exactamente el texto fuente incluso si el visitante cambia varias veces.
@@ -116,7 +116,7 @@ window.idiomaLab=(()=>{
       const volver=div.querySelector(".lab-portfolio");
       if(volver){
         volver.textContent=ingles?"← Project overview":"← Ficha del proyecto";
-        const ficha=new URL((ingles?"../en/":"../")+"index.html?v=pasos-2712-1#proyecto/inference-lab",location.href);
+        const ficha=new URL((ingles?"../en/":"../")+"index.html?v=simple-2712-1#proyecto/inference-lab",location.href);
         if(parametros.get("desde")==="ficha" && archivo==="explorar.html")ficha.searchParams.set("volver","detalle");
         if(parametros.get("vuelta")==="2")ficha.searchParams.set("ronda","1");
         volver.onclick=()=>{

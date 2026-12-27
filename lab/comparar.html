@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Compara respuestas guardadas de modelos de IA o introduce tus propias pruebas. Inference Lab evalúa y genera el informe en tu navegador.">
 <meta name="color-scheme" content="dark">
-<script defer src="panel/idioma.js?v=pasos-2712-1"></script>
-<script defer src="panel/idioma-estudio.js?v=pasos-2712-1"></script>
+<script defer src="panel/idioma.js?v=simple-2712-1"></script>
+<script defer src="panel/idioma-estudio.js?v=simple-2712-1"></script>
 <script defer src="panel/idioma-avanzado.js?v=pasos-2712-1"></script>
 <title>Nueva comparación · Inference Lab</title>
 <link rel="stylesheet" href="panel/estilos.css">
@@ -16,7 +16,7 @@
 <script defer src="panel/tareas.js"></script>
 <link rel="stylesheet" href="panel/filamentos.css?v=pasos-2712-1">
 <script defer src="panel/filamentos.js"></script>
-<link rel="stylesheet" href="panel/comparar.css?v=web-2412-3">
+<link rel="stylesheet" href="panel/comparar.css?v=simple-2712-1">
 <script defer src="panel/menu.js?v=bi1"></script>
 <script defer src="panel/piloto.js"></script>
 <script defer src="panel/pedidos-estudio.js"></script>
@@ -27,7 +27,7 @@
 <script defer src="panel/archivo-avanzado.js"></script>
 <script defer src="panel/avanzado.js?v=pasos-2712-1"></script>
 <script defer src="panel/regreso.js?v=pasos-2712-1"></script>
-<script defer src="panel/comparar.js?v=pasos-2712-1"></script>
+<script defer src="panel/comparar.js?v=simple-2712-1"></script>
 <link rel="stylesheet" href="panel/menu.css">
 <link rel="stylesheet" href="../cabecera.css?v=lang-pair-1">
 <link rel="stylesheet" href="panel/idioma.css?v=lang-pair-1">
@@ -118,8 +118,8 @@
   <div class="intro">
    <svg id="threads" viewBox="0 0 600 220" aria-hidden="true"></svg>
    <div class="kicker">Comparador &nbsp; / &nbsp; 24 preguntas</div>
-   <h1 id="builderTitle">Inference Lab · Crear una comparación</h1>
-   <p id="introEjemplo">Compara dos modelos o dos ajustes del mismo modelo sobre 24 preguntas y descubre dónde falla cada uno. Empieza con respuestas guardadas y genera un informe. El navegador las corrige con soluciones verificadas.</p>
+   <h1 id="builderTitle">Crear mi comparación</h1>
+   <p id="introEjemplo">Prueba un ejemplo con 24 preguntas o cambia la selección. Tu navegador comprueba las respuestas sin enviarlas a ningún servicio.</p>
    <p id="recalcularEstudio" hidden>Editar la selección y generar de nuevo recalcula la comparación general. Se conservan las pruebas de pedidos y SQL del estudio.</p>
   </div>
   <div id="estudioRequerido" class="method13" hidden>
@@ -131,9 +131,9 @@
    </div>
   </div>
   <div class="studyLabel"><h2 id="optionsTitle">Respuestas guardadas</h2><span id="modeHint">Informe instantáneo · Sin envíos</span></div>
+  <p id="ajustesEjemplo">El ejemplo compara GPT-6.2 Sol con esfuerzo medio y alto.</p>
   <div class="actions13 readyStudy">
    <button class="primary13" id="quickGenerate" type="submit" form="study">Generar informe <span>→</span></button>
-   <button type="button" id="load">Abrir como estudio ↑</button>
   </div>
    <details id="protocol">
     <summary>Usar mis respuestas</summary>
@@ -142,6 +142,8 @@
     <div class="actions13"><button id="addGPT">ChatGPT</button><button id="addGemini">Gemini</button><button id="addClaude">Claude</button><button id="addOther">Otro chat</button></div>
    <p>Necesitarás dos conversaciones independientes por intento. Copia X en la primera e Y en la segunda, con el mismo modelo y ajuste. Los datos son distintos. Añade otro intento para repetir X e Y con ese mismo ajuste, o añade otro modelo o ajuste para compararlos.</p>
    </details>
+  <details id="ajustes">
+   <summary>Cambiar modelos o ajustes</summary>
   <form id="study" novalidate>
    <small class="localNote">Elige un ejemplo o ajusta los modelos a tu gusto.</small>
    <div class="ejemplos" id="ejemplos" role="group" aria-label="Comparaciones preparadas">
@@ -159,6 +161,8 @@
    <small class="localNote">Las 27 opciones tienen prueba general. Seis incluyen ejemplos avanzados de otra tanda de Codex. Se consultan en esta versión al reabrir el estudio y no se añaden al JSON. Sin envíos ni consumo.</small>
    <p id="error13" role="alert" tabindex="-1"></p>
   </form>
+  </details>
+  <button type="button" class="link13" id="load">Abrir un estudio guardado ↑</button>
   <div class="more13">
    <h2>Más opciones</h2>
   <details id="preview">
@@ -180,7 +184,7 @@
    </details>
    <details>
     <summary>Probar cómo se abre un estudio guardado</summary>
-    <p>Descarga el ejemplo y pulsa «Abrir como estudio» para elegir el archivo. El navegador recalculará los resultados con las respuestas incluidas.</p>
+    <p>Descarga el ejemplo y pulsa «Abrir un estudio guardado» para elegir el archivo. El navegador recalculará los resultados con las respuestas incluidas.</p>
     <div class="actions13"><a href="ejemplo-estudio.json" download>Descargar estudio de ejemplo (JSON) ↓</a></div>
     <p>En esta web puedes usar respuestas guardadas o pegarlas desde tu chat. Esta demo calcula los resultados en el navegador y no se conecta a tus cuentas.</p>
    </details>
@@ -434,6 +438,6 @@
   <div class="avanzado" id="avanzadoSQL" hidden></div>
  </section>
 </main>
-<script defer src="panel/continuidad.js?v=pasos-2712-1"></script>
+<script defer src="panel/continuidad.js?v=simple-2712-1"></script>
 </body>
 </html>

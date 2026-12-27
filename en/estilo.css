@@ -153,47 +153,6 @@ h3{font-size:21px;margin:6px 0;letter-spacing:-.03em}
 .botones a{display:flex;align-items:center;gap:14px;border:1px solid #ffffff3b;padding:12px 19px;border-radius:26px;font-size:15px;font-weight:550}
 .botones a:first-child{color:#041318;background:var(--tinta)}
 .botones a:first-child:hover{background:#e5faff}
-[data-pagina="orderlens"] .botones{justify-content:center}
-/* Los dos enlaces inferiores marcan el ancho del principal. */
-[data-pagina="inference-lab"] .botones{
-  display:grid;
-  width:fit-content;
-  max-width:100%;
-  grid-template-columns:auto auto;
-  grid-auto-rows:1fr;
-  align-items:stretch;
-  margin-inline:auto;
-}
-[data-pagina="inference-lab"] .botones a{
-  justify-content:center;
-  text-align:center;
-  text-wrap:balance;
-}
-[data-pagina="inference-lab"] .botones a:first-child{
-  grid-column:1/-1;
-  font-size:17px;
-  font-weight:650;
-  line-height:1.3;
-}
-@media(max-width:650px){
-  [data-pagina="inference-lab"] .botones a{
-    gap:7px;
-    padding:6px 10px;
-    min-height:49px;
-    font-size:14px;
-    line-height:1.3;
-  }
-}
-@media(max-width:389px){
-  [data-pagina="inference-lab"] .botones{
-    grid-template-columns:1.25fr 1fr;
-  }
-  [data-pagina="inference-lab"] .botones a:not(:first-child){
-    gap:5px;
-    padding-inline:8px;
-    font-size:13px;
-  }
-}
 
 .fila{--tinta:var(--azul);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px;align-items:center;gap:36px;padding:35px 0;overflow-wrap:anywhere}
 .fila:nth-child(4n+2){--tinta:var(--menta)}
@@ -310,9 +269,6 @@ details[open]>summary,summary:hover,.metodo summary:hover,.trayectoria summary:h
   .metodo summary{font-size:16px}
 }
 
-[data-pagina="inference-lab"] .entrar-lab{width:min(100%,32rem);margin:0 auto 34px;grid-template-columns:1fr 1fr}
-[data-pagina="inference-lab"] .entrar-lab a:not(:first-child){color:var(--tinta);border-color:#a1dbfa70}
-[data-pagina="inference-lab"] #demo+.botones a:first-child{background:none;color:var(--tinta);font-size:15px}
 .contacto[aria-current="page"]{border-color:var(--tinta);color:var(--tinta)}
 
 /* La escena conserva su dibujo cuando el texto necesita más espacio. */

@@ -47,16 +47,19 @@ const recorrido=(()=>{
     if(ruta==="contacto")contacto.setAttribute("aria-current","page");
     else contacto.removeAttribute("aria-current");
   }
+  function pasosLab(){
+    if(inicial!=="proyecto/inference-lab")return "";
+    const pedido=consultas.get("pedido");
+    return (["aceptar","revisar"].includes(pedido)?"&pedido="+pedido:"")+
+      (consultas.get("factura")==="5"?"&factura=5":"");
+  }
   function opcion(k){
     return restaurar?.[k]??(rutaActual()===inicial&&consultas.get(k)==="1");
   }
   function accesoEstudio(){
-    const a=document.querySelector('#interior a[href*="lab/comparar.html"][href$="#nuevo"],#interior a[href*="lab/comparar.html"][href$="#retomar"]');
+    const a=document.getElementById("retomar");
     if(!a)return;
-    let pendiente=false;
-    try{pendiente=!!sessionStorage.getItem("inference-lab.regreso.1")}catch{}
-    a.hash=pendiente?"retomar":"nuevo";
-    a.textContent=pendiente?(es?"Retomar estudio →":"Resume study →"):(es?"Crear estudio →":"Create a study →");
+    try{a.hidden=!sessionStorage.getItem("inference-lab.regreso.1")}catch{a.hidden=true}
   }
   window.addEventListener("pageshow",accesoEstudio);
   function mostrar(ruta){
@@ -81,10 +84,11 @@ const recorrido=(()=>{
         [...contenedor.querySelectorAll("a")].find(a=>a.hash.startsWith("#"+prefijo))?.focus({preventScroll:true});
       }
     }else if(!anterior&&ruta==="proyecto/inference-lab"&&consultas.get("volver")==="casos"){
-      const casos=document.querySelector("#interior details:has(a[href*='lab-1'])");
-      if(casos){casos.open=true;casos.querySelector("summary").focus()}
+      document.getElementById("ver-casos")?.focus();
     }else if(!anterior&&ruta==="proyecto/inference-lab"&&consultas.get("volver")==="detalle"){
-      document.getElementById("detalle")?.focus();
+      const enlace=document.getElementById("detalle");
+      enlace.closest("details").open=true;
+      enlace.focus();
     }
     activa=ruta;
     guardar();
@@ -92,6 +96,6 @@ const recorrido=(()=>{
   function vuelta(){
     return volver(padre,({perfil:es?"Volver al perfil":"Back to profile",inicio:es?"Volver al inicio":"Back home",proyectos:es?"Todos los proyectos":"All projects"})[padre]);
   }
-  return {preparar,mostrar,opcion,vuelta,get padre(){return padre}};
+  return {preparar,mostrar,opcion,vuelta,pasosLab,get padre(){return padre}};
 })();
 function vueltaFicha(){return recorrido.vuelta()}

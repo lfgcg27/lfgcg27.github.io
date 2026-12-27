@@ -421,3 +421,12 @@ fieldset{scroll-margin:20px}
 #brief{padding-bottom:18px}
 #pageTitle,#metodoEstudio summary,.appliedStudy~details,.avanzado,#protocol{scroll-margin-top:24px}
 #avisoPedidos,#avisoSQL{color:#b4c3d6;font-size:14px}
+
+#builder #ajustesEjemplo{margin:12px 0 0;color:#e3efff;font-size:17px}
+#builder #protocol{margin-bottom:0}
+#ajustes{margin-top:0;border-top:0;border-bottom:1px solid var(--line);padding:14px 0}
+#ajustes>summary{color:#abdfff;cursor:pointer;font-size:16px;font-weight:600}
+#ajustes[open]>summary{margin-bottom:21px}
+#builder:has(#ajustes[open]) .readyStudy,
+#builder:has(#ajustes[open]) #ajustesEjemplo{display:none}
+#builder #load{margin:16px 0;padding:9px 0;font-size:15px}

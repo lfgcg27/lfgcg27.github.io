@@ -118,17 +118,21 @@ const alfred=(()=>{
   }
   const numero=i=>String(i).padStart(2,"0");
   function ficha(p){
-    return `<div class="linea">${vueltaFicha()}</div>
+    return `<div class="linea">${vueltaFicha()}${enlaceCodigo(repositorio)}</div>
       <div class="af-intro">
         <p class="kicker">Proyecto personal · IA aplicada</p>
         <h1>Alfred</h1><h2>${p.funcion}</h2><p class="bajada">${p.descripcion}</p>
         <div class="af-pruebas">
-          <button type="button" class="af-atajo" id="af-ir-mapa"><span class="kicker">${icono("mapa")} Mapa interactivo</span>
-          <strong>Explorar cuatro tareas ${flecha}</strong><span>Elige una petición y descubre qué recuerda Alfred y qué herramientas usa.</span></button>
-          <a id="af-ofertas" class="af-atajo"><span class="kicker">${icono("ofertas")} Prueba local de n8n</span>
-          <strong>Comparar presupuestos ${flecha}</strong><span>Comprueba los dos PDF y descubre qué pasa si cambia un precio.</span></a>
-          <a id="af-atajo" class="af-atajo"><span class="kicker">${icono("aviso")} Buzón simulado · Python</span>
-          <strong>Evitar un segundo envío ${flecha}</strong><span>Comprueba si llegó un aviso cuando falta el justificante de entrega.</span></a>
+          <div class="af-ejemplo">
+            <span class="kicker">Prueba con n8n</span>
+            <h3>¿Qué oferta cabe en 350 €?</h3>
+            <p>En una prueba local con n8n, Alfred leyó dos PDF ficticios y sumó la cuota y el alta. La oferta con la cuota más baja resultó ser la más cara.</p>
+          </div>
+          <a id="af-ofertas" class="prueba-principal">Comparar presupuestos →</a>
+          <div class="af-alternativa">
+            <a id="af-atajo">Evitar un aviso duplicado →</a>
+            <span>Python · Buzón simulado</span>
+          </div>
         </div>
       </div>
       <section id="af-mapa" aria-label="Ejemplo ilustrado de la arquitectura">
@@ -142,6 +146,9 @@ const alfred=(()=>{
           <div class="af-respuesta" aria-live="polite" aria-atomic="true"></div>
         </div>
       </section>
+      <div class="columnas"><div><h2>Mi aportación</h2><p>${p.aportacion}</p></div><div><h2>Alcance</h2><p>${p.limite}</p></div></div>
+      <details class="metodo af-ampliar" id="af-arquitectura">
+        <summary>Arquitectura y 14 decisiones de diseño</summary>
       <div class="af-fondo">
         <section class="af-inicios"><p class="kicker">Arquitectura</p><h2>Tres formas de empezar</h2>
           <p>En el chat puedo pedirle que investigue un tema y prepare un informe. También puedo programar una revisión periódica de fuentes o marcar una tarea como terminada desde el móvil. El ordenador comprueba la solicitud antes de actualizar la lista.</p>
@@ -163,8 +170,7 @@ const alfred=(()=>{
           }).join("")}`).join("")}
         </section>
       </div>
-      <div class="botones" style="justify-content:center"><a href="${repositorio}" target="_blank" rel="noopener noreferrer">Ver código del asistente y pruebas de Python en GitHub ${flecha}</a></div>
-      <div class="columnas"><div><h2>Mi aportación</h2><p>${p.aportacion}</p></div><div><h2>Alcance</h2><p>${p.limite}</p></div></div>
+      </details>
       <div class="cierre linea"><span>${p.tecnologias.join(" · ")}</span></div>`;
   }
   function seleccion(id,componente){
@@ -185,12 +191,6 @@ const alfred=(()=>{
   function mapa(el,p,args){
     el.innerHTML=ficha(p);
     agruparPreguntas();
-    $("af-ir-mapa").onclick=()=>{
-      const mapa=$("af-mapa");
-      mapa.tabIndex=-1;
-      mapa.focus();
-      mapa.scrollIntoView({block:"start"});
-    };
     let [r,i]=args.length ? seleccion(...args) : seleccion("python");
 
     const tablero=el.querySelector(".af-tablero");
@@ -230,6 +230,7 @@ const alfred=(()=>{
         <button class="af-link" id="af-explica">Ver decisión ${numero(d)} · ${temas[d-1]} ↓</button></div>`;
       $("af-explica").onclick=()=>{
         const decision=$("af-d"+d);
+        $("af-arquitectura").open=true;
         decision.open=true;
         decision.querySelector("summary").focus({preventScroll:true});
         decision.scrollIntoView({block:"start"});
@@ -264,6 +265,7 @@ const alfred=(()=>{
     actualizar(true);
     const decision=$("af-d"+args[3]);
     if(args[2]==="decision"&&decision){
+      $("af-arquitectura").open=true;
       decision.open=true;
       requestAnimationFrame(()=>decision.scrollIntoView({block:"start"}));
     }

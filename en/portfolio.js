@@ -166,23 +166,34 @@ function filtrar(){
   document.querySelectorAll("#listado .fila").forEach(dibujarFirmaProyecto);
 }
 
+function enlaceCodigo(url){
+  if(!url)return "";
+  return `<a class="codigo-proyecto" href="${url}" target="_blank" rel="noopener noreferrer"
+    aria-label="View code and tests on GitHub"><span>View code on</span> GitHub ${flecha}</a>`;
+}
+
 function ejemploModelos(){
-  return `<div class="linea"><h2>First example · Comparing two settings</h2>
+  return `<div class="linea"><h2><small>Step 1 of 3</small>Compare responses</h2>
       <div class="selector"><button>First run</button><button>Repeat run</button></div></div>
-    <p>These are saved GPT-6.2 Sol responses. Each position represents the same question in both rows.</p>
+    <p>Saved GPT-6.2 Sol responses. Each position represents the same question.</p>
     <p class="leyenda"><span>✓ Correct</span><span>× Incorrect</span></p>
     <div class="comparacion" id="notas"></div>
     <p role="status" id="conclusion"></p>
-    <a id="detalle" class="enlace" hreflang="en">View original answers and answer keys ${flecha}</a>
-    <div class="criterio">
-      <h3>Would I choose high effort by default?</h3>
-      <p>Two runs are too few to make that decision. For order processing, I would first check whether high effort avoids accepting contradictory data. A mistaken acceptance can cost more than an unnecessary review.</p>
+    <div class="continuar-demo">
+      <a id="siguiente-pedido">Next · Review an order →</a>
+      <a id="ver-casos">Explore all five cases →</a>
+      <a id="retomar" href="../lab/comparar.html?lang=en&desde=ficha&v=simple-2712-1#retomar" hidden>Resume study →</a>
     </div>
     <details class="metodo">
-      <summary>How I compared the answers</summary>
+      <summary>Method and original responses</summary>
       <p>Both settings answered the same two 12-question forms. I matched the outcomes by question ID and compared which answers were correct.</p>
       <p>In the first run, medium effort missed X07 and X12. High effort missed X09 and Y04. Four questions were answered correctly by only one setting. The total score hides those differences.</p>
       <p>I repeated the comparison with the same questions to check whether the pattern held. Switch runs above to see the results and inspect the original answers.</p>
+      <a id="detalle" class="enlace" hreflang="en">View original answers and answer keys ${flecha}</a>
+      <div class="criterio">
+        <h3>Would I choose high effort by default?</h3>
+        <p>Two runs are too few to make that decision. For order processing, I would first check whether high effort avoids accepting contradictory data. A mistaken acceptance can cost more than an unnecessary review.</p>
+      </div>
     </details>`;
 }
 function verRonda(i){
@@ -196,13 +207,17 @@ function verRonda(i){
       </div>
       <strong>${24-errores.length} / 24</strong>
     </div>`).join("");
+  document.querySelector(".cabecera h2").textContent=i===0?
+    proyectos.find(p=>p.id==="inference-lab").funcion:
+    "On the second run, one setting scored 24 out of 24 and the other scored 20.";
   $("conclusion").textContent=i===0?
-    "Both got 22 out of 24 right. They agreed on 20 correct answers. On the other four questions, each setting got two right that the other missed. In one question, the proposed production cost was 90, one below the minimum of 91.":
-    "I ran the same questions again. This time, high effort got four more right, with 24 correct compared with 20 at medium effort.";
+    "Only one setting got the answer right on four questions. The overall score hid that difference.":
+    "High effort got four more answers right on the second run. Two runs are too few to recommend it for every task.";
   const segunda=i===1?"&vuelta=2":"";
-  $("detalle").href="../lab/explorar.html?lang=en&desde=ficha&v=pasos-2712-1"+segunda+"#empate";
-  const demo=document.querySelector(".entrar-lab a");
-  demo.href=demo.href.split("?")[0]+"?desde=ficha&v=pasos-2712-1"+segunda+"#ejemplo";
+  $("detalle").href="../lab/explorar.html?lang=en&desde=ficha&v=simple-2712-1"+segunda+"#empate";
+  const guia="../lab/en.html?desde=ficha&guia=integrada&v=simple-2712-1"+segunda+recorrido.pasosLab();
+  $("siguiente-pedido").href=guia+"#reserva";
+  $("ver-casos").href=guia+"#menu";
 }
 function ejemploVentas(){
   return `<div class="linea"><h2>Sales by channel</h2><div class="selector"><button>Joined rows</button><button>Count each order once</button></div></div>
@@ -268,22 +283,14 @@ const demos=Object.assign(Object.create(null),{
 function detalleProyecto(p){
   const ejemplo=demos[p.id];
   const siguiente=proyectos[(proyectos.indexOf(p)+1)%proyectos.length];
-  const [principal,...resto]=p.enlaces||[];
-  const casos=p.id==="inference-lab"?resto.slice(0,-1):[];
-  const externas=principal?accion(casos.length?resto.at(-1):principal):"";
-  return `<div class="linea">${vueltaFicha()}</div>
+  return `<div class="linea">${vueltaFicha()}${enlaceCodigo(p.repositorio)}</div>
     <div class="cabecera">
       <p class="kicker">${p.categoria}</p>
       <h1>${p.titulo}</h1>
       <h2>${p.funcion}</h2>
       <p class="bajada">${p.descripcion||""}</p>
     </div>
-    ${casos.length?`<div class="botones entrar-lab">${accion(principal)}
-      <a href="../lab/en.html?desde=ficha&v=pasos-2712-1#menu">Explore cases →</a>
-      <a href="../lab/comparar.html?lang=en&desde=ficha&v=pasos-2712-1#nuevo">Create a study →</a></div>`:""}
     ${ejemplo?`<div id="demo">${ejemplo.plantilla()}</div>`:""}
-    ${externas?`<div class="botones">${externas}</div>`:""}
-    ${casos.length?`<details class="metodo"><summary>Other cases</summary><div class="botones">${casos.map(accion).join("")}</div></details>`:""}
     <div class="columnas">
       ${p.aportacion?`<div><h2>My contribution</h2><p>${p.aportacion}</p></div>`:""}
       ${p.limite?`<div><h2>Scope</h2><p>${p.limite}</p></div>`:""}

@@ -273,7 +273,7 @@ function numerar(){
     b.hidden=lista.length<=1;
     b.disabled=b.hidden;
     const repetir=nodo("button","Opción "+(i+1));
-    repetir.onclick=()=>f.querySelector(".repeat").click();
+    repetir.onclick=()=>{$("ajustes").open=true;f.querySelector(".repeat").click()};
     $("repeats").append(repetir);
     b.setAttribute("aria-label","Quitar configuración "+(i+1));
   });
@@ -382,7 +382,7 @@ function agregar(s={}){
     q(".repeat").hidden=archivo;
     $("error13").textContent="";
   };
-  nivel.onchange=()=>avanzada.cobertura(f);
+  nivel.onchange=()=>{mostrarOrigen();avanzada.cobertura(f)};
   modelo.value=copia?"copia":historico?historico.modelo:"manual";
   modelo.onchange();
   if(historico)nivel.value=historico.esfuerzo;
@@ -517,13 +517,20 @@ for(const [id,chat] of [["GPT","ChatGPT"],["Gemini","Gemini"],["Claude","Claude"
     const f=agregar({proveedor:chats[chat],canal:chat==="Otro"?"Chat":chat+" · Chat"});
     numerar();
     $("protocol").open=false;
+    $("ajustes").open=true;
     f.querySelector(".chat").focus({preventScroll:true});
     f.scrollIntoView({block:"start"});
   };
 }
 
 function mostrarOrigen(){
-  const locales=[...$("entries").children].every(f=>f.querySelector(".model").value!=="manual");
+  const filas=[...$("entries").children];
+  const locales=filas.every(f=>f.querySelector(".model").value!=="manual");
+  const sol=["sol_medio","sol_alto"];
+  $("ajustesEjemplo").hidden=filas.length!==2||!filas.every((f,i)=>{
+    const referencia=archivos.get(sol[i]);
+    return f.querySelector(".model").value===referencia.modelo&&f.querySelector(".level").value===referencia.esfuerzo;
+  });
   $("optionsTitle").textContent=locales?"Respuestas guardadas":"Respuestas que vas a comparar";
   $("modeHint").textContent=locales?"Informe instantáneo · Sin envíos":"Corrección local · Sin envíos";
 }
@@ -1029,7 +1036,10 @@ function restaurarBorrador(id){
   delete porRestaurar[id];
 }
 $("abrirDesdeAviso").onclick=()=>$("load").click();
-$("ejemploDesdeAviso").onclick=()=>$("ejemplos").querySelector("button").focus();
+$("ejemploDesdeAviso").onclick=()=>{
+  $("ajustes").open=true;
+  $("ejemplos").querySelector("button").focus();
+};
 
 function navegar(){
   const hash=location.hash.slice(1);
@@ -1041,7 +1051,8 @@ function navegar(){
   else if(hash!=="historial")solicitud="";
   const preparado=mostrarInforme||vista==="historial"?cuaderno.mostrar(vista):null;
   const editando=vista==="nuevo"&&Boolean(documento);
-  $("builderTitle").textContent=editando?"Inference Lab · Editar la comparación":"Inference Lab · Crear una comparación";
+  $("builderTitle").textContent=editando?"Inference Lab · Editar la comparación":"Crear mi comparación";
+  if(editando||$("protocol").open||hash==="servicios"||$("ajustesEjemplo").hidden)$("ajustes").open=true;
   $("recalcularEstudio").hidden=!editando;
   $("introEjemplo").hidden=editando;
   $("estudioRequerido").hidden=vista!=="nuevo"||!solicitaEstudio;
@@ -1219,6 +1230,7 @@ function avisar(err){
   if(!$("library").hidden){$("logStatus").textContent=err.message;return}
   const opcion=/^Opción (\d+)/.exec(err.message);
   const campo=opcion&&$("entries").children[Number(opcion[1])-1];
+  $("ajustes").open=true;
   const aviso=errorEstudio;
   if(campo){
     const local=campo.querySelector(".disponible");

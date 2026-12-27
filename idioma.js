@@ -8,10 +8,13 @@ function actualizarIdioma() {
   destinoIdioma.hash=location.hash;
   destinoIdioma.searchParams.delete("desde");
   if(location.hash.startsWith("#proyecto/"))destinoIdioma.searchParams.set("desde",recorrido.padre);
-  for(const clave of ["ronda","ventas","lote","reintento"])destinoIdioma.searchParams.delete(clave);
+  for(const clave of ["ronda","ventas","lote","reintento","pedido","factura"])destinoIdioma.searchParams.delete(clave);
   const opcion=document.getElementById("demo")?.dataset.opcion;
   if(location.hash==="#proyecto/inference-lab" && opcion==="1"){
     destinoIdioma.searchParams.set("ronda","1");
+  }
+  if(location.hash==="#proyecto/inference-lab"){
+    for(const [k,v] of new URLSearchParams(recorrido.pasosLab()))destinoIdioma.searchParams.set(k,v);
   }
   if(location.hash==="#proyecto/orderlens"){
     const lote=document.getElementById("conexion");

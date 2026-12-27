@@ -118,17 +118,21 @@ const alfred=(()=>{
   }
   const numero=i=>String(i).padStart(2,"0");
   function ficha(p){
-    return `<div class="linea">${vueltaFicha()}</div>
+    return `<div class="linea">${vueltaFicha()}${enlaceCodigo(repositorio)}</div>
       <div class="af-intro">
         <p class="kicker">Personal project · Applied AI</p>
         <h1>Alfred</h1><h2>${p.funcion}</h2><p class="bajada">${p.descripcion}</p>
         <div class="af-pruebas">
-          <button type="button" class="af-atajo" id="af-ir-mapa"><span class="kicker">${icono("mapa")} Interactive map</span>
-          <strong>Explore four tasks ${flecha}</strong><span>Choose a request to see what Alfred remembers and which tools it uses.</span></button>
-          <a id="af-ofertas" class="af-atajo"><span class="kicker">${icono("ofertas")} Local n8n run</span>
-          <strong>Compare two quotes ${flecha}</strong><span>Check the PDFs and see what happens if a price changes.</span></a>
-          <a id="af-atajo" class="af-atajo"><span class="kicker">${icono("aviso")} Simulated inbox · Python</span>
-          <strong>Avoid duplicate messages ${flecha}</strong><span>Check whether a notice arrived when the delivery receipt is missing.</span></a>
+          <div class="af-ejemplo">
+            <span class="kicker">n8n test</span>
+            <h3>Which quote fits a €350 budget?</h3>
+            <p>In a local n8n test, Alfred read two sample PDFs and added the monthly fee and setup cost. The lowest monthly fee turned out to be the most expensive option.</p>
+          </div>
+          <a id="af-ofertas" class="prueba-principal">Compare quotes →</a>
+          <div class="af-alternativa">
+            <a id="af-atajo">Avoid a duplicate notification →</a>
+            <span>Python · Simulated inbox</span>
+          </div>
         </div>
       </div>
       <section id="af-mapa" aria-label="Illustrated architecture walkthrough">
@@ -142,6 +146,9 @@ const alfred=(()=>{
           <div class="af-respuesta" aria-live="polite" aria-atomic="true"></div>
         </div>
       </section>
+      <div class="columnas"><div><h2>My contribution</h2><p>${p.aportacion}</p></div><div><h2>Scope</h2><p>${p.limite}</p></div></div>
+      <details class="metodo af-ampliar" id="af-arquitectura">
+        <summary>Architecture and 14 design decisions</summary>
       <div class="af-fondo">
         <section class="af-inicios"><p class="kicker">Architecture</p><h2>Three entry points</h2>
           <p>In chat I can ask Alfred to research a topic and prepare a report. I can also schedule regular checks for updates or mark a task as done from my phone. My computer verifies the request before updating the list.</p>
@@ -163,8 +170,7 @@ const alfred=(()=>{
           }).join("")}`).join("")}
         </section>
       </div>
-      <div class="botones" style="justify-content:center"><a href="${repositorio}" target="_blank" rel="noopener noreferrer">View the assistant code and Python tests on GitHub ${flecha}</a></div>
-      <div class="columnas"><div><h2>My contribution</h2><p>${p.aportacion}</p></div><div><h2>Scope</h2><p>${p.limite}</p></div></div>
+      </details>
       <div class="cierre linea"><span>${p.tecnologias.join(" · ")}</span></div>`;
   }
   function seleccion(id,componente){
@@ -185,12 +191,6 @@ const alfred=(()=>{
   function mapa(el,p,args){
     el.innerHTML=ficha(p);
     agruparPreguntas();
-    $("af-ir-mapa").onclick=()=>{
-      const mapa=$("af-mapa");
-      mapa.tabIndex=-1;
-      mapa.focus();
-      mapa.scrollIntoView({block:"start"});
-    };
     let [r,i]=args.length ? seleccion(...args) : seleccion("python");
 
     const tablero=el.querySelector(".af-tablero");
@@ -230,6 +230,7 @@ const alfred=(()=>{
         <button class="af-link" id="af-explica">See decision ${numero(d)} · ${temas[d-1]} ↓</button></div>`;
       $("af-explica").onclick=()=>{
         const decision=$("af-d"+d);
+        $("af-arquitectura").open=true;
         decision.open=true;
         decision.querySelector("summary").focus({preventScroll:true});
         decision.scrollIntoView({block:"start"});
@@ -264,6 +265,7 @@ const alfred=(()=>{
     actualizar(true);
     const decision=$("af-d"+args[3]);
     if(args[2]==="decision"&&decision){
+      $("af-arquitectura").open=true;
       decision.open=true;
       requestAnimationFrame(()=>decision.scrollIntoView({block:"start"}));
     }

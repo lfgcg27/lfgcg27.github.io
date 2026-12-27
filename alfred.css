@@ -33,12 +33,6 @@ body:has([data-pagina="alfred"]:not([hidden])){background:radial-gradient(ellips
 .af-intro{margin:clamp(22px,3.8vh,56px) 0 42px}
 .af-intro h1,.af-aviso h1{font-size:clamp(64px,6.1vw,100px);letter-spacing:-.07em;margin:4px 0 12px}
 .af-intro .bajada{max-width:56ch}
-.af-atajo{display:grid;gap:8px;align-content:center;position:relative;padding:16px 0 16px 32px;border-left:1px solid #bc9aff66;font-size:16px;line-height:1.48;color:#c5c6db;text-wrap:pretty}
-.af-atajo:before{content:"";position:absolute;left:-4px;top:50%;width:7px;height:7px;border-radius:50%;background:white;box-shadow:0 0 9px 2px var(--tinta),0 0 30px 7px #996cff}
-.af-atajo .kicker{display:flex;align-items:center;gap:10px}
-.af-atajo strong{letter-spacing:-.048em;font-weight:550;font-size:clamp(25px,2.1vw,36px);color:var(--blanco);line-height:1.2}
-.af-atajo i{font-size:.64em;color:var(--violeta);margin-left:.5em}
-.af-atajo:hover strong{color:var(--violeta)}
 #af-mapa,.af-fondo details{scroll-margin:24px}
 #af-mapa{border-block:1px solid var(--linea);padding:24px 0 34px}
 .af-titulo{display:flex;align-items:baseline;gap:26px;margin-bottom:18px}
@@ -112,7 +106,6 @@ body:has([data-pagina="alfred"]:not([hidden])){background:radial-gradient(ellips
 @media(max-width:940px){
   .af-tablero{grid-template-columns:100%;gap:16px}
   .af-red{margin-top:0;grid-template-columns:31% 39% 30%}
-  .af-atajo{padding-left:20px}
   .af-fondo{grid-template-columns:100%;gap:32px}
   .af-titulo{display:block}.af-titulo h2{margin-bottom:5px}
   .af-red button{font-size:16px}
@@ -123,8 +116,6 @@ body:has([data-pagina="alfred"]:not([hidden])){background:radial-gradient(ellips
   .pagina[data-pagina="alfred"]{padding-top:88px}
   .af-intro{margin:17px 0 24px}
   .af-intro h1{font-size:57px;margin:5px 0 8px}
-  .af-atajo{padding-block:3px;gap:4px;font-size:15px}
-  .af-atajo svg{width:20px}
   .af-titulo p{font-size:15px}
   .af-fondo{margin-top:32px}
   .af-red{grid-template-columns:34% 32% 34%}
@@ -228,10 +219,6 @@ body:has([data-pagina="alfred"]:not([hidden])){background:radial-gradient(ellips
   .af-aviso pre{padding:12px;font-size:13px}
 }
 
-.af-intro .af-pruebas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
-.af-intro button.af-atajo{text-align:left;font-family:inherit;cursor:pointer}
-.af-pruebas .af-atajo{align-content:start}
-@media(max-width:760px){.af-intro .af-pruebas{grid-template-columns:1fr}}
 
 .af-regreso+.af-aviso{margin-top:24px}
 .af-paso{border-top:1px solid #ffffff29;padding-top:12px}

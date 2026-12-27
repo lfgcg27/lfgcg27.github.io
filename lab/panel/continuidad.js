@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const choose=()=>header.classList.toggle("v-full",desktop.matches);
   choose();desktop.addEventListener("change",choose);
   header.insertAdjacentHTML("beforeend",'<a class="v-cv" download></a><a class="v-contact"></a>');
-  const route=()=>(isEN()?"../en/":"../")+"index.html?v=pasos-2712-1";
+  const route=()=>(isEN()?"../en/":"../")+"index.html?v=simple-2712-1";
   const skip=document.querySelector("body>a.skip")||document.createElement("a");
   skip.classList.add("lab-skip");
   skip.href="#main";
@@ -63,6 +63,15 @@ document.addEventListener("DOMContentLoaded",()=>{
     target.scrollIntoView({block:"start"});
   });
   document.body.prepend(skip);
+  const integrada=guide&&new URLSearchParams(location.search).get("guia")==="integrada";
+  function accesoComparador(){
+    const a=document.querySelector(".comparar-propias");
+    if(!a)return;
+    let pendiente=false;
+    try{pendiente=!!sessionStorage.getItem("inference-lab.regreso.1")}catch{}
+    a.textContent=pendiente?t("Retomar estudio →","Resume study →"):t("Crear mi comparación →","Create my comparison →");
+    a.href=menuLab.destino("comparar.html?desde=casos"+(pendiente?"#retomar":"#nuevo"));
+  }
   function update(){
     skip.textContent=t("Saltar al contenido","Skip to content");
     if(returnNav)returnNav.setAttribute("aria-label",t("Volver desde el caso","Back from the case"));
@@ -94,8 +103,17 @@ document.addEventListener("DOMContentLoaded",()=>{
       const entry=view?.querySelector(".openingTop .menuLink,#scene>.menuLink");
       if(entry){
         entry.href=returnLink.href;
-        entry.textContent=label;
-        entry.onclick=()=>{returnLink.onclick?.();entry.href=returnLink.href};
+        entry.textContent=integrada&&view.id==="reserva"?t("← Paso anterior","← Previous step"):label;
+        entry.onclick=()=>{
+          returnLink.onclick?.();
+          const url=new URL(returnLink.href);
+          if(integrada){
+            const pedido=document.querySelector('[data-choice][aria-pressed="true"]');
+            if(pedido)url.searchParams.set("pedido",pedido.dataset.choice);
+            if(document.getElementById("billToggle").dataset.simular==="true")url.searchParams.set("factura","5");
+          }
+          entry.href=url.href;
+        };
       }
       returnLink.hidden=!!entry;
       if(!entry) returnLink.textContent=label;
@@ -113,6 +131,13 @@ document.addEventListener("DOMContentLoaded",()=>{
       const previous=document.querySelector("#"+id+" .openingTop a:last-child");
       previous.textContent=t("← Paso anterior","← Previous step");
     }
+    if(integrada){
+      const casos=document.querySelector("#reserva .openingTop a:last-child");
+      casos.href="#menu";
+      casos.textContent=t("Ver los cinco casos →","Explore all five cases →");
+    }
+    accesoComparador();
+    window.addEventListener("pageshow",accesoComparador);
     document.querySelectorAll(".walk .step").forEach((el,i)=>{
       el.textContent=t("Paso "+(i+1)+" de 3","Step "+(i+1)+" of 3")+" · "+el.textContent.replace(/^\d+\s*\/\s*\d+\s+/,"");
     });

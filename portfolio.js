@@ -166,23 +166,34 @@ function filtrar(){
   document.querySelectorAll("#listado .fila").forEach(dibujarFirmaProyecto);
 }
 
+function enlaceCodigo(url){
+  if(!url)return "";
+  return `<a class="codigo-proyecto" href="${url}" target="_blank" rel="noopener noreferrer"
+    aria-label="Ver código y pruebas en GitHub"><span>Ver código en</span> GitHub ${flecha}</a>`;
+}
+
 function ejemploModelos(){
-  return `<div class="linea"><h2>Primer ejemplo · Comparar dos ajustes</h2>
+  return `<div class="linea"><h2><small>Paso 1 de 3</small>Comparar respuestas</h2>
       <div class="selector"><button>Primera prueba</button><button>Repetición</button></div></div>
-    <p>Estas son respuestas guardadas de GPT-6.2 Sol. Cada posición representa la misma pregunta en las dos filas.</p>
+    <p>Respuestas guardadas de GPT-6.2 Sol. Cada posición corresponde a la misma pregunta.</p>
     <p class="leyenda"><span>✓ Acierto</span><span>× Error</span></p>
     <div class="comparacion" id="notas"></div>
     <p role="status" id="conclusion"></p>
-    <a id="detalle" class="enlace">Ver respuestas y soluciones ${flecha}</a>
-    <div class="criterio">
-      <h3>¿Activaría siempre el esfuerzo alto?</h3>
-      <p>Con estas dos rondas aún no lo elegiría por defecto. Para tramitar pedidos, por ejemplo, comprobaría primero si evita aceptar datos contradictorios. Ese error puede tener más consecuencias que pedir una revisión innecesaria.</p>
+    <div class="continuar-demo">
+      <a id="siguiente-pedido">Siguiente · Revisar un pedido →</a>
+      <a id="ver-casos">Ver los cinco casos →</a>
+      <a id="retomar" href="lab/comparar.html?desde=ficha&v=simple-2712-1#retomar" hidden>Retomar estudio →</a>
     </div>
     <details class="metodo">
-      <summary>Cómo comparé las respuestas</summary>
+      <summary>Cómo hice la prueba y qué respondió el modelo</summary>
       <p>Cada ajuste respondió a los mismos dos formularios de 12 preguntas. Comparé el acierto o error de cada respuesta con el del otro ajuste usando el identificador de la pregunta.</p>
       <p>En la primera ronda, el esfuerzo medio falló X07 y X12. El alto falló X09 e Y04. Hay cuatro preguntas en las que uno acierta y el otro falla. La nota total oculta esa diferencia.</p>
       <p>Después repetí la comparación con las mismas preguntas para ver si el patrón se mantenía. Puedes cambiar de ronda arriba y consultar las respuestas originales.</p>
+      <a id="detalle" class="enlace">Ver respuestas y soluciones ${flecha}</a>
+      <div class="criterio">
+        <h3>¿Activaría siempre el esfuerzo alto?</h3>
+        <p>Con estas dos rondas aún no lo elegiría por defecto. Para tramitar pedidos, por ejemplo, comprobaría primero si evita aceptar datos contradictorios. Ese error puede tener más consecuencias que pedir una revisión innecesaria.</p>
+      </div>
     </details>`;
 }
 function verRonda(i){
@@ -196,13 +207,17 @@ function verRonda(i){
       </div>
       <strong>${24-errores.length} / 24</strong>
     </div>`).join("");
+  document.querySelector(".cabecera h2").textContent=i===0?
+    proyectos.find(p=>p.id==="inference-lab").funcion:
+    "Al repetir la prueba, un ajuste acertó las 24 preguntas y el otro, 20.";
   $("conclusion").textContent=i===0?
-    "Ambos acertaron 22 de 24. Coincidieron en 20 aciertos. En las otras cuatro preguntas, cada ajuste acertó dos que el otro falló. En una pregunta, el coste de producción propuesto fue 90, por debajo del mínimo de 91.":
-    "Volví a pasar las mismas preguntas. Esta vez el ajuste alto acertó cuatro más: 24 frente a 20 del ajuste medio.";
+    "En cuatro preguntas, solo uno de los dos ajustes acertó. La puntuación total ocultaba esa diferencia.":
+    "Al repetir la prueba, el ajuste alto acertó cuatro preguntas más. Dos rondas son pocas para recomendarlo en todas las tareas.";
   const segunda=i===1?"&vuelta=2":"";
-  $("detalle").href="lab/explorar.html?desde=ficha&v=pasos-2712-1"+segunda+"#empate";
-  const demo=document.querySelector(".entrar-lab a");
-  demo.href=demo.href.split("?")[0]+"?desde=ficha&v=pasos-2712-1"+segunda+"#ejemplo";
+  $("detalle").href="lab/explorar.html?desde=ficha&v=simple-2712-1"+segunda+"#empate";
+  const guia="lab/index.html?desde=ficha&guia=integrada&v=simple-2712-1"+segunda+recorrido.pasosLab();
+  $("siguiente-pedido").href=guia+"#reserva";
+  $("ver-casos").href=guia+"#menu";
 }
 function ejemploVentas(){
   return `<div class="linea"><h2>Ventas por canal</h2><div class="selector"><button>Filas del cruce</button><button>Contar cada pedido una vez</button></div></div>
@@ -268,22 +283,14 @@ const demos=Object.assign(Object.create(null),{
 function detalleProyecto(p){
   const ejemplo=demos[p.id];
   const siguiente=proyectos[(proyectos.indexOf(p)+1)%proyectos.length];
-  const [principal,...resto]=p.enlaces||[];
-  const casos=p.id==="inference-lab"?resto.slice(0,-1):[];
-  const externas=principal?accion(casos.length?resto.at(-1):principal):"";
-  return `<div class="linea">${vueltaFicha()}</div>
+  return `<div class="linea">${vueltaFicha()}${enlaceCodigo(p.repositorio)}</div>
     <div class="cabecera">
       <p class="kicker">${p.categoria}</p>
       <h1>${p.titulo}</h1>
       <h2>${p.funcion}</h2>
       <p class="bajada">${p.descripcion||""}</p>
     </div>
-    ${casos.length?`<div class="botones entrar-lab">${accion(principal)}
-      <a href="lab/index.html?desde=ficha&v=pasos-2712-1#menu">Explorar casos →</a>
-      <a href="lab/comparar.html?desde=ficha&v=pasos-2712-1#nuevo">Crear estudio →</a></div>`:""}
     ${ejemplo?`<div id="demo">${ejemplo.plantilla()}</div>`:""}
-    ${externas?`<div class="botones">${externas}</div>`:""}
-    ${casos.length?`<details class="metodo"><summary>Otros casos</summary><div class="botones">${casos.map(accion).join("")}</div></details>`:""}
     <div class="columnas">
       ${p.aportacion?`<div><h2>Mi aportación</h2><p>${p.aportacion}</p></div>`:""}
       ${p.limite?`<div><h2>Alcance</h2><p>${p.limite}</p></div>`:""}

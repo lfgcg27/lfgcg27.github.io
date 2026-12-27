@@ -1,6 +1,9 @@
 "use strict";
 (() => {
   const textos = {
+    "Cambiar modelos o ajustes": "Change models or settings",
+    "El ejemplo compara GPT-6.2 Sol con esfuerzo medio y alto.": "The example compares medium and high reasoning effort on GPT-6.2 Sol.",
+    "Abrir un estudio guardado ↑": "Open a saved study ↑",
     "Añadir respuestas de pedidos →": "Add order responses →",
     "Añadir respuestas de SQL →": "Add SQL responses →",
     "Abrir como estudio ↑": "Open as active study ↑",
@@ -17,9 +20,9 @@
     "Ver ejemplo": "View example",
     "Evaluar mis respuestas": "Grade my answers",
     "Referencia avanzada": "Advanced reference",
-    "Inference Lab · Crear una comparación": "Inference Lab · Create a comparison",
+    "Crear mi comparación": "Create my comparison",
     "Inference Lab · Editar la comparación": "Inference Lab · Edit the comparison",
-    "Compara dos modelos o dos ajustes del mismo modelo sobre 24 preguntas y descubre dónde falla cada uno. Empieza con respuestas guardadas y genera un informe. El navegador las corrige con soluciones verificadas.": "Compare two models or two settings of the same model on 24 questions and see where each goes wrong. Start with saved answers and generate a report. Your browser grades them against verified answers.",
+    "Prueba un ejemplo con 24 preguntas o cambia la selección. Tu navegador comprueba las respuestas sin enviarlas a ningún servicio.": "Try a 24-question example or change the selection. Your browser checks the responses without sending them to any service.",
     "Un modelo es la IA elegida. El esfuerzo indica cuánto razonamiento le pides. Una comparación preparada selecciona por ti dos conjuntos de respuestas guardadas. También puedes traer tus respuestas o abrir un archivo del estudio.": "A model is the AI you choose. Effort is how much reasoning you ask for. A prepared comparison picks two saved sets of answers. You can also bring your own answers or open a study file.",
     "Mismo modelo y dos ajustes · Sol": "Same model, two settings · Sol",
     "Dos ajustes y un diagnóstico · Astra": "Two settings and a diagnosis · Astra",
@@ -122,7 +125,7 @@
     "Repetir una prueba con los mismos ajustes": "Repeat a test with the same settings",
     "Elige una de las opciones de arriba. Añadiremos un espacio para pegar respuestas nuevas. Comparar dos intentos permite ver si la IA cambia de respuesta ante la misma pregunta.": "Choose one of the options above. We'll add a space to paste new responses. Comparing two attempts shows whether the AI gives different answers to the same question.",
     "Probar cómo se abre un estudio guardado": "Try opening a saved study",
-    "Descarga el ejemplo y pulsa «Abrir como estudio» para elegir el archivo. El navegador recalculará los resultados con las respuestas incluidas.": "Download the example and select “Open as active study” to choose the file. The browser will recalculate the results from the included responses.",
+    "Descarga el ejemplo y pulsa «Abrir un estudio guardado» para elegir el archivo. El navegador recalculará los resultados con las respuestas incluidas.": "Download the example and select “Open a saved study” to choose the file. The browser will recalculate the results from the included responses.",
     "Descargar estudio de ejemplo (JSON) ↓": "Download example study (JSON) ↓",
     "En esta web puedes usar respuestas guardadas o pegarlas desde tu chat. Esta demo calcula los resultados en el navegador y no se conecta a tus cuentas.": "Use saved responses or paste replies from your chat. This demo calculates results in your browser without connecting to your accounts.",
     "Caso empresarial · ¿Tramitar o revisar? →": "Business case · Process or review? →",
