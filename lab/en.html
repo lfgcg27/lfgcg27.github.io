@@ -10,7 +10,7 @@
 <title>Inference Lab · Model evaluation</title>
 <link rel="stylesheet" href="panel/estilos.css">
 <link rel="stylesheet" href="panel/filamentos.css?v=pasos-2712-1">
-<script defer src="panel/filamentos-en.js"></script>
+<script defer src="panel/lente.js?v=lente-2712-2"></script>
 <link rel="stylesheet" href="panel/menu.css">
 <link rel="stylesheet" href="panel/bienvenida.css?v=nav-2412-1">
 <script defer src="panel/menu.js?v=bi1"></script>
@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="../cabecera.css?v=lang-pair-1">
 <link rel="stylesheet" href="panel/idioma.css?v=lang-pair-1">
 <link rel="stylesheet" href="panel/continuidad.css?v=pasos-2712-1">
+<link rel="stylesheet" href="panel/lente.css?v=lente-2712-2">
 </head>
 <body class="portada">
 <noscript>Enable JavaScript to explore answers and create studies.</noscript>
@@ -130,56 +131,40 @@
  </section>
  <section id="home" data-vista="inicio" hidden>
   <span id="menu"></span>
+  <div class="vista-casos">
   <div id="scene">
-   <canvas id="waves" aria-hidden="true"></canvas>
-   <a class="menuLink" href="#portico">← Inference Lab home</a>
-   <div id="intro">
-    <h1>Inference Lab cases</h1>
-    <p>Choose a task to see what the AI did and how I checked its answers.</p>
-   </div>
-   <a class="place" id="findings" href="explorar.html?desde=casos#empate">
-    <span class="pin"></span><span class="copy">
-     <span class="label">Model evaluation <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
-     <strong>Compare two AI settings</strong>
-     <span class="explain">Both scored 22/24 and missed different questions.</span>
-    </span>
-   </a>
-   <a class="place" id="how" href="lab-1-en.html?desde=casos">
-    <span class="pin"></span><span class="copy">
-     <span class="label">Inventory <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
-     <strong>Check stock levels</strong>
-     <span class="explain">Check the stock balance.</span>
-    </span>
-   </a>
-   <a class="place" id="tie" href="parse-or-pause-en.html?desde=casos">
-    <span class="pin"></span><span class="copy">
-     <span class="label">Orders <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
-     <strong>Review an order</strong>
-     <span class="explain">Example · Decide whether to confirm an order.</span>
-    </span>
-   </a>
-   <a class="place" id="sql" href="explorar.html?desde=casos#laboratorio">
-    <span class="pin"></span><span class="copy">
-     <span class="label">SQL lab <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
-     <strong>Detect incorrect charges</strong>
-     <span class="explain">Test six known billing defects.</span>
-    </span>
-   </a>
-   <div id="cue"><a href="lab-4-en.html?desde=casos">Print shop · Schedule jobs on one press →</a></div>
-   <button id="still" aria-label="Pause motion"></button>
+    <a class="menuLink" href="../en/index.html#proyecto/inference-lab">← Inference Lab overview</a>
+    <button id="movimiento" type="button" aria-label="Pause motion"></button>
+    <div class="composicion">
+     <div class="entrada"><span class="rotulo" translate="no">Inference Lab</span><h1>Explore the cases</h1><p>Choose a task to see what the AI did and how I checked its answers.</p></div>
+     <canvas id="hebras" aria-hidden="true"></canvas>
+     <nav class="opciones" aria-label="Cases">
+      <a class="caso" href="explorar.html?desde=casos#empate"><span class="receptor" aria-hidden="true"></span><span class="textos"><span class="materia">Model evaluation</span><strong>Compare two AI settings</strong><span class="dato">Both scored 22/24 but made different mistakes.</span></span><svg class="punta" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M2 12h19m-8.5-8.5L21 12l-8.5 8.5"/></svg></a>
+      <a class="caso" href="lab-1-en.html?desde=casos"><span class="receptor" aria-hidden="true"></span><span class="textos"><span class="materia">Inventory</span><strong>Check the stock balance</strong><span class="dato">The AI counted four more units than the warehouse received.</span></span><svg class="punta" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M2 12h19m-8.5-8.5L21 12l-8.5 8.5"/></svg></a>
+      <a class="caso" href="parse-or-pause-en.html?desde=casos"><span class="receptor" aria-hidden="true"></span><span class="textos"><span class="materia">Orders</span><strong>Identify firm orders</strong><span class="dato">The models confirmed 10 orders and flagged 8 messages for review.</span></span><svg class="punta" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M2 12h19m-8.5-8.5L21 12l-8.5 8.5"/></svg></a>
+      <a class="caso" href="explorar.html?desde=casos#laboratorio"><span class="receptor" aria-hidden="true"></span><span class="textos"><span class="materia">Billing · SQL</span><strong>Detect incorrect charges</strong><span class="dato">Three test bills exposed six SQL defects.</span></span><svg class="punta" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M2 12h19m-8.5-8.5L21 12l-8.5 8.5"/></svg></a>
+      <a class="caso" href="lab-4-en.html?desde=casos"><span class="receptor" aria-hidden="true"></span><span class="textos"><span class="materia">Print shop</span><strong>Schedule jobs on one press</strong><span class="dato">One more job would have earned 40 extra points.</span></span><svg class="punta" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M2 12h19m-8.5-8.5L21 12l-8.5 8.5"/></svg></a>
+     </nav>
+    </div>
   </div>
-  <div id="resultados" tabindex="-1">
-   <h2>Published results and method</h2>
-   <div class="moreLinks caseLinks">
-    <a class="methodLink" href="explorar.html?desde=casos#modelos">Nine-model table →</a>
-    <a class="methodLink" href="explorar.html?desde=casos#metodo">Method and limitations →</a>
+  <div id="resultados" tabindex="-1" role="region" aria-label="Inference Lab resources">
+   <div class="publicados" role="group" aria-labelledby="nombre-resultados">
+    <h2 id="nombre-resultados">Published results and method</h2>
+    <div class="enlaces-casos">
+     <a class="methodLink" href="explorar.html?desde=casos#modelos">Nine-model table →</a>
+     <a class="methodLink" href="explorar.html?desde=casos#metodo">Method and limitations →</a>
+    </div>
    </div>
-   <details class="informes"><summary>Technical reports</summary><div class="moreLinks caseLinks">
-    <a class="methodLink" href="informe-ronda.html?desde=casos">Score report →</a>
-    <a class="methodLink" href="informe-regresion.html?desde=casos">Alternative tests →</a>
-    <a class="methodLink" href="informe-auditoria.html?desde=casos">Technical audit →</a>
-   </div></details>
-   <p class="case-study-link"><a class="methodLink" href="comparar.html#servicios">Compare my answers →</a></p>
+   <div id="informes" role="group" aria-labelledby="nombre-informes">
+    <h2 id="nombre-informes">Technical reports</h2>
+    <div class="enlaces-casos">
+     <a class="methodLink" href="informe-ronda.html?desde=casos">Score report →</a>
+     <a class="methodLink" href="informe-regresion.html?desde=casos">Alternative tests →</a>
+     <a class="methodLink" href="informe-auditoria.html?desde=casos">Technical audit →</a>
+    </div>
+   </div>
+   <a class="methodLink comparar-propias" href="comparar.html#servicios">Compare my answers →</a>
+  </div>
   </div>
  </section>
 </main>

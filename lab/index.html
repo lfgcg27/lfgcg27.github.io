@@ -10,7 +10,7 @@
 <title>Inference Lab · Evaluación de modelos</title>
 <link rel="stylesheet" href="panel/estilos.css">
 <link rel="stylesheet" href="panel/filamentos.css?v=pasos-2712-1">
-<script defer src="panel/filamentos.js"></script>
+<script defer src="panel/lente.js?v=lente-2712-2"></script>
 <link rel="stylesheet" href="panel/menu.css">
 <link rel="stylesheet" href="panel/bienvenida.css?v=nav-2412-1">
 <script defer src="panel/menu.js?v=bi1"></script>
@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="../cabecera.css?v=lang-pair-1">
 <link rel="stylesheet" href="panel/idioma.css?v=lang-pair-1">
 <link rel="stylesheet" href="panel/continuidad.css?v=pasos-2712-1">
+<link rel="stylesheet" href="panel/lente.css?v=lente-2712-2">
 </head>
 <body class="portada">
 <noscript>Activa JavaScript para explorar las respuestas y crear estudios.</noscript>
@@ -130,56 +131,40 @@
  </section>
  <section id="home" data-vista="inicio" hidden>
   <span id="menu"></span>
+  <div class="vista-casos">
   <div id="scene">
-   <canvas id="waves" aria-hidden="true"></canvas>
-   <a class="menuLink" href="#portico">← Inicio de Inference Lab</a>
-   <div id="intro">
-    <h1>Casos de Inference Lab</h1>
-    <p>Elige una tarea para ver qué hizo la IA y cómo comprobé sus respuestas.</p>
-   </div>
-   <a class="place" id="findings" href="explorar.html?desde=casos#empate">
-    <span class="pin"></span><span class="copy">
-     <span class="label">Evaluación de modelos <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
-     <strong>Comparar dos ajustes de IA</strong>
-     <span class="explain">Empate a 22/24 con errores distintos.</span>
-    </span>
-   </a>
-   <a class="place" id="how" href="lab-1.html?desde=casos">
-    <span class="pin"></span><span class="copy">
-     <span class="label">Inventario <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
-     <strong>Revisar las existencias</strong>
-     <span class="explain">Revisa el balance de existencias.</span>
-    </span>
-   </a>
-   <a class="place" id="tie" href="parse-or-pause.html?desde=casos">
-    <span class="pin"></span><span class="copy">
-     <span class="label">Pedidos <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
-     <strong>Revisar un pedido</strong>
-     <span class="explain">Ejemplo · Decide si confirmarías un pedido.</span>
-    </span>
-   </a>
-   <a class="place" id="sql" href="explorar.html?desde=casos#laboratorio">
-    <span class="pin"></span><span class="copy">
-     <span class="label">Laboratorio SQL <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 16 16 4M4 4h12v12"/></svg></span>
-     <strong>Detectar cobros incorrectos</strong>
-     <span class="explain">Comprueba seis fallos de facturación.</span>
-    </span>
-   </a>
-   <div id="cue"><a href="lab-4.html?desde=casos">Imprenta · Planificar con una máquina →</a></div>
-   <button id="still" aria-label="Pausar movimiento"></button>
+    <a class="menuLink" href="../index.html#proyecto/inference-lab">← Ficha de Inference Lab</a>
+    <button id="movimiento" type="button" aria-label="Pausar movimiento"></button>
+    <div class="composicion">
+     <div class="entrada"><span class="rotulo" translate="no">Inference Lab</span><h1>Explora los casos</h1><p>Elige una tarea para ver qué hizo la IA y cómo comprobé sus respuestas.</p></div>
+     <canvas id="hebras" aria-hidden="true"></canvas>
+     <nav class="opciones" aria-label="Casos">
+      <a class="caso" href="explorar.html?desde=casos#empate"><span class="receptor" aria-hidden="true"></span><span class="textos"><span class="materia">Evaluación de modelos</span><strong>Comparar dos ajustes de IA</strong><span class="dato">Ambos acertaron 22 de 24 preguntas, con errores distintos.</span></span><svg class="punta" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M2 12h19m-8.5-8.5L21 12l-8.5 8.5"/></svg></a>
+      <a class="caso" href="lab-1.html?desde=casos"><span class="receptor" aria-hidden="true"></span><span class="textos"><span class="materia">Inventario</span><strong>Revisar las existencias</strong><span class="dato">La IA contó cuatro unidades más de las que entraron.</span></span><svg class="punta" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M2 12h19m-8.5-8.5L21 12l-8.5 8.5"/></svg></a>
+      <a class="caso" href="parse-or-pause.html?desde=casos"><span class="receptor" aria-hidden="true"></span><span class="textos"><span class="materia">Pedidos</span><strong>Ver si un pedido es firme</strong><span class="dato">Los modelos confirmaron 10 pedidos y enviaron 8 a revisión.</span></span><svg class="punta" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M2 12h19m-8.5-8.5L21 12l-8.5 8.5"/></svg></a>
+      <a class="caso" href="explorar.html?desde=casos#laboratorio"><span class="receptor" aria-hidden="true"></span><span class="textos"><span class="materia">Facturación · SQL</span><strong>Detectar cobros incorrectos</strong><span class="dato">Tres facturas de prueba revelaron seis fallos de SQL.</span></span><svg class="punta" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M2 12h19m-8.5-8.5L21 12l-8.5 8.5"/></svg></a>
+      <a class="caso" href="lab-4.html?desde=casos"><span class="receptor" aria-hidden="true"></span><span class="textos"><span class="materia">Imprenta</span><strong>Planificar la impresión</strong><span class="dato">Un trabajo más habría sumado 40 puntos.</span></span><svg class="punta" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M2 12h19m-8.5-8.5L21 12l-8.5 8.5"/></svg></a>
+     </nav>
+    </div>
   </div>
-  <div id="resultados" tabindex="-1">
-   <h2>Resultados publicados y método</h2>
-   <div class="moreLinks caseLinks">
-    <a class="methodLink" href="explorar.html?desde=casos#modelos">Tabla de nueve modelos →</a>
-    <a class="methodLink" href="explorar.html?desde=casos#metodo">Método y límites →</a>
+  <div id="resultados" tabindex="-1" role="region" aria-label="Recursos de Inference Lab">
+   <div class="publicados" role="group" aria-labelledby="nombre-resultados">
+    <h2 id="nombre-resultados">Resultados publicados y método</h2>
+    <div class="enlaces-casos">
+     <a class="methodLink" href="explorar.html?desde=casos#modelos">Tabla de nueve modelos →</a>
+     <a class="methodLink" href="explorar.html?desde=casos#metodo">Método y límites →</a>
+    </div>
    </div>
-   <details class="informes"><summary>Informes técnicos</summary><div class="moreLinks caseLinks">
-    <a class="methodLink" href="informe-ronda.html?desde=casos">Informe de puntuaciones →</a>
-    <a class="methodLink" href="informe-regresion.html?desde=casos">Pruebas alternativas →</a>
-    <a class="methodLink" href="informe-auditoria.html?desde=casos">Auditoría técnica →</a>
-   </div></details>
-   <p class="case-study-link"><a class="methodLink" href="comparar.html#servicios">Comparar mis respuestas →</a></p>
+   <div id="informes" role="group" aria-labelledby="nombre-informes">
+    <h2 id="nombre-informes">Informes técnicos</h2>
+    <div class="enlaces-casos">
+     <a class="methodLink" href="informe-ronda.html?desde=casos">Informe de puntuaciones →</a>
+     <a class="methodLink" href="informe-regresion.html?desde=casos">Pruebas alternativas →</a>
+     <a class="methodLink" href="informe-auditoria.html?desde=casos">Auditoría técnica →</a>
+    </div>
+   </div>
+   <a class="methodLink comparar-propias" href="comparar.html#servicios">Comparar mis respuestas →</a>
+  </div>
   </div>
  </section>
 </main>

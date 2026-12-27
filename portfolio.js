@@ -163,6 +163,7 @@ function filtrar(){
   $("listado").innerHTML=lista.map(p=>`<a class="fila" href="#proyecto/${p.id}">
     <div><span class="kicker">${p.categoria}</span><h2>${p.titulo}</h2></div>
     <p>${p.resumen}</p>${flecha}</a>`).join("")||'<p class="vacio">Prueba con otro nombre o tecnología.</p>';
+  document.querySelectorAll("#listado .fila").forEach(dibujarFirmaProyecto);
 }
 
 function ejemploModelos(){
