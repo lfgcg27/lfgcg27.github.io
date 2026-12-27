@@ -142,9 +142,6 @@ document.addEventListener("DOMContentLoaded",()=>{
   if(study&&location.hash==="#servicios"){
     requestAnimationFrame(()=>document.querySelector("#protocol")?.scrollIntoView({block:"start"}));
   }
-  const tops=[...document.querySelectorAll(".topline,.menuRow,.backline,header.withMenu")];
-  const stick=()=>tops.forEach(t=>t.classList.toggle("v-stuck",t.getBoundingClientRect().top<=1&&scrollY>0));
-  window.addEventListener("scroll",stick,{passive:true});
   update();
   compact.addEventListener("change",update);
   new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
