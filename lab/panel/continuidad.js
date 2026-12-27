@@ -128,13 +128,16 @@ document.addEventListener("DOMContentLoaded",()=>{
     step1.textContent=t("Comparar respuestas de IA","Compare AI responses");
     document.querySelector("#ejemplo .openingTop a:last-child").textContent=t("Casos →","Cases →");
     for(const id of ["reserva","factura"]){
-      const previous=document.querySelector("#"+id+" .openingTop a:last-child");
-      previous.textContent=t("← Paso anterior","← Previous step");
-    }
-    if(integrada){
-      const casos=document.querySelector("#reserva .openingTop a:last-child");
-      casos.href="#menu";
-      casos.textContent=t("Ver los cinco casos →","Explore all five cases →");
+      const top=document.querySelector("#"+id+" .openingTop");
+      const local=top.querySelector("a:not(.menuLink)");
+      if(integrada&&id==="reserva"){
+        // En este paso la ficha ya es el paso anterior.
+        local.href="#menu";
+        local.textContent=t("Ver los cinco casos →","Explore all five cases →");
+      }else{
+        local.textContent=t("← Paso anterior","← Previous step");
+        top.prepend(local);
+      }
     }
     accesoComparador();
     window.addEventListener("pageshow",accesoComparador);

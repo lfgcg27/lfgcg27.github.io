@@ -16,6 +16,16 @@ const menuLab=(()=>{
     else url.searchParams.delete("servicios");
     return idiomaLab.localizar(url).href;
   }
+  const desdeCasos=location.pathname.endsWith("/comparar.html")&&new URLSearchParams(location.search).get("desde")==="casos";
+  const salida=desdeCasos?"index.html#menu":"index.html";
+  const etiqueta=desdeCasos?"← Volver a los casos":"← Inicio de Inference Lab";
+  if(desdeCasos){
+    idiomaLab.registrar({[etiqueta]:"← Back to cases"});
+    for(const a of document.querySelectorAll('a.menuLink[href="index.html"]')){
+      a.setAttribute("href",salida);
+      a.textContent=etiqueta;
+    }
+  }
   const enlaces=new Map();
   for(const a of document.links){
     const ruta=a.getAttribute("href");
@@ -35,8 +45,8 @@ const menuLab=(()=>{
   }
   function volver(enlace,hayEstudio){
     const propio=hayEstudio||document.getElementById("estudioLocal");
-    enlace.href=propio?"#inicio":destino("index.html");
-    enlace.textContent=propio?"← Mi estudio":"← Inicio de Inference Lab";
+    enlace.href=propio?"#inicio":destino(salida);
+    enlace.textContent=propio?"← Mi estudio":etiqueta;
   }
   return {nombres,leer,destino,volver,elegir};
 })();
