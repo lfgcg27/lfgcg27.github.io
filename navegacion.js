@@ -1,18 +1,16 @@
 "use strict";
 // Cada entrada del historial conserva solo decisiones públicas de la demostración.
 const recorrido=(()=>{
-  const es=document.documentElement.lang==="es";
   const rutaActual=()=>location.hash.slice(1)||"inicio";
   const principales=["inicio","perfil","proyectos"];
   const consultas=new URLSearchParams(location.search);
-  const origen=consultas.get("desde");
   const inicial=rutaActual();
-  let padre="proyectos", activa="", anterior="", restaurar=null;
+  let activa="", anterior="", restaurar=null;
   const posiciones=new Map();
   function guardar(){
     if(!activa || activa!==rutaActual())return;
     const demo=document.getElementById("demo"), lote=document.getElementById("conexion");
-    const datos={ruta:activa,padre,y:scrollY};
+    const datos={ruta:activa,y:scrollY};
     if(demo){
       datos.ronda=datos.ventas=demo.dataset.opcion==="1";
       datos.lote=!!lote?.open;
@@ -38,10 +36,6 @@ const recorrido=(()=>{
     activa="";
     restaurar=history.state?.lectura;
     if(restaurar?.ruta!==ruta)restaurar=null;
-    if(restaurar)padre=restaurar.padre;
-    else if(principales.includes(previa))padre=previa;
-    else if(!previa&&principales.includes(origen))padre=origen;
-    else if(!ruta.startsWith("proyecto/alfred")||!previa.startsWith("proyecto/alfred"))padre="proyectos";
     if(!restaurar&&principales.includes(ruta)&&previa.startsWith("proyecto/"))restaurar=posiciones.get(ruta);
     const contacto=document.querySelector("header .contacto");
     if(ruta==="contacto")contacto.setAttribute("aria-current","page");
@@ -93,9 +87,8 @@ const recorrido=(()=>{
     activa=ruta;
     guardar();
   }
-  function vuelta(){
-    return volver(padre,({perfil:es?"Volver al perfil":"Back to profile",inicio:es?"Volver al inicio":"Back home",proyectos:es?"Todos los proyectos":"All projects"})[padre]);
-  }
-  return {preparar,mostrar,opcion,vuelta,pasosLab,get padre(){return padre}};
+  return {preparar,mostrar,opcion,pasosLab};
 })();
-function vueltaFicha(){return recorrido.vuelta()}
+function vueltaFicha(){
+  return volver("inicio",document.documentElement.lang==="es"?"Volver al inicio":"Back home");
+}
