@@ -175,7 +175,7 @@ function enlaceCodigo(url){
 function ejemploModelos(){
   return `<div class="linea"><h2><small>Step 1 of 3</small>Compare responses</h2>
       <div class="selector"><button>First run</button><button>Repeat run</button></div></div>
-    <p>Saved GPT-6.2 Sol responses. Each position represents the same question.</p>
+    <p>I tested two reasoning effort levels on the same model, GPT-6.2 Sol. I used Python to check the saved answers to the same 24 questions.</p>
     <p class="leyenda"><span>✓ Correct</span><span>× Incorrect</span></p>
     <div class="comparacion" id="notas"></div>
     <p role="status" id="conclusion"></p>
@@ -207,12 +207,9 @@ function verRonda(i){
       </div>
       <strong>${24-errores.length} / 24</strong>
     </div>`).join("");
-  document.querySelector(".cabecera h2").textContent=i===0?
-    proyectos.find(p=>p.id==="inference-lab").funcion:
-    "On the second run, one setting scored 24 out of 24 and the other scored 20.";
   $("conclusion").textContent=i===0?
-    "Only one setting got the answer right on four questions. The overall score hid that difference.":
-    "High effort got four more answers right on the second run. Two runs are too few to recommend it for every task.";
+    "Both settings scored 22 out of 24. Each missed two questions the other got right.":
+    "On the second run, high effort scored 24 out of 24 and medium effort scored 20. Two runs are too few to recommend one setting for every task.";
   const segunda=i===1?"&vuelta=2":"";
   $("detalle").href="../lab/explorar.html?lang=en&desde=ficha&v=simple-2712-1"+segunda+"#empate";
   const guia="../lab/en.html?desde=ficha&guia=integrada&v=simple-2712-1"+segunda+recorrido.pasosLab();
@@ -221,7 +218,7 @@ function verRonda(i){
 }
 function ejemploVentas(){
   return `<div class="linea"><h2>Sales by channel</h2><div class="selector"><button>Joined rows</button><button>Count each order once</button></div></div>
-    <p>Five confirmed orders in this fictional exercise total €60. An order can have several channel records. The joined report shows €100. Which orders were counted twice?</p>
+    <p>A fictional stationery shop took five orders worth €60 in total. Why does the report show €100? Compare the two views to see which orders appear twice when matched with their sales channels.</p>
     <div class="ventas">
       <table><thead><tr><th>Order</th><th>Channel</th><th>Amount</th></tr></thead><tbody id="filas"></tbody></table>
       <div role="status"><span id="recuento"></span><strong id="importe"></strong><p id="lectura"></p></div>

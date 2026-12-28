@@ -175,7 +175,7 @@ function enlaceCodigo(url){
 function ejemploModelos(){
   return `<div class="linea"><h2><small>Paso 1 de 3</small>Comparar respuestas</h2>
       <div class="selector"><button>Primera prueba</button><button>Repetición</button></div></div>
-    <p>Respuestas guardadas de GPT-6.2 Sol. Cada posición corresponde a la misma pregunta.</p>
+    <p>Probé dos niveles de razonamiento del mismo modelo, GPT-6.2 Sol. Comprobé con Python las respuestas guardadas a las mismas 24 preguntas.</p>
     <p class="leyenda"><span>✓ Acierto</span><span>× Error</span></p>
     <div class="comparacion" id="notas"></div>
     <p role="status" id="conclusion"></p>
@@ -207,12 +207,9 @@ function verRonda(i){
       </div>
       <strong>${24-errores.length} / 24</strong>
     </div>`).join("");
-  document.querySelector(".cabecera h2").textContent=i===0?
-    proyectos.find(p=>p.id==="inference-lab").funcion:
-    "Al repetir la prueba, un ajuste acertó las 24 preguntas y el otro, 20.";
   $("conclusion").textContent=i===0?
-    "En cuatro preguntas, solo uno de los dos ajustes acertó. La puntuación total ocultaba esa diferencia.":
-    "Al repetir la prueba, el ajuste alto acertó cuatro preguntas más. Dos rondas son pocas para recomendarlo en todas las tareas.";
+    "Los dos ajustes acertaron 22 de 24, pero fallaron en preguntas distintas.":
+    "Al repetir la prueba, el esfuerzo alto acertó las 24 preguntas y el medio, 20. Dos rondas son pocas para recomendar un ajuste en todas las tareas.";
   const segunda=i===1?"&vuelta=2":"";
   $("detalle").href="lab/explorar.html?desde=ficha&v=simple-2712-1"+segunda+"#empate";
   const guia="lab/index.html?desde=ficha&guia=integrada&v=simple-2712-1"+segunda+recorrido.pasosLab();
@@ -221,7 +218,7 @@ function verRonda(i){
 }
 function ejemploVentas(){
   return `<div class="linea"><h2>Ventas por canal</h2><div class="selector"><button>Filas del cruce</button><button>Contar cada pedido una vez</button></div></div>
-    <p>Partimos de cinco pedidos confirmados que suman 60 € en un ejercicio ficticio. Un pedido puede tener más de un registro de canal. Al unir las tablas, el informe muestra 100 €. ¿Qué pedidos se han contado dos veces?</p>
+    <p>En una papelería ficticia, cinco pedidos suman 60&nbsp;€. ¿Por qué el informe muestra 100&nbsp;€? Cambia de vista para ver qué pedidos se cuentan dos veces al cruzarlos con sus canales de venta.</p>
     <div class="ventas">
       <table><thead><tr><th>Pedido</th><th>Canal</th><th>Importe</th></tr></thead><tbody id="filas"></tbody></table>
       <div role="status"><span id="recuento"></span><strong id="importe"></strong><p id="lectura"></p></div>
